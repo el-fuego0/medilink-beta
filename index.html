@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -7,202 +7,283 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
-    body { font-family: 'Inter', sans-serif; }
+    body { font-family: 'Plus Jakarta Sans', sans-serif; }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    .animate-float { animation: floatSlow 4s ease-in-out infinite; }
+    .reveal { opacity: 0; transform: translateY(18px); transition: all 0.55s cubic-bezier(0.16, 1, 0.3, 1); }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .card-hover { transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease; }
+    .card-hover:hover { transform: translateY(-4px); box-shadow: 0 14px 28px -10px rgba(6, 78, 59, 0.14); }
   </style>
 </head>
 <body class="bg-slate-50 text-slate-900 antialiased selection:bg-emerald-600 selection:text-white">
 
-  <!-- Top Banner -->
-  <div class="bg-emerald-900 text-emerald-50 text-xs sm:text-sm py-2 px-4 text-center font-medium">
-    Serving Benin City &amp; Across Edo State • Licensed Pharmacist Guidance • Fast Same-Day Delivery
+  <!-- Top Live Status Bar -->
+  <div class="bg-emerald-950 text-emerald-100 text-xs py-2 px-4 border-b border-emerald-900">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2 font-medium">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+        <span>Benin City Dispatch Active • GRA, Ugbowo, Sapele Rd, Airport Rd &amp; Ring Road</span>
+      </div>
+      <a href="https://wa.me/2349019569561" target="_blank" rel="noopener" class="font-bold text-emerald-300 hover:text-white transition">
+        24/7 Pharmacist Desk: +234 901 956 9561 →
+      </a>
+    </div>
   </div>
 
-  <!-- Navigation -->
-  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200">
+  <!-- Sticky Glass Navigation -->
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-lg border-b border-slate-200/80">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-      <div class="flex items-center gap-2.5">
-        <div class="w-9 h-9 rounded-xl bg-emerald-600 text-white flex items-center justify-center font-extrabold text-lg shadow-sm">M</div>
-        <div>
-          <span class="font-extrabold text-lg tracking-tight text-slate-900">MediLink</span>
-          <span class="hidden sm:inline-block ml-1.5 text-xs font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">Benin City</span>
+      <a href="#" class="flex items-center gap-2.5 group">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-600 to-teal-700 text-white flex items-center justify-center font-extrabold text-xl shadow-md group-hover:scale-105 transition">
+          +
         </div>
-      </div>
+        <div>
+          <span class="font-extrabold text-lg tracking-tight text-slate-900 block leading-none">MediLink</span>
+          <span class="text-[11px] font-semibold text-emerald-700 tracking-wide">BENIN CITY PHARMACY</span>
+        </div>
+      </a>
 
-      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600">
-        <a href="#catalogue" class="hover:text-emerald-700 transition">Catalogue (155 Items)</a>
-        <a href="#symptoms" class="hover:text-emerald-700 transition">Symptom Care</a>
-        <a href="#prescription" class="hover:text-emerald-700 transition">Upload Prescription</a>
+      <nav class="hidden md:flex items-center gap-7 text-sm font-semibold text-slate-600">
+        <a href="#catalogue" class="hover:text-emerald-700 transition">Shop Catalogue</a>
+        <a href="#symptoms" class="hover:text-emerald-700 transition">Care Pathways</a>
+        <a href="#prescription" class="hover:text-emerald-700 transition">Rx Upload</a>
+        <a href="#delivery" class="hover:text-emerald-700 transition">Delivery Zones</a>
       </nav>
 
       <div class="flex items-center gap-2.5">
-        <button onclick="openCart()" class="relative inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-slate-200 hover:border-emerald-600 text-sm font-semibold text-slate-800 bg-white transition">
-          <span>Order List</span>
-          <span id="cart-count" class="bg-emerald-600 text-white text-xs font-bold px-2 py-0.5 rounded-full">0</span>
+        <button onclick="openCart()" class="relative inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-slate-200 hover:border-emerald-600 text-sm font-bold text-slate-800 bg-white shadow-2xs transition">
+          <svg class="w-4 h-4 text-emerald-600" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+          <span class="hidden sm:inline">Order List</span>
+          <span id="cart-count" class="bg-emerald-600 text-white text-xs font-extrabold px-2 py-0.5 rounded-full">0</span>
         </button>
-        <a href="https://wa.me/2349019569561?text=Hello%20MediLink%20Pharmacist%2C%20I%20would%20like%20to%20make%20an%20enquiry." target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold shadow-sm transition">
-          <span>WhatsApp</span>
+        <a href="https://wa.me/2349019569561?text=Hello%20MediLink%20Pharmacist%2C%20I%20need%20help%20with%20an%20order." target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold shadow-sm transition">
+          <span>Chat Pharmacist</span>
         </a>
       </div>
     </div>
   </header>
 
-  <!-- Hero Section -->
-  <section class="bg-gradient-to-br from-emerald-950 via-emerald-900 to-teal-900 text-white">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20 grid lg:grid-cols-12 gap-8 items-center">
-      <div class="lg:col-span-7 space-y-5">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-800/80 border border-emerald-700 text-emerald-100 text-xs font-semibold">
-          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-          PCN-Compliant Community Pharmacy • Benin City &amp; Edo State
+  <!-- Visual Hero Section -->
+  <section class="relative overflow-hidden bg-gradient-to-br from-emerald-950 via-teal-950 to-slate-950 text-white">
+    <div class="absolute inset-0 opacity-20 bg-[radial-gradient(#10b981_1px,transparent_1px)] [background-size:20px_20px]"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-20 relative z-10 grid lg:grid-cols-12 gap-10 items-center">
+      
+      <!-- Left Copy & Instant Search -->
+      <div class="lg:col-span-6 space-y-6">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-xs font-bold">
+          <span>PCN-Verified Community Care • Edo State</span>
         </div>
-        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight">
-          Trusted Medications &amp; Pharmacist Care Delivered Across Benin City.
+        <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-[1.12]">
+          Genuine Medicines, Delivered Fast in <span class="text-emerald-400">Benin City.</span>
         </h1>
-        <p class="text-emerald-100 text-base sm:text-lg max-w-2xl leading-relaxed">
-          Browse over 155 genuine essential medications, wellness supplements, maternal &amp; child health products, and medical devices—with direct WhatsApp verification from a licensed pharmacist.
+        <p class="text-slate-300 text-sm sm:text-base max-w-xl leading-relaxed">
+          Search 155+ NAFDAC-approved medications, wellness packs, and home diagnostics—backed by instant WhatsApp guidance from a licensed pharmacist.
         </p>
-        <div class="flex flex-wrap gap-3 pt-2">
-          <a href="#catalogue" class="px-5 py-3 rounded-xl bg-white text-emerald-950 font-bold text-sm hover:bg-emerald-50 transition shadow">
-            Browse 155-Item Catalogue
-          </a>
-          <a href="https://wa.me/2349019569561?text=Hello%20MediLink%2C%20I%20want%20to%20send%20my%20prescription%20for%20verification." target="_blank" rel="noopener" class="px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm border border-emerald-500 transition">
-            Send Prescription on WhatsApp
-          </a>
-        </div>
-      </div>
 
-      <div class="lg:col-span-5 bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-6 space-y-4">
-        <h2 class="font-bold text-lg text-white">Quick Pharmacist Consultation</h2>
-        <p class="text-xs sm:text-sm text-emerald-100">
-          Not sure what you need or checking drug interactions? Describe your symptoms or medication name and connect directly with our Benin City pharmacist desk.
-        </p>
-        <div class="space-y-3">
-          <input id="quick-symptom-input" type="text" placeholder="e.g., Malaria test &amp; treatment, BP refill, cough..." class="w-full px-3.5 py-2.5 rounded-xl bg-white text-slate-900 text-sm placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-400" />
-          <button onclick="sendQuickInquiry()" class="w-full py-2.5 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-emerald-950 font-bold text-sm transition">
-            Ask Pharmacist via WhatsApp (+234 901 956 9561)
+        <!-- Hero Instant Search Bar -->
+        <div class="bg-white p-2 rounded-2xl shadow-xl flex flex-col sm:flex-row gap-2 max-w-xl">
+          <input id="hero-search" type="text" placeholder="Search Coartem, Omeprazole, BP Monitor, Vitamin C..." class="flex-1 px-4 py-2.5 text-slate-900 text-sm font-medium placeholder:text-slate-400 focus:outline-none" onkeydown="if(event.key==='Enter') triggerHeroSearch()" />
+          <button onclick="triggerHeroSearch()" class="px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm transition shrink-0">
+            Search Store
           </button>
         </div>
-        <div class="grid grid-cols-3 gap-2 pt-2 border-t border-white/10 text-center text-xs text-emerald-100">
-          <div><span class="block font-bold text-white text-sm">100%</span>Genuine Stock</div>
-          <div><span class="block font-bold text-white text-sm">GRA / Ugbowo</span>&amp; Sapele Rd</div>
-          <div><span class="block font-bold text-white text-sm">Direct</span>Pharmacist Chat</div>
+
+        <div class="flex flex-wrap items-center gap-2 text-xs text-slate-300">
+          <span class="font-semibold text-slate-400">Popular:</span>
+          <button onclick="quickTag('Lonart')" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 transition">Lonart DS</button>
+          <button onclick="quickTag('Omeprazole')" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 transition">Ulcer Care</button>
+          <button onclick="quickTag('Pregnacare')" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 transition">Pregnacare</button>
+          <button onclick="quickTag('Omron')" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 transition">BP Monitors</button>
         </div>
       </div>
+
+      <!-- Right Visual Photography Collage -->
+      <div class="lg:col-span-6 relative">
+        <div class="relative rounded-3xl overflow-hidden border-2 border-emerald-500/30 shadow-2xl aspect-[4/3] bg-slate-800">
+          <img src="https://images.unsplash.com/photo-1587854692152-cbe660dbde88?auto=format&fit=crop&w=1000&q=80" alt="Modern licensed pharmacy shelves and pharmacist care" class="w-full h-full object-cover" />
+          <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent"></div>
+          <div class="absolute bottom-4 left-4 right-4 flex items-center justify-between gap-3">
+            <div class="bg-white/95 backdrop-blur text-slate-900 px-4 py-2.5 rounded-2xl shadow-lg">
+              <p class="text-[11px] font-bold uppercase text-emerald-700">Same-Day Rider Dispatch</p>
+              <p class="text-xs font-extrabold">Under 60 mins in Benin Metro</p>
+            </div>
+            <a href="https://wa.me/2349019569561?text=Hello%20MediLink%2C%20I%20want%20to%20upload%20my%20prescription." target="_blank" rel="noopener" class="px-4 py-3 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-emerald-950 font-extrabold text-xs shadow-lg transition">
+              Send Rx Photo →
+            </a>
+          </div>
+        </div>
+
+        <!-- Floating Pharmacist Card -->
+        <div class="hidden sm:flex items-center gap-3 bg-white text-slate-900 p-3.5 rounded-2xl shadow-xl border border-slate-100 absolute -top-5 -left-5 animate-float">
+          <img src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&w=150&q=80" alt="Licensed Pharmacist" class="w-11 h-11 rounded-xl object-cover" />
+          <div>
+            <p class="text-xs font-extrabold text-slate-900">Pharmacist On Duty</p>
+            <p class="text-[11px] text-emerald-600 font-semibold flex items-center gap-1">
+              <span class="w-2 h-2 rounded-full bg-emerald-500"></span> Online • Ready to verify Rx
+            </p>
+          </div>
+        </div>
+      </div>
+
     </div>
   </section>
 
-  <!-- Symptom Care Guidance -->
-  <section id="symptoms" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+  <!-- Visual Symptom & Care Pathways -->
+  <section id="symptoms" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 reveal">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-7">
       <div>
-        <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">Guided Care</span>
-        <h2 class="text-2xl font-extrabold text-slate-900 mt-1">Common Symptom &amp; Care Pathways</h2>
+        <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-700">Shop by Health Need</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Guided Care Pathways</h2>
       </div>
-      <p class="text-sm text-slate-600 max-w-md">Select a health concern to filter relevant OTC support or consult our pharmacist before ordering.</p>
+      <p class="text-xs sm:text-sm text-slate-500">Tap any card to filter medicines instantly.</p>
     </div>
 
-    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4" id="symptom-cards"></div>
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4" id="symptom-cards"></div>
   </section>
 
-  <!-- Main Catalogue Section -->
-  <section id="catalogue" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 pb-20">
-    <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 shadow-sm mb-6">
-      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-4">
+  <!-- Interactive Catalogue Section -->
+  <section id="catalogue" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20 reveal">
+    <div class="bg-white rounded-3xl border border-slate-200/90 p-5 sm:p-7 shadow-sm mb-7">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-5">
         <div>
-          <h2 class="text-2xl font-extrabold text-slate-900">Complete Pharmacy Catalogue</h2>
-          <p class="text-sm text-slate-600">Showing <span id="visible-count" class="font-bold text-emerald-700">155</span> of 155 products in Benin City</p>
+          <h2 class="text-2xl font-extrabold text-slate-900">Pharmacy Storefront</h2>
+          <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
+            Displaying <span id="visible-count" class="font-extrabold text-emerald-700">155</span> verified items • Ready for Benin City delivery
+          </p>
         </div>
 
-        <div class="flex flex-col sm:flex-row gap-3 w-full lg:w-auto">
-          <input id="search-input" type="search" oninput="filterCatalogue()" placeholder="Search drug name, active ingredient, or use..." class="w-full sm:w-80 px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600" />
-          <select id="rx-filter" onchange="filterCatalogue()" class="px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-emerald-600">
-            <option value="ALL">All Items (OTC &amp; Rx)</option>
-            <option value="OTC">Over-The-Counter (OTC)</option>
-            <option value="RX">Prescription Required (Rx)</option>
+        <div class="flex flex-col sm:flex-row gap-2.5 w-full lg:w-auto">
+          <div class="relative flex-1 sm:w-80">
+            <input id="search-input" type="search" oninput="filterCatalogue()" placeholder="Type drug name, symptom, or category..." class="w-full pl-4 pr-9 py-2.5 rounded-xl border border-slate-300 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+            <button id="clear-search-btn" onclick="resetFilters()" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-400 hover:text-slate-700">✕</button>
+          </div>
+          <select id="rx-filter" onchange="filterCatalogue()" class="px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold bg-slate-50 focus:outline-none focus:ring-2 focus:ring-emerald-600">
+            <option value="ALL">All Products (155)</option>
+            <option value="OTC">OTC (No Rx Needed)</option>
+            <option value="RX">Prescription (Rx)</option>
           </select>
         </div>
       </div>
 
-      <!-- Category Pills -->
+      <!-- Category Filter Pills -->
       <div id="category-tabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
     </div>
 
-    <!-- Product Grid -->
-    <div id="product-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4"></div>
+    <!-- Product Grid with Visual Cards -->
+    <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"></div>
 
-    <div id="empty-state" class="hidden text-center py-16 bg-white rounded-2xl border border-slate-200">
-      <p class="text-lg font-bold text-slate-800">No matching medications found</p>
-      <p class="text-sm text-slate-500 mt-1 mb-4">Can't find a specific brand or strength? Our Benin City pharmacist can source it for you.</p>
-      <a href="https://wa.me/2349019569561?text=Hello%20MediLink%2C%20I%20am%20looking%20for%20a%20medication%20not%20listed%20on%20the%20catalogue." target="_blank" rel="noopener" class="inline-flex items-center px-4 py-2.5 rounded-xl bg-emerald-600 text-white text-sm font-semibold hover:bg-emerald-700">
-        Request Item on WhatsApp
-      </a>
+    <!-- Pagination / Load More Controls -->
+    <div id="load-more-wrap" class="mt-10 text-center hidden">
+      <button onclick="loadMoreItems()" class="px-6 py-3 rounded-xl bg-white border border-slate-300 hover:border-emerald-600 text-slate-800 font-bold text-sm shadow-xs transition">
+        Load More Products (<span id="remaining-count">0</span> remaining)
+      </button>
+    </div>
+
+    <!-- Empty State -->
+    <div id="empty-state" class="hidden text-center py-16 bg-white rounded-3xl border border-slate-200 px-4">
+      <p class="text-lg font-extrabold text-slate-900">No exact match in our online list</p>
+      <p class="text-xs sm:text-sm text-slate-500 mt-1 mb-5 max-w-md mx-auto">We stock specialized hospital &amp; rare prescriptions in our Benin City dispensary. Ask our pharmacist directly.</p>
+      <div class="flex justify-center gap-3">
+        <button onclick="resetFilters()" class="px-4 py-2.5 rounded-xl border border-slate-300 text-xs font-bold text-slate-700 hover:bg-slate-50">Reset Filters</button>
+        <a id="empty-wa-link" href="https://wa.me/2349019569561" target="_blank" rel="noopener" class="px-5 py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-bold hover:bg-emerald-700">Ask Pharmacist on WhatsApp</a>
+      </div>
     </div>
   </section>
 
-  <!-- Prescription Upload & Delivery Areas -->
-  <section id="prescription" class="bg-slate-900 text-slate-100 py-14">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-2 gap-8 items-center">
-      <div class="space-y-4">
-        <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">Prescription &amp; Refill Desk</span>
-        <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Have a Doctor's Prescription?</h2>
-        <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
-          Prescription-only medicines (marked <span class="text-amber-300 font-semibold">Rx</span>) require a valid doctor's prescription before dispensing. Send a clear photo of your prescription directly to our pharmacist on WhatsApp for instant price confirmation and rider dispatch.
-        </p>
-        <div class="pt-2">
-          <a href="https://wa.me/2349019569561?text=Hello%20MediLink%20Pharmacist%2C%20here%20is%20my%20prescription%20for%20review%20and%20delivery%20in%20Benin%20City." target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm transition">
-            Send Prescription Photo via WhatsApp
-          </a>
+  <!-- Visual Prescription & Benin Delivery Split Section -->
+  <section id="prescription" class="bg-slate-900 text-white py-16 reveal">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-8 items-center">
+      <div class="lg:col-span-5">
+        <div class="relative rounded-3xl overflow-hidden border border-slate-700 shadow-2xl aspect-[4/3]">
+          <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=900&q=80" alt="Pharmacist verifying medical prescription" class="w-full h-full object-cover" />
+          <div class="absolute bottom-3 left-3 bg-emerald-600 text-white text-xs font-bold px-3 py-1.5 rounded-xl shadow">
+            PCN Licensed Verification
+          </div>
         </div>
       </div>
 
-      <div class="bg-slate-800/80 border border-slate-700 rounded-2xl p-6 space-y-3">
-        <h3 class="font-bold text-white text-lg">Benin City &amp; Edo State Delivery Coverage</h3>
-        <ul class="text-sm text-slate-300 space-y-2">
-          <li>• <strong class="text-white">Zone A (Same-Day Express):</strong> GRA, Airport Road, Sapele Road, Ring Road, Ugbowo, Uselu, Ekehuan Road, Aduwawa, Ikpoba Hill.</li>
-          <li>• <strong class="text-white">Zone B (Benin Metro):</strong> Oluku, Ologbo, Upper Sakponba, Ogba, Siluko Road, Evbuotubu.</li>
-          <li>• <strong class="text-white">Zone C (Edo State Dispatch):</strong> Ekpoma, Auchi, Uromi, Irrua, Sabongidda-Ora (Next-day waybill).</li>
-        </ul>
-        <p class="text-xs text-slate-400 pt-2 border-t border-slate-700">
-          Pharmacist Direct Line / WhatsApp: <strong class="text-emerald-400">+234 901 956 9561</strong>
+      <div class="lg:col-span-7 space-y-5" id="delivery">
+        <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-400">Fast &amp; Compliant Dispensing</span>
+        <h2 class="text-2xl sm:text-4xl font-extrabold leading-tight">Snap Your Prescription. Get Doorstep Delivery Across Edo State.</h2>
+        <p class="text-slate-300 text-sm leading-relaxed">
+          Items tagged <span class="text-amber-300 font-bold">Rx</span> require a doctor's note before dispatch. Send a clear photo via WhatsApp—our pharmacist confirms dosage, price, and rider ETA in minutes.
         </p>
+
+        <div class="grid sm:grid-cols-3 gap-3 pt-1">
+          <div class="bg-slate-800/90 border border-slate-700 rounded-2xl p-4">
+            <span class="text-xs font-extrabold text-emerald-400 block">ZONE A • EXPRESS</span>
+            <p class="text-xs text-slate-200 font-semibold mt-1">GRA, Airport Rd, Sapele Rd, Ugbowo, Ring Rd, Uselu</p>
+          </div>
+          <div class="bg-slate-800/90 border border-slate-700 rounded-2xl p-4">
+            <span class="text-xs font-extrabold text-emerald-400 block">ZONE B • METRO</span>
+            <p class="text-xs text-slate-200 font-semibold mt-1">Aduwawa, Ikpoba Hill, Ekehuan, Siluko, Oluku</p>
+          </div>
+          <div class="bg-slate-800/90 border border-slate-700 rounded-2xl p-4">
+            <span class="text-xs font-extrabold text-emerald-400 block">ZONE C • EDO STATE</span>
+            <p class="text-xs text-slate-200 font-semibold mt-1">Ekpoma, Auchi, Uromi, Irrua (Next-Day Dispatch)</p>
+          </div>
+        </div>
+
+        <div class="pt-2">
+          <a href="https://wa.me/2349019569561?text=Hello%20MediLink%20Pharmacist%2C%20I%20want%20to%20send%20my%20prescription%20for%20Benin%20City%20delivery." target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-emerald-950 font-extrabold text-sm shadow-lg transition">
+            Send Prescription on WhatsApp (+234 901 956 9561)
+          </a>
+        </div>
       </div>
     </div>
   </section>
 
   <!-- Footer -->
   <footer class="bg-slate-950 text-slate-400 text-xs py-8 border-t border-slate-800">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between gap-4">
-      <div>
-        <p class="font-bold text-slate-200 text-sm">MediLink Pharmacy — Benin City, Edo State, Nigeria</p>
-        <p class="mt-1">All prescription medications are dispensed strictly upon verification by a licensed pharmacist.</p>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4">
+      <div class="flex items-center gap-2.5">
+        <div class="w-7 h-7 rounded-lg bg-emerald-600 text-white flex items-center justify-center font-extrabold">+</div>
+        <span class="font-bold text-slate-200 text-sm">MediLink Pharmacy • Benin City, Edo State</span>
       </div>
-      <div class="sm:text-right">
-        <p>WhatsApp Order &amp; Clinical Desk: <span class="text-emerald-400 font-semibold">+234 901 956 9561</span></p>
-        <p class="mt-1">© 2026 MediLink Pharmacy. All rights reserved.</p>
-      </div>
+      <p>© 2026 MediLink Pharmacy. Licensed Clinical Dispensing • WhatsApp: +234 901 956 9561</p>
     </div>
   </footer>
 
-  <!-- Cart Drawer Modal -->
-  <div id="cart-modal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex justify-end">
+  <!-- Floating WhatsApp Action Button -->
+  <a href="https://wa.me/2349019569561?text=Hello%20MediLink%20Pharmacist%2C%20I%20would%20like%20to%20make%20an%20enquiry." target="_blank" rel="noopener" aria-label="Chat with Pharmacist on WhatsApp" class="fixed bottom-5 right-5 z-40 flex items-center gap-2 px-4 py-3 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs shadow-2xl border-2 border-white transition hover:scale-105">
+    <span class="w-2.5 h-2.5 rounded-full bg-emerald-200 animate-ping"></span>
+    <span>Ask Pharmacist</span>
+  </a>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-20 right-5 z-50 hidden bg-slate-900 text-white text-xs font-bold px-4 py-3 rounded-xl shadow-xl border border-slate-700">
+    Added to your order list
+  </div>
+
+  <!-- Cart Slide-Over Drawer -->
+  <div id="cart-modal" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-xs flex justify-end">
     <div class="bg-white w-full max-w-md h-full flex flex-col shadow-2xl">
       <div class="p-5 border-b border-slate-200 flex items-center justify-between">
         <div>
-          <h3 class="font-extrabold text-lg text-slate-900">Your Pharmacy Order List</h3>
-          <p class="text-xs text-slate-500">Review items and send directly to our pharmacist on WhatsApp</p>
+          <h3 class="font-extrabold text-lg text-slate-900">Your Order List</h3>
+          <p class="text-xs text-slate-500">Sent directly to our Benin City pharmacist</p>
         </div>
-        <button onclick="closeCart()" class="p-2 rounded-lg text-slate-500 hover:bg-slate-100 font-bold">✕</button>
+        <button onclick="closeCart()" class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold">✕</button>
       </div>
 
       <div id="cart-items" class="flex-1 overflow-y-auto p-5 space-y-3"></div>
 
       <div class="p-5 border-t border-slate-200 bg-slate-50 space-y-3">
-        <input id="delivery-area" type="text" placeholder="Your delivery area in Benin City (e.g., GRA, Ugbowo, Sapele Rd)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-emerald-600" />
-        <button onclick="checkoutWhatsApp()" class="w-full py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow transition">
-          Send Order to Pharmacist on WhatsApp
+        <div class="flex justify-between text-sm font-extrabold text-slate-900">
+          <span>Estimated Subtotal</span>
+          <span id="cart-subtotal">₦0</span>
+        </div>
+        <input id="delivery-area" type="text" placeholder="Benin City delivery area (e.g., GRA, Ugbowo, Sapele Rd)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+        <button onclick="checkoutWhatsApp()" class="w-full py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm shadow transition">
+          Confirm Order via WhatsApp
         </button>
       </div>
     </div>
@@ -211,209 +292,241 @@
   <script>
     const WHATSAPP_NUMBER = "2349019569561";
 
+    // Curated high-resolution category photography (verified Unsplash medical/pharmacy assets)
+    const CAT_IMAGES = {
+      "Antimalarials & Fever": "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?auto=format&fit=crop&w=600&q=80",
+      "Pain & Inflammation": "https://images.unsplash.com/photo-1550572017-edd951aa8f72?auto=format&fit=crop&w=600&q=80",
+      "Cough, Cold & Allergy": "https://images.unsplash.com/photo-1607619056574-7b8d3ee536b2?auto=format&fit=crop&w=600&q=80",
+      "Digestive & Ulcer Care": "https://images.unsplash.com/photo-1585435557343-3b092031a831?auto=format&fit=crop&w=600&q=80",
+      "Antibiotics & Antifungals": "https://images.unsplash.com/photo-1471864190281-a93a3070b6de?auto=format&fit=crop&w=600&q=80",
+      "Chronic Care (BP & Diabetes)": "https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=600&q=80",
+      "Vitamins & Blood Tonics": "https://images.unsplash.com/photo-1577401239170-897942555fb3?auto=format&fit=crop&w=600&q=80",
+      "Mother, Baby & Sexual Health": "https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?auto=format&fit=crop&w=600&q=80",
+      "Eye, Ear, Skin & First Aid": "https://images.unsplash.com/photo-1603398938378-e54eab446dde?auto=format&fit=crop&w=600&q=80",
+      "Medical Devices & Diagnostics": "https://images.unsplash.com/photo-1631549916768-4119b2e5f926?auto=format&fit=crop&w=600&q=80"
+    };
+
     const SYMPTOMS = [
-      { title: "Fever & Malaria Care", desc: "RDT test kits, Artemether-Lumefantrine & antipyretics", query: "Malaria", cat: "Antimalarials & Fever" },
-      { title: "Cold, Cough & Catarrh", desc: "Expectorants, lozenges, antihistamines & nasal sprays", query: "Cough", cat: "Cough, Cold & Allergy" },
-      { title: "Ulcer & Stomach Relief", desc: "Antacids, PPIs, ORS rehydration & digestive care", query: "Ulcer", cat: "Digestive & Ulcer Care" },
-      { title: "BP & Diabetes Refills", desc: "Routine chronic care refills & home monitoring devices", query: "Monitor", cat: "Chronic Care (BP & Diabetes)" }
+      { title: "Malaria & Fever", tag: "15 Items", cat: "Antimalarials & Fever", img: CAT_IMAGES["Antimalarials & Fever"] },
+      { title: "Cough, Cold & Flu", tag: "16 Items", cat: "Cough, Cold & Allergy", img: CAT_IMAGES["Cough, Cold & Allergy"] },
+      { title: "Ulcer & Stomach", tag: "16 Items", cat: "Digestive & Ulcer Care", img: CAT_IMAGES["Digestive & Ulcer Care"] },
+      { title: "BP, Sugar & Devices", tag: "31 Items", cat: "Chronic Care (BP & Diabetes)", img: CAT_IMAGES["Medical Devices & Diagnostics"] }
     ];
 
     const PRODUCTS = [
       // 1. Antimalarials & Fever (15)
-      { id: 1, name: "Coartem 80/480mg (6 Tabs)", cat: "Antimalarials & Fever", type: "OTC", price: "₦4,800", desc: "Artemether/Lumefantrine adult malaria treatment course" },
-      { id: 2, name: "Lonart DS 80/480mg (6 Tabs)", cat: "Antimalarials & Fever", type: "OTC", price: "₦4,200", desc: "Double-strength Artemether-Lumefantrine tablets" },
-      { id: 3, name: "Lonart Suspension (60ml)", cat: "Antimalarials & Fever", type: "OTC", price: "₦3,100", desc: "Pediatric antimalarial oral suspension" },
-      { id: 4, name: "Amatem Softgel (6 Caps)", cat: "Antimalarials & Fever", type: "OTC", price: "₦4,500", desc: "Fast-absorbing softgel antimalarial therapy" },
-      { id: 5, name: "P-Alaxin Tablets (9 Tabs)", cat: "Antimalarials & Fever", type: "OTC", price: "₦4,600", desc: "Dihydroartemisinin/Piperaquine 3-day course" },
-      { id: 6, name: "Camosunate Adult (6 Tabs)", cat: "Antimalarials & Fever", type: "OTC", price: "₦3,800", desc: "Artesunate + Amodiaquine combination pack" },
-      { id: 7, name: "Artesunate Injection 60mg", cat: "Antimalarials & Fever", type: "RX", price: "₦3,500", desc: "Parenteral severe malaria management (Rx only)" },
-      { id: 8, name: "Malaria Rapid Diagnostic Test (RDT)", cat: "Antimalarials & Fever", type: "OTC", price: "₦1,200", desc: "Single-use P. falciparum malaria cassette test kit" },
-      { id: 9, name: "Emzor Paracetamol 500mg (100 Tabs)", cat: "Antimalarials & Fever", type: "OTC", price: "₦1,800", desc: "Fever and mild-to-moderate pain relief pack" },
-      { id: 10, name: "Panadol Extra (10 Tabs)", cat: "Antimalarials & Fever", type: "OTC", price: "₦1,400", desc: "Paracetamol + Caffeine fast headache & fever relief" },
-      { id: 11, name: "Emzor Paracetamol Syrup (60ml)", cat: "Antimalarials & Fever", type: "OTC", price: "₦1,100", desc: "Children's fever & pain oral suspension" },
-      { id: 12, name: "Calpol Infant Suspension (100ml)", cat: "Antimalarials & Fever", type: "OTC", price: "₦4,900", desc: "Gentle pediatric paracetamol suspension" },
-      { id: 13, name: "Fansidar (3 Tabs)", cat: "Antimalarials & Fever", type: "RX", price: "₦1,500", desc: "Sulfadoxine/Pyrimethamine IPTp prophylaxis" },
-      { id: 14, name: "Lokmal QS Tablets (6 Tabs)", cat: "Antimalarials & Fever", type: "OTC", price: "₦3,600", desc: "Artemether-Lumefantrine blister pack" },
-      { id: 15, name: "Lumapil Forte (6 Tabs)", cat: "Antimalarials & Fever", type: "OTC", price: "₦3,900", desc: "Standard 3-day uncomplicated malaria regimen" },
+      { id: 1, name: "Coartem 80/480mg (6 Tabs)", cat: "Antimalarials & Fever", type: "OTC", price: 4800, desc: "Adult 3-day Artemether/Lumefantrine course" },
+      { id: 2, name: "Lonart DS 80/480mg (6 Tabs)", cat: "Antimalarials & Fever", type: "OTC", price: 4200, desc: "Double-strength antimalarial tablets" },
+      { id: 3, name: "Lonart Suspension (60ml)", cat: "Antimalarials & Fever", type: "OTC", price: 3100, desc: "Pediatric antimalarial oral suspension" },
+      { id: 4, name: "Amatem Softgel (6 Caps)", cat: "Antimalarials & Fever", type: "OTC", price: 4500, desc: "Fast-absorbing softgel malaria therapy" },
+      { id: 5, name: "P-Alaxin Tablets (9 Tabs)", cat: "Antimalarials & Fever", type: "OTC", price: 4600, desc: "Dihydroartemisinin/Piperaquine 3-day pack" },
+      { id: 6, name: "Camosunate Adult (6 Tabs)", cat: "Antimalarials & Fever", type: "OTC", price: 3800, desc: "Artesunate + Amodiaquine combination" },
+      { id: 7, name: "Artesunate Injection 60mg", cat: "Antimalarials & Fever", type: "RX", price: 3500, desc: "Parenteral severe malaria treatment" },
+      { id: 8, name: "Malaria Rapid Test Kit (RDT)", cat: "Antimalarials & Fever", type: "OTC", price: 1200, desc: "Single-use P. falciparum cassette test" },
+      { id: 9, name: "Emzor Paracetamol 500mg (100s)", cat: "Antimalarials & Fever", type: "OTC", price: 1800, desc: "Family fever & mild pain relief pack" },
+      { id: 10, name: "Panadol Extra (10 Tabs)", cat: "Antimalarials & Fever", type: "OTC", price: 1400, desc: "Paracetamol + Caffeine fast headache relief" },
+      { id: 11, name: "Emzor Paracetamol Syrup (60ml)", cat: "Antimalarials & Fever", type: "OTC", price: 1100, desc: "Children's fever & pain suspension" },
+      { id: 12, name: "Calpol Infant Suspension (100ml)", cat: "Antimalarials & Fever", type: "OTC", price: 4900, desc: "Gentle pediatric paracetamol suspension" },
+      { id: 13, name: "Fansidar (3 Tabs)", cat: "Antimalarials & Fever", type: "RX", price: 1500, desc: "Sulfadoxine/Pyrimethamine prophylaxis" },
+      { id: 14, name: "Lokmal QS Tablets (6 Tabs)", cat: "Antimalarials & Fever", type: "OTC", price: 3600, desc: "Artemether-Lumefantrine blister pack" },
+      { id: 15, name: "Lumapil Forte (6 Tabs)", cat: "Antimalarials & Fever", type: "OTC", price: 3900, desc: "Uncomplicated malaria 3-day regimen" },
 
-      // 2. Pain, Inflammation & Musculoskeletal (15)
-      { id: 16, name: "Ibuprofen 400mg (10 Tabs)", cat: "Pain & Inflammation", type: "OTC", price: "₦900", desc: "NSAID for body aches, dental pain & inflammation" },
-      { id: 17, name: "Brustan-N Tablets (10 Tabs)", cat: "Pain & Inflammation", type: "OTC", price: "₦1,600", desc: "Ibuprofen + Paracetamol dual-action pain relief" },
-      { id: 18, name: "Diclofenac Sodium 50mg (10 Tabs)", cat: "Pain & Inflammation", type: "OTC", price: "₦1,100", desc: "Anti-inflammatory relief for joint & back pain" },
-      { id: 19, name: "Cataflam 50mg (10 Tabs)", cat: "Pain & Inflammation", type: "OTC", price: "₦3,800", desc: "Diclofenac potassium rapid-onset analgesic" },
-      { id: 20, name: "Voltaren Emulgel (50g)", cat: "Pain & Inflammation", type: "OTC", price: "₦5,200", desc: "Topical anti-inflammatory gel for sprains & arthritis" },
-      { id: 21, name: "Deep Heat Rub (35g)", cat: "Pain & Inflammation", type: "OTC", price: "₦3,400", desc: "Warming topical analgesic cream for muscle stiffness" },
-      { id: 22, name: "Neurobion Tablets (30 Tabs)", cat: "Pain & Inflammation", type: "OTC", price: "₦6,500", desc: "Vitamins B1, B6 & B12 for nerve health & numbness" },
-      { id: 23, name: "Celebrex 200mg (10 Caps)", cat: "Pain & Inflammation", type: "RX", price: "₦8,500", desc: "COX-2 selective anti-inflammatory (Rx required)" },
-      { id: 24, name: "Meloxicam 15mg (10 Tabs)", cat: "Pain & Inflammation", type: "RX", price: "₦2,400", desc: "Once-daily osteoarthritis & joint pain relief" },
-      { id: 25, name: "Tramadol 50mg (10 Caps)", cat: "Pain & Inflammation", type: "RX", price: "₦2,200", desc: "Moderate-to-severe pain (Strict Rx verification)" },
-      { id: 26, name: "Buscopan 10mg (20 Tabs)", cat: "Pain & Inflammation", type: "OTC", price: "₦4,300", desc: "Hyoscine butylbromide for abdominal & period cramps" },
-      { id: 27, name: "Felvin 20mg (10 Caps)", cat: "Pain & Inflammation", type: "OTC", price: "₦2,600", desc: "Piroxicam capsules for acute musculoskeletal pain" },
-      { id: 28, name: "Naproxen 500mg (10 Tabs)", cat: "Pain & Inflammation", type: "OTC", price: "₦2,500", desc: "Long-acting anti-inflammatory & menstrual pain relief" },
-      { id: 29, name: "Robaxin 500mg (10 Tabs)", cat: "Pain & Inflammation", type: "RX", price: "₦3,900", desc: "Methocarbamol muscle spasm relaxant" },
-      { id: 30, name: "Kool Relief Cooling Patch (2s)", cat: "Pain & Inflammation", type: "OTC", price: "₦1,500", desc: "Hydrogel forehead cooling strip for fever & migraine" },
+      // 2. Pain & Inflammation (15)
+      { id: 16, name: "Ibuprofen 400mg (10 Tabs)", cat: "Pain & Inflammation", type: "OTC", price: 900, desc: "NSAID for body aches, dental & period pain" },
+      { id: 17, name: "Brustan-N Tablets (10 Tabs)", cat: "Pain & Inflammation", type: "OTC", price: 1600, desc: "Ibuprofen + Paracetamol dual pain relief" },
+      { id: 18, name: "Diclofenac Sodium 50mg (10s)", cat: "Pain & Inflammation", type: "OTC", price: 1100, desc: "Anti-inflammatory for joint & back pain" },
+      { id: 19, name: "Cataflam 50mg (10 Tabs)", cat: "Pain & Inflammation", type: "OTC", price: 3800, desc: "Diclofenac potassium fast-acting relief" },
+      { id: 20, name: "Voltaren Emulgel (50g)", cat: "Pain & Inflammation", type: "OTC", price: 5200, desc: "Topical gel for sprains & joint pain" },
+      { id: 21, name: "Deep Heat Rub (35g)", cat: "Pain & Inflammation", type: "OTC", price: 3400, desc: "Warming cream for muscle stiffness" },
+      { id: 22, name: "Neurobion Tablets (30 Tabs)", cat: "Pain & Inflammation", type: "OTC", price: 6500, desc: "Vitamins B1, B6 & B12 for nerve health" },
+      { id: 23, name: "Celebrex 200mg (10 Caps)", cat: "Pain & Inflammation", type: "RX", price: 8500, desc: "COX-2 selective anti-inflammatory" },
+      { id: 24, name: "Meloxicam 15mg (10 Tabs)", cat: "Pain & Inflammation", type: "RX", price: 2400, desc: "Once-daily osteoarthritis joint relief" },
+      { id: 25, name: "Tramadol 50mg (10 Caps)", cat: "Pain & Inflammation", type: "RX", price: 2200, desc: "Moderate-to-severe pain (Strict Rx)" },
+      { id: 26, name: "Buscopan 10mg (20 Tabs)", cat: "Pain & Inflammation", type: "OTC", price: 4300, desc: "Abdominal & menstrual cramp antispasmodic" },
+      { id: 27, name: "Felvin 20mg (10 Caps)", cat: "Pain & Inflammation", type: "OTC", price: 2600, desc: "Piroxicam capsules for acute joint pain" },
+      { id: 28, name: "Naproxen 500mg (10 Tabs)", cat: "Pain & Inflammation", type: "OTC", price: 2500, desc: "Long-acting anti-inflammatory tablets" },
+      { id: 29, name: "Robaxin 500mg (10 Tabs)", cat: "Pain & Inflammation", type: "RX", price: 3900, desc: "Methocarbamol muscle spasm relaxant" },
+      { id: 30, name: "Kool Relief Cooling Patch (2s)", cat: "Pain & Inflammation", type: "OTC", price: 1500, desc: "Hydrogel forehead strip for fever & migraine" },
 
       // 3. Cough, Cold & Allergy (16)
-      { id: 31, name: "Benylin Dry Cough Syrup (100ml)", cat: "Cough, Cold & Allergy", type: "OTC", price: "₦4,200", desc: "Soothing relief for dry, tickly coughs" },
-      { id: 32, name: "Benylin Chesty Cough (100ml)", cat: "Cough, Cold & Allergy", type: "OTC", price: "₦4,400", desc: "Guaifenesin expectorant to loosen chest phlegm" },
-      { id: 33, name: "Emzolyn Children's Cough Syrup (100ml)", cat: "Cough, Cold & Allergy", type: "OTC", price: "₦1,600", desc: "Pediatric cough & cold symptom relief" },
-      { id: 34, name: "Tutolin Expectorant (100ml)", cat: "Cough, Cold & Allergy", type: "OTC", price: "₦2,300", desc: "Bronchodilator & expectorant for productive cough" },
-      { id: 35, name: "Strepsils Honey & Lemon (24 Lozenges)", cat: "Cough, Cold & Allergy", type: "OTC", price: "₦3,900", desc: "Antiseptic throat lozenges for sore throat" },
-      { id: 36, name: "Loratadine 10mg (10 Tabs)", cat: "Cough, Cold & Allergy", type: "OTC", price: "₦1,200", desc: "24-hour non-drowsy allergy & hayfever relief" },
-      { id: 37, name: "Cetirizine 10mg (10 Tabs)", cat: "Cough, Cold & Allergy", type: "OTC", price: "₦1,100", desc: "Fast antihistamine for sneezing, itching & hives" },
-      { id: 38, name: "Piriton 4mg (30 Tabs)", cat: "Cough, Cold & Allergy", type: "OTC", price: "₦1,400", desc: "Chlorphenamine tablets for allergic reactions" },
-      { id: 39, name: "Procold Tablets (4 Tabs)", cat: "Cough, Cold & Allergy", type: "OTC", price: "₦600", desc: "Multi-symptom cold, sinus & catarrh relief" },
-      { id: 40, name: "Mixagrip Cold & Flu (4 Tabs)", cat: "Cough, Cold & Allergy", type: "OTC", price: "₦650", desc: "Nasal decongestant, analgesic & antihistamine" },
-      { id: 41, name: "Otrivin Adult Nasal Drops (10ml)", cat: "Cough, Cold & Allergy", type: "OTC", price: "₦3,700", desc: "Fast relief for blocked nose & sinus congestion" },
-      { id: 42, name: "Sterimar Sea Water Nasal Spray (50ml)", cat: "Cough, Cold & Allergy", type: "OTC", price: "₦6,200", desc: "Isotonic saline nasal hygiene spray for all ages" },
-      { id: 43, name: "Ventolin Inhaler 100mcg", cat: "Cough, Cold & Allergy", type: "RX", price: "₦6,800", desc: "Salbutamol reliever inhaler for asthma bronchospasm" },
-      { id: 44, name: "Seretide Evohaler 25/125mcg", cat: "Cough, Cold & Allergy", type: "RX", price: "₦18,500", desc: "Asthma maintenance preventer inhaler (Rx)" },
-      { id: 45, name: "Montelukast 10mg (14 Tabs)", cat: "Cough, Cold & Allergy", type: "RX", price: "₦4,800", desc: "Allergic rhinitis & asthma controller tablets" },
-      { id: 46, name: "Robb Ointment Jar (25g)", cat: "Cough, Cold & Allergy", type: "OTC", price: "₦950", desc: "Menthol & camphor vapour rub for chest & nose" },
+      { id: 31, name: "Benylin Dry Cough (100ml)", cat: "Cough, Cold & Allergy", type: "OTC", price: 4200, desc: "Soothing relief for dry, tickly coughs" },
+      { id: 32, name: "Benylin Chesty Cough (100ml)", cat: "Cough, Cold & Allergy", type: "OTC", price: 4400, desc: "Expectorant to clear chest congestion" },
+      { id: 33, name: "Emzolyn Children's Cough (100ml)", cat: "Cough, Cold & Allergy", type: "OTC", price: 1600, desc: "Pediatric cough & catarrh syrup" },
+      { id: 34, name: "Tutolin Expectorant (100ml)", cat: "Cough, Cold & Allergy", type: "OTC", price: 2300, desc: "Bronchodilator & mucus-clearing syrup" },
+      { id: 35, name: "Strepsils Honey & Lemon (24s)", cat: "Cough, Cold & Allergy", type: "OTC", price: 3900, desc: "Soothing antiseptic sore-throat lozenges" },
+      { id: 36, name: "Loratadine 10mg (10 Tabs)", cat: "Cough, Cold & Allergy", type: "OTC", price: 1200, desc: "24-hour non-drowsy allergy relief" },
+      { id: 37, name: "Cetirizine 10mg (10 Tabs)", cat: "Cough, Cold & Allergy", type: "OTC", price: 1100, desc: "Fast relief for sneezing, itching & hives" },
+      { id: 38, name: "Piriton 4mg (30 Tabs)", cat: "Cough, Cold & Allergy", type: "OTC", price: 1400, desc: "Chlorphenamine allergy control tablets" },
+      { id: 39, name: "Procold Tablets (4 Tabs)", cat: "Cough, Cold & Allergy", type: "OTC", price: 600, desc: "Multi-symptom cold & sinus relief" },
+      { id: 40, name: "Mixagrip Cold & Flu (4 Tabs)", cat: "Cough, Cold & Allergy", type: "OTC", price: 650, desc: "Nasal decongestant & fever relief" },
+      { id: 41, name: "Otrivin Adult Nasal Drops (10ml)", cat: "Cough, Cold & Allergy", type: "OTC", price: 3700, desc: "Fast relief for blocked nose & sinus" },
+      { id: 42, name: "Sterimar Sea Water Spray (50ml)", cat: "Cough, Cold & Allergy", type: "OTC", price: 6200, desc: "Isotonic saline nasal hygiene spray" },
+      { id: 43, name: "Ventolin Inhaler 100mcg", cat: "Cough, Cold & Allergy", type: "RX", price: 6800, desc: "Salbutamol asthma reliever inhaler" },
+      { id: 44, name: "Seretide Evohaler 25/125mcg", cat: "Cough, Cold & Allergy", type: "RX", price: 18500, desc: "Asthma maintenance preventer inhaler" },
+      { id: 45, name: "Montelukast 10mg (14 Tabs)", cat: "Cough, Cold & Allergy", type: "RX", price: 4800, desc: "Allergic rhinitis & asthma controller" },
+      { id: 46, name: "Robb Ointment Jar (25g)", cat: "Cough, Cold & Allergy", type: "OTC", price: 950, desc: "Menthol vapour rub for chest & congestion" },
 
       // 4. Digestive & Ulcer Care (16)
-      { id: 47, name: "Omeprazole 20mg (14 Caps)", cat: "Digestive & Ulcer Care", type: "OTC", price: "₦1,800", desc: "Proton pump inhibitor for acid reflux & peptic ulcer" },
-      { id: 48, name: "Nexium 40mg (14 Tabs)", cat: "Digestive & Ulcer Care", type: "RX", price: "₦14,500", desc: "Esomeprazole for GERD & erosive esophagitis" },
-      { id: 49, name: "Rabeprazole 20mg (14 Tabs)", cat: "Digestive & Ulcer Care", type: "OTC", price: "₦3,600", desc: "Rapid acid suppression for heartburn & gastritis" },
-      { id: 50, name: "Gaviscon Peppermint Liquid (200ml)", cat: "Digestive & Ulcer Care", type: "OTC", price: "₦5,800", desc: "Soothing alginate raft barrier against heartburn" },
-      { id: 51, name: "Gestid Suspension (200ml)", cat: "Digestive & Ulcer Care", type: "OTC", price: "₦2,400", desc: "Antacid & antiflatulent for gas and acidity" },
-      { id: 52, name: "Mist Mag (Magnesium Trisilicate 200ml)", cat: "Digestive & Ulcer Care", type: "OTC", price: "₦1,300", desc: "Classic liquid antacid for indigestion" },
-      { id: 53, name: "ORS Oral Rehydration Salts (5 Sachets)", cat: "Digestive & Ulcer Care", type: "OTC", price: "₦1,250", desc: "WHO low-osmolarity electrolyte replacement" },
-      { id: 54, name: "Zinc Sulphate 20mg (10 Tabs)", cat: "Digestive & Ulcer Care", type: "OTC", price: "₦950", desc: "Essential adjunct for pediatric acute diarrhea" },
-      { id: 55, name: "Loperamide 2mg (6 Caps)", cat: "Digestive & Ulcer Care", type: "OTC", price: "₦850", desc: "Fast control of acute non-infectious diarrhea" },
-      { id: 56, name: "Flagyl (Metronidazole) 400mg (10 Tabs)", cat: "Digestive & Ulcer Care", type: "RX", price: "₦1,200", desc: "Amoebic & anaerobic GI infection treatment (Rx)" },
-      { id: 57, name: "Albendazole 400mg (1 Chewable Tab)", cat: "Digestive & Ulcer Care", type: "OTC", price: "₦900", desc: "Single-dose broad-spectrum dewormer" },
-      { id: 58, name: "Combantrin Suspension (10ml)", cat: "Digestive & Ulcer Care", type: "OTC", price: "₦1,850", desc: "Pyrantel pamoate family deworming suspension" },
-      { id: 59, name: "Dulcolax 5mg (10 Tabs)", cat: "Digestive & Ulcer Care", type: "OTC", price: "₦2,200", desc: "Bisacodyl overnight relief for occasional constipation" },
-      { id: 60, name: "Lactulose Solution (200ml)", cat: "Digestive & Ulcer Care", type: "OTC", price: "₦4,100", desc: "Gentle osmotic stool softener safe in pregnancy" },
-      { id: 61, name: "Enterogermina Probiotic (10 Vials)", cat: "Digestive & Ulcer Care", type: "OTC", price: "₦9,200", desc: "Bacillus clausii spores to restore gut flora" },
-      { id: 62, name: "Anusol Cream (23g)", cat: "Digestive & Ulcer Care", type: "OTC", price: "₦5,400", desc: "Soothing relief for internal & external hemorrhoids" },
+      { id: 47, name: "Omeprazole 20mg (14 Caps)", cat: "Digestive & Ulcer Care", type: "OTC", price: 1800, desc: "Acid reflux & peptic ulcer PPI relief" },
+      { id: 48, name: "Nexium 40mg (14 Tabs)", cat: "Digestive & Ulcer Care", type: "RX", price: 14500, desc: "Esomeprazole for GERD & severe reflux" },
+      { id: 49, name: "Rabeprazole 20mg (14 Tabs)", cat: "Digestive & Ulcer Care", type: "OTC", price: 3600, desc: "Rapid acid suppression for heartburn" },
+      { id: 50, name: "Gaviscon Peppermint (200ml)", cat: "Digestive & Ulcer Care", type: "OTC", price: 5800, desc: "Soothing barrier against acid heartburn" },
+      { id: 51, name: "Gestid Suspension (200ml)", cat: "Digestive & Ulcer Care", type: "OTC", price: 2400, desc: "Antacid & antiflatulent for gas & acidity" },
+      { id: 52, name: "Mist Mag Antacid (200ml)", cat: "Digestive & Ulcer Care", type: "OTC", price: 1300, desc: "Magnesium trisilicate indigestion liquid" },
+      { id: 53, name: "ORS Rehydration Salts (5s)", cat: "Digestive & Ulcer Care", type: "OTC", price: 1250, desc: "WHO electrolyte hydration sachets" },
+      { id: 54, name: "Zinc Sulphate 20mg (10 Tabs)", cat: "Digestive & Ulcer Care", type: "OTC", price: 950, desc: "Pediatric acute diarrhea recovery adjunct" },
+      { id: 55, name: "Loperamide 2mg (6 Caps)", cat: "Digestive & Ulcer Care", type: "OTC", price: 850, desc: "Fast control of acute diarrhea" },
+      { id: 56, name: "Flagyl 400mg (10 Tabs)", cat: "Digestive & Ulcer Care", type: "RX", price: 1200, desc: "Metronidazole for amoebic GI infections" },
+      { id: 57, name: "Albendazole 400mg (1 Tab)", cat: "Digestive & Ulcer Care", type: "OTC", price: 900, desc: "Single-dose broad-spectrum dewormer" },
+      { id: 58, name: "Combantrin Suspension (10ml)", cat: "Digestive & Ulcer Care", type: "OTC", price: 1850, desc: "Family deworming oral suspension" },
+      { id: 59, name: "Dulcolax 5mg (10 Tabs)", cat: "Digestive & Ulcer Care", type: "OTC", price: 2200, desc: "Overnight relief for occasional constipation" },
+      { id: 60, name: "Lactulose Solution (200ml)", cat: "Digestive & Ulcer Care", type: "OTC", price: 4100, desc: "Gentle osmotic stool softener" },
+      { id: 61, name: "Enterogermina Probiotic (10s)", cat: "Digestive & Ulcer Care", type: "OTC", price: 9200, desc: "Restores healthy gut flora after antibiotics" },
+      { id: 62, name: "Anusol Cream (23g)", cat: "Digestive & Ulcer Care", type: "OTC", price: 5400, desc: "Soothing relief for hemorrhoids (piles)" },
 
-      // 5. Antibiotics & Antifungals (15 - Rx)
-      { id: 63, name: "Augmentin 625mg (14 Tabs)", cat: "Antibiotics & Antifungals", type: "RX", price: "₦16,800", desc: "Amoxicillin/Clavulanate broad-spectrum antibiotic" },
-      { id: 64, name: "Augmentin 457mg/5ml Suspension (70ml)", cat: "Antibiotics & Antifungals", type: "RX", price: "₦11,200", desc: "Pediatric co-amoxiclav oral suspension" },
-      { id: 65, name: "Amoxicillin 500mg (10 Caps)", cat: "Antibiotics & Antifungals", type: "RX", price: "₦1,800", desc: "Penicillin antibiotic for respiratory & ENT infections" },
-      { id: 66, name: "Azithromycin 500mg (3 Tabs)", cat: "Antibiotics & Antifungals", type: "RX", price: "₦3,900", desc: "Macrolide 3-day antibiotic course (Rx)" },
-      { id: 67, name: "Cefuroxime Axetil 500mg (10 Tabs)", cat: "Antibiotics & Antifungals", type: "RX", price: "₦7,800", desc: "Second-generation cephalosporin antibiotic" },
-      { id: 68, name: "Ciprofloxacin 500mg (10 Tabs)", cat: "Antibiotics & Antifungals", type: "RX", price: "₦2,600", desc: "Fluoroquinolone for UTI & enteric infections (Rx)" },
-      { id: 69, name: "Levofloxacin 500mg (5 Tabs)", cat: "Antibiotics & Antifungals", type: "RX", price: "₦3,500", desc: "Once-daily respiratory & urinary antibiotic" },
-      { id: 70, name: "Doxycycline 100mg (10 Caps)", cat: "Antibiotics & Antifungals", type: "RX", price: "₦1,900", desc: "Tetracycline antibiotic (Rx verification required)" },
-      { id: 71, name: "Fluconazole 150mg (1 Cap)", cat: "Antibiotics & Antifungals", type: "OTC", price: "₦1,600", desc: "Single-dose oral treatment for vaginal candidiasis" },
-      { id: 72, name: "Canesten V6 Vaginal Tablets + Applicator", cat: "Antibiotics & Antifungals", type: "OTC", price: "₦4,500", desc: "Clotrimazole 6-day yeast infection therapy" },
-      { id: 73, name: "Canesten Cream 1% (20g)", cat: "Antibiotics & Antifungals", type: "OTC", price: "₦3,200", desc: "Topical clotrimazole for ringworm & athlete's foot" },
-      { id: 74, name: "Funbact-A Triple Action Cream (30g)", cat: "Antibiotics & Antifungals", type: "RX", price: "₦1,800", desc: "Antifungal/antibacterial/steroid cream (Short-term Rx)" },
-      { id: 75, name: "Nystatin Oral Drops (30ml)", cat: "Antibiotics & Antifungals", type: "RX", price: "₦2,400", desc: "Oral thrush antifungal suspension for infants & adults" },
-      { id: 76, name: "Cefixime 400mg (5 Caps)", cat: "Antibiotics & Antifungals", type: "RX", price: "₦5,600", desc: "Third-generation oral cephalosporin (Rx)" },
-      { id: 77, name: "Nitrofurantoin 100mg (14 Caps)", cat: "Antibiotics & Antifungals", type: "RX", price: "₦3,100", desc: "Targeted urinary tract infection antibiotic" },
+      // 5. Antibiotics & Antifungals (15)
+      { id: 63, name: "Augmentin 625mg (14 Tabs)", cat: "Antibiotics & Antifungals", type: "RX", price: 16800, desc: "Co-amoxiclav broad-spectrum antibiotic" },
+      { id: 64, name: "Augmentin Suspension (70ml)", cat: "Antibiotics & Antifungals", type: "RX", price: 11200, desc: "Pediatric 457mg/5ml oral suspension" },
+      { id: 65, name: "Amoxicillin 500mg (10 Caps)", cat: "Antibiotics & Antifungals", type: "RX", price: 1800, desc: "Penicillin respiratory & ENT antibiotic" },
+      { id: 66, name: "Azithromycin 500mg (3 Tabs)", cat: "Antibiotics & Antifungals", type: "RX", price: 3900, desc: "3-day macrolide antibiotic course" },
+      { id: 67, name: "Cefuroxime 500mg (10 Tabs)", cat: "Antibiotics & Antifungals", type: "RX", price: 7800, desc: "2nd-generation cephalosporin antibiotic" },
+      { id: 68, name: "Ciprofloxacin 500mg (10 Tabs)", cat: "Antibiotics & Antifungals", type: "RX", price: 2600, desc: "UTI & enteric bacterial infection therapy" },
+      { id: 69, name: "Levofloxacin 500mg (5 Tabs)", cat: "Antibiotics & Antifungals", type: "RX", price: 3500, desc: "Once-daily respiratory & urinary antibiotic" },
+      { id: 70, name: "Doxycycline 100mg (10 Caps)", cat: "Antibiotics & Antifungals", type: "RX", price: 1900, desc: "Tetracycline antibiotic capsules" },
+      { id: 71, name: "Fluconazole 150mg (1 Cap)", cat: "Antibiotics & Antifungals", type: "OTC", price: 1600, desc: "Single-dose oral candidiasis treatment" },
+      { id: 72, name: "Canesten V6 Vaginal Tabs", cat: "Antibiotics & Antifungals", type: "OTC", price: 4500, desc: "Clotrimazole 6-day yeast infection pack" },
+      { id: 73, name: "Canesten Cream 1% (20g)", cat: "Antibiotics & Antifungals", type: "OTC", price: 3200, desc: "Topical antifungal for ringworm & skin" },
+      { id: 74, name: "Funbact-A Cream (30g)", cat: "Antibiotics & Antifungals", type: "RX", price: 1800, desc: "Triple-action topical cream (Short-term Rx)" },
+      { id: 75, name: "Nystatin Oral Drops (30ml)", cat: "Antibiotics & Antifungals", type: "RX", price: 2400, desc: "Oral thrush suspension for infants & adults" },
+      { id: 76, name: "Cefixime 400mg (5 Caps)", cat: "Antibiotics & Antifungals", type: "RX", price: 5600, desc: "3rd-generation oral cephalosporin" },
+      { id: 77, name: "Nitrofurantoin 100mg (14 Caps)", cat: "Antibiotics & Antifungals", type: "RX", price: 3100, desc: "Targeted urinary tract antibiotic" },
 
-      // 6. Chronic Care: BP, Heart & Diabetes (18 - Rx)
-      { id: 78, name: "Amlodipine 5mg (30 Tabs)", cat: "Chronic Care (BP & Diabetes)", type: "RX", price: "₦2,400", desc: "Calcium channel blocker for blood pressure control" },
-      { id: 79, name: "Amlodipine 10mg (30 Tabs)", cat: "Chronic Care (BP & Diabetes)", type: "RX", price: "₦3,200", desc: "Once-daily antihypertensive maintenance refill" },
-      { id: 80, name: "Lisinopril 10mg (28 Tabs)", cat: "Chronic Care (BP & Diabetes)", type: "RX", price: "₦3,500", desc: "ACE inhibitor for hypertension & kidney protection" },
-      { id: 81, name: "Losartan 50mg (28 Tabs)", cat: "Chronic Care (BP & Diabetes)", type: "RX", price: "₦4,600", desc: "ARB blood pressure medication" },
-      { id: 82, name: "Exforge 5/160mg (28 Tabs)", cat: "Chronic Care (BP & Diabetes)", type: "RX", price: "₦24,500", desc: "Amlodipine + Valsartan dual hypertension therapy" },
-      { id: 83, name: "Moduretic Tablets (30 Tabs)", cat: "Chronic Care (BP & Diabetes)", type: "RX", price: "₦3,800", desc: "Amiloride + Hydrochlorothiazide diuretic" },
-      { id: 84, name: "Nifedipine Retard 20mg (30 Tabs)", cat: "Chronic Care (BP & Diabetes)", type: "RX", price: "₦2,900", desc: "Sustained-release antihypertensive tablets" },
-      { id: 85, name: "Vasoprin (Low-Dose Aspirin 75mg, 30 Tabs)", cat: "Chronic Care (BP & Diabetes)", type: "OTC", price: "₦1,100", desc: "Cardiovascular antiplatelet prophylaxis" },
-      { id: 86, name: "Atorvastatin 20mg (30 Tabs)", cat: "Chronic Care (BP & Diabetes)", type: "RX", price: "₦5,400", desc: "Cholesterol & lipid-lowering statin therapy" },
-      { id: 87, name: "Rosuvastatin 10mg (28 Tabs)", cat: "Chronic Care (BP & Diabetes)", type: "RX", price: "₦7,200", desc: "High-potency LDL cholesterol management" },
-      { id: 88, name: "Glucophage (Metformin) 500mg (30 Tabs)", cat: "Chronic Care (BP & Diabetes)", type: "RX", price: "₦4,200", desc: "First-line Type 2 diabetes blood sugar control" },
-      { id: 89, name: "Glucophage XR 500mg (30 Tabs)", cat: "Chronic Care (BP & Diabetes)", type: "RX", price: "₦6,800", desc: "Extended-release gentle-stomach Metformin" },
-      { id: 90, name: "Daonil (Glibenclamide) 5mg (30 Tabs)", cat: "Chronic Care (BP & Diabetes)", type: "RX", price: "₦2,800", desc: "Oral sulfonylurea blood glucose lowering agent" },
-      { id: 91, name: "Amaryl (Glimepiride) 2mg (30 Tabs)", cat: "Chronic Care (BP & Diabetes)", type: "RX", price: "₦8,900", desc: "Once-daily Type 2 diabetes tablet" },
-      { id: 92, name: "Galvus Met 50/850mg (30 Tabs)", cat: "Chronic Care (BP & Diabetes)", type: "RX", price: "₦22,000", desc: "Vildagliptin + Metformin combination therapy" },
-      { id: 93, name: "Mixtard 30 Insulin Vial (10ml)", cat: "Chronic Care (BP & Diabetes)", type: "RX", price: "₦14,800", desc: "Cold-chain human insulin (Ice-pack Benin delivery)" },
-      { id: 94, name: "Lantus SoloStar Insulin Pen", cat: "Chronic Care (BP & Diabetes)", type: "RX", price: "₦19,500", desc: "Insulin glargine 24-hour basal pen (Cold-chain)" },
-      { id: 95, name: "Clopidogrel 75mg (28 Tabs)", cat: "Chronic Care (BP & Diabetes)", type: "RX", price: "₦6,400", desc: "Antiplatelet cardiovascular protection" },
+      // 6. Chronic Care: BP & Diabetes (18)
+      { id: 78, name: "Amlodipine 5mg (30 Tabs)", cat: "Chronic Care (BP & Diabetes)", type: "RX", price: 2400, desc: "Calcium channel blocker BP refill" },
+      { id: 79, name: "Amlodipine 10mg (30 Tabs)", cat: "Chronic Care (BP & Diabetes)", type: "RX", price: 3200, desc: "Once-daily hypertension maintenance" },
+      { id: 80, name: "Lisinopril 10mg (28 Tabs)", cat: "Chronic Care (BP & Diabetes)", type: "RX", price: 3500, desc: "ACE inhibitor for BP & renal protection" },
+      { id: 81, name: "Losartan 50mg (28 Tabs)", cat: "Chronic Care (BP & Diabetes)", type: "RX", price: 4600, desc: "ARB blood pressure control tablets" },
+      { id: 82, name: "Exforge 5/160mg (28 Tabs)", cat: "Chronic Care (BP & Diabetes)", type: "RX", price: 24500, desc: "Amlodipine + Valsartan dual BP therapy" },
+      { id: 83, name: "Moduretic Tablets (30 Tabs)", cat: "Chronic Care (BP & Diabetes)", type: "RX", price: 3800, desc: "Potassium-sparing diuretic refill" },
+      { id: 84, name: "Nifedipine Retard 20mg (30s)", cat: "Chronic Care (BP & Diabetes)", type: "RX", price: 2900, desc: "Sustained-release antihypertensive" },
+      { id: 85, name: "Vasoprin 75mg (30 Tabs)", cat: "Chronic Care (BP & Diabetes)", type: "OTC", price: 1100, desc: "Low-dose aspirin heart protection" },
+      { id: 86, name: "Atorvastatin 20mg (30 Tabs)", cat: "Chronic Care (BP & Diabetes)", type: "RX", price: 5400, desc: "Cholesterol-lowering statin tablets" },
+      { id: 87, name: "Rosuvastatin 10mg (28 Tabs)", cat: "Chronic Care (BP & Diabetes)", type: "RX", price: 7200, desc: "Potent LDL cholesterol management" },
+      { id: 88, name: "Glucophage 500mg (30 Tabs)", cat: "Chronic Care (BP & Diabetes)", type: "RX", price: 4200, desc: "Metformin Type 2 diabetes control" },
+      { id: 89, name: "Glucophage XR 500mg (30s)", cat: "Chronic Care (BP & Diabetes)", type: "RX", price: 6800, desc: "Extended-release gentle Metformin" },
+      { id: 90, name: "Daonil 5mg (30 Tabs)", cat: "Chronic Care (BP & Diabetes)", type: "RX", price: 2800, desc: "Glibenclamide blood sugar tablets" },
+      { id: 91, name: "Amaryl 2mg (30 Tabs)", cat: "Chronic Care (BP & Diabetes)", type: "RX", price: 8900, desc: "Glimepiride once-daily diabetes refill" },
+      { id: 92, name: "Galvus Met 50/850mg (30s)", cat: "Chronic Care (BP & Diabetes)", type: "RX", price: 22000, desc: "Vildagliptin + Metformin combination" },
+      { id: 93, name: "Mixtard 30 Insulin (10ml)", cat: "Chronic Care (BP & Diabetes)", type: "RX", price: 14800, desc: "Cold-chain insulin (Ice-pack delivery)" },
+      { id: 94, name: "Lantus SoloStar Insulin Pen", cat: "Chronic Care (BP & Diabetes)", type: "RX", price: 19500, desc: "24-hour basal insulin pen (Cold-chain)" },
+      { id: 95, name: "Clopidogrel 75mg (28 Tabs)", cat: "Chronic Care (BP & Diabetes)", type: "RX", price: 6400, desc: "Cardiovascular antiplatelet protection" },
 
-      // 7. Vitamins, Immunity & Blood Tonics (18)
-      { id: 96, name: "Immunace Original (30 Tabs)", cat: "Vitamins & Blood Tonics", type: "OTC", price: "₦11,500", desc: "Vitabiotics antioxidant & immune micronutrient support" },
-      { id: 97, name: "Wellman Original (30 Tabs)", cat: "Vitamins & Blood Tonics", type: "OTC", price: "₦12,200", desc: "Comprehensive daily multivitamin & energy support for men" },
-      { id: 98, name: "Wellwoman Original (30 Caps)", cat: "Vitamins & Blood Tonics", type: "OTC", price: "₦12,200", desc: "Evening primrose & starflower multivitamin for women" },
-      { id: 99, name: "Wellkid Immune Chewable (30 Tabs)", cat: "Vitamins & Blood Tonics", type: "OTC", price: "₦10,800", desc: "Children's ages 4–12 multivitamin & immunity support" },
-      { id: 100, name: "Astymin Liquid Tonic (200ml)", cat: "Vitamins & Blood Tonics", type: "OTC", price: "₦3,900", desc: "Essential amino acids & multivitamin vitality tonic" },
-      { id: 101, name: "Chemiron Blood Tonic (200ml)", cat: "Vitamins & Blood Tonics", type: "OTC", price: "₦2,200", desc: "Iron, folic acid & B-complex blood builder" },
-      { id: 102, name: "Fesolate (Ferrous Sulphate 30 Tabs)", cat: "Vitamins & Blood Tonics", type: "OTC", price: "₦950", desc: "Iron supplement for iron-deficiency anemia" },
-      { id: 103, name: "Folic Acid 5mg (30 Tabs)", cat: "Vitamins & Blood Tonics", type: "OTC", price: "₦650", desc: "Essential folate for red blood cell & prenatal health" },
-      { id: 104, name: "Emzor Vitamin C 100mg (100 Tabs)", cat: "Vitamins & Blood Tonics", type: "OTC", price: "₦1,100", desc: "Daily chewable ascorbic acid immune support" },
-      { id: 105, name: "Redoxon Vitamin C + Zinc Effervescent (10s)", cat: "Vitamins & Blood Tonics", type: "OTC", price: "₦5,600", desc: "Double-action fizzy immune booster tablets" },
-      { id: 106, name: "Osteocare Original (30 Tabs)", cat: "Vitamins & Blood Tonics", type: "OTC", price: "₦9,800", desc: "Calcium, Magnesium, Vitamin D3 & Zinc for strong bones" },
-      { id: 107, name: "Seven Seas Cod Liver Oil (60 Caps)", cat: "Vitamins & Blood Tonics", type: "OTC", price: "₦6,900", desc: "Omega-3 fatty acids with Vitamins A & D" },
-      { id: 108, name: "Vitamin D3 2000 IU (30 Softgels)", cat: "Vitamins & Blood Tonics", type: "OTC", price: "₦4,800", desc: "Cholecalciferol bone & immune health supplement" },
-      { id: 109, name: "Vitamin B-Complex (100 Tabs)", cat: "Vitamins & Blood Tonics", type: "OTC", price: "₦1,200", desc: "B1, B2, B3, B6 energy & metabolism tablets" },
-      { id: 110, name: "Centrum Adults Multivitamin (30 Tabs)", cat: "Vitamins & Blood Tonics", type: "OTC", price: "₦13,500", desc: "Complete A-to-Zinc daily micronutrient formula" },
-      { id: 111, name: "Jovita Multi-Action Capsules (30 Caps)", cat: "Vitamins & Blood Tonics", type: "OTC", price: "₦4,500", desc: "Ginseng, vitamins & minerals for stress & stamina" },
-      { id: 112, name: "Zinc + Vitamin C Lozenges (20s)", cat: "Vitamins & Blood Tonics", type: "OTC", price: "₦2,400", desc: "Soothing immune defense throat drops" },
-      { id: 113, name: "Abidec Multivitamin Drops (25ml)", cat: "Vitamins & Blood Tonics", type: "OTC", price: "₦5,900", desc: "Infant & baby daily essential vitamin drops" },
+      // 7. Vitamins & Blood Tonics (18)
+      { id: 96, name: "Immunace Original (30 Tabs)", cat: "Vitamins & Blood Tonics", type: "OTC", price: 11500, desc: "Vitabiotics antioxidant immune support" },
+      { id: 97, name: "Wellman Original (30 Tabs)", cat: "Vitamins & Blood Tonics", type: "OTC", price: 12200, desc: "Daily multivitamin & vitality for men" },
+      { id: 98, name: "Wellwoman Original (30 Caps)", cat: "Vitamins & Blood Tonics", type: "OTC", price: 12200, desc: "Daily multivitamin & balance for women" },
+      { id: 99, name: "Wellkid Immune Chewable (30s)", cat: "Vitamins & Blood Tonics", type: "OTC", price: 10800, desc: "Kids ages 4–12 multivitamin tablets" },
+      { id: 100, name: "Astymin Liquid Tonic (200ml)", cat: "Vitamins & Blood Tonics", type: "OTC", price: 3900, desc: "Amino acids & multivitamin recovery tonic" },
+      { id: 101, name: "Chemiron Blood Tonic (200ml)", cat: "Vitamins & Blood Tonics", type: "OTC", price: 2200, desc: "Iron, folic acid & B-complex blood builder" },
+      { id: 102, name: "Fesolate Iron 200mg (30 Tabs)", cat: "Vitamins & Blood Tonics", type: "OTC", price: 950, desc: "Ferrous sulphate for iron deficiency" },
+      { id: 103, name: "Folic Acid 5mg (30 Tabs)", cat: "Vitamins & Blood Tonics", type: "OTC", price: 650, desc: "Essential red blood cell & prenatal folate" },
+      { id: 104, name: "Emzor Vitamin C 100mg (100s)", cat: "Vitamins & Blood Tonics", type: "OTC", price: 1100, desc: "Daily chewable ascorbic acid tablets" },
+      { id: 105, name: "Redoxon Vit C + Zinc (10s)", cat: "Vitamins & Blood Tonics", type: "OTC", price: 5600, desc: "Effervescent fizzy immune booster" },
+      { id: 106, name: "Osteocare Original (30 Tabs)", cat: "Vitamins & Blood Tonics", type: "OTC", price: 9800, desc: "Calcium, Magnesium, Vit D3 & Zinc" },
+      { id: 107, name: "Seven Seas Cod Liver Oil (60s)", cat: "Vitamins & Blood Tonics", type: "OTC", price: 6900, desc: "Omega-3 fatty acids + Vitamins A & D" },
+      { id: 108, name: "Vitamin D3 2000 IU (30 Caps)", cat: "Vitamins & Blood Tonics", type: "OTC", price: 4800, desc: "Cholecalciferol bone & immune softgels" },
+      { id: 109, name: "Vitamin B-Complex (100 Tabs)", cat: "Vitamins & Blood Tonics", type: "OTC", price: 1200, desc: "B1, B2, B3, B6 energy metabolism pack" },
+      { id: 110, name: "Centrum Adults (30 Tabs)", cat: "Vitamins & Blood Tonics", type: "OTC", price: 13500, desc: "Complete A-to-Zinc daily multivitamin" },
+      { id: 111, name: "Jovita Multi-Action (30 Caps)", cat: "Vitamins & Blood Tonics", type: "OTC", price: 4500, desc: "Ginseng & multivitamins for daily stamina" },
+      { id: 112, name: "Zinc + Vit C Lozenges (20s)", cat: "Vitamins & Blood Tonics", type: "OTC", price: 2400, desc: "Immune defense soothing throat drops" },
+      { id: 113, name: "Abidec Infant Drops (25ml)", cat: "Vitamins & Blood Tonics", type: "OTC", price: 5900, desc: "Daily essential vitamins for babies" },
 
       // 8. Mother, Baby & Sexual Health (15)
-      { id: 114, name: "Pregnacare Original (30 Tabs)", cat: "Mother, Baby & Sexual Health", type: "OTC", price: "₦11,800", desc: "400mcg Folic Acid, Vitamin D & 19 prenatal nutrients" },
-      { id: 115, name: "Pregnacare Plus Omega-3 (56 Tabs/Caps)", cat: "Mother, Baby & Sexual Health", type: "OTC", price: "₦17,500", desc: "Dual-pack prenatal vitamins + high-purity DHA capsules" },
-      { id: 116, name: "Pregnacare Breast-feeding (84 Tabs/Caps)", cat: "Mother, Baby & Sexual Health", type: "OTC", price: "₦18,200", desc: "Postnatal micronutrient & Calcium support for nursing mums" },
-      { id: 117, name: "Infacol Wind Drops (50ml)", cat: "Mother, Baby & Sexual Health", type: "OTC", price: "₦6,400", desc: "Simethicone relief for infant colic & trapped wind" },
-      { id: 118, name: "Bonnisan Infant Drops (30ml)", cat: "Mother, Baby & Sexual Health", type: "OTC", price: "₦2,800", desc: "Herbal digestive & appetite tonic for babies" },
-      { id: 119, name: "Sudocrem Antiseptic Healing Cream (125g)", cat: "Mother, Baby & Sexual Health", type: "OTC", price: "₦6,900", desc: "Soothing barrier cream for nappy rash & chafing" },
-      { id: 120, name: "Clearblue Rapid Detection Pregnancy Test", cat: "Mother, Baby & Sexual Health", type: "OTC", price: "₦4,200", desc: "Over 99% accurate early urine pregnancy test stick" },
-      { id: 121, name: "Standard Urine Pregnancy Test Strip", cat: "Mother, Baby & Sexual Health", type: "OTC", price: "₦500", desc: "Fast hCG dip-strip pregnancy test" },
-      { id: 122, name: "Postinor-2 (Levonorgestrel 0.75mg, 2 Tabs)", cat: "Mother, Baby & Sexual Health", type: "OTC", price: "₦2,500", desc: "Emergency contraceptive pill (within 72 hours)" },
-      { id: 123, name: "Microgynon ED (28 Tabs)", cat: "Mother, Baby & Sexual Health", type: "OTC", price: "₦1,200", desc: "Combined daily oral contraceptive cycle pack" },
-      { id: 124, name: "Durex Featherlite Condoms (3 Pack)", cat: "Mother, Baby & Sexual Health", type: "OTC", price: "₦2,400", desc: "Ultra-thin lubricated latex condoms" },
-      { id: 125, name: "K-Y Jelly Personal Lubricant (50g)", cat: "Mother, Baby & Sexual Health", type: "OTC", price: "₦4,600", desc: "Water-based sterile personal lubricating gel" },
-      { id: 126, name: "Ovulation Predictor Test Strips (5s)", cat: "Mother, Baby & Sexual Health", type: "OTC", price: "₦3,500", desc: "LH surge fertility tracking test kit" },
-      { id: 127, name: "Wellbaby Multi-vitamin Liquid (150ml)", cat: "Mother, Baby & Sexual Health", type: "OTC", price: "₦9,600", desc: "14 vitamins & minerals for infants 6 months–4 years" },
-      { id: 128, name: "Teething Gel (Bonjela Junior 15g)", cat: "Mother, Baby & Sexual Health", type: "OTC", price: "₦3,900", desc: "Sugar-free soothing gel for baby teething discomfort" },
+      { id: 114, name: "Pregnacare Original (30 Tabs)", cat: "Mother, Baby & Sexual Health", type: "OTC", price: 11800, desc: "400mcg Folic Acid & 19 prenatal nutrients" },
+      { id: 115, name: "Pregnacare Plus Omega-3 (56s)", cat: "Mother, Baby & Sexual Health", type: "OTC", price: 17500, desc: "Prenatal tablets + high-purity DHA capsules" },
+      { id: 116, name: "Pregnacare Breast-feeding (84s)", cat: "Mother, Baby & Sexual Health", type: "OTC", price: 18200, desc: "Postnatal Calcium & Omega-3 support" },
+      { id: 117, name: "Infacol Wind Drops (50ml)", cat: "Mother, Baby & Sexual Health", type: "OTC", price: 6400, desc: "Fast relief for infant colic & trapped wind" },
+      { id: 118, name: "Bonnisan Infant Drops (30ml)", cat: "Mother, Baby & Sexual Health", type: "OTC", price: 2800, desc: "Gentle digestive & appetite baby drops" },
+      { id: 119, name: "Sudocrem Healing Cream (125g)", cat: "Mother, Baby & Sexual Health", type: "OTC", price: 6900, desc: "Antiseptic barrier cream for nappy rash" },
+      { id: 120, name: "Clearblue Pregnancy Test", cat: "Mother, Baby & Sexual Health", type: "OTC", price: 4200, desc: "Over 99% accurate rapid test stick" },
+      { id: 121, name: "Standard Pregnancy Test Strip", cat: "Mother, Baby & Sexual Health", type: "OTC", price: 500, desc: "Fast hCG urine dip-strip test" },
+      { id: 122, name: "Postinor-2 (2 Tabs)", cat: "Mother, Baby & Sexual Health", type: "OTC", price: 2500, desc: "Emergency contraceptive (within 72 hrs)" },
+      { id: 123, name: "Microgynon ED (28 Tabs)", cat: "Mother, Baby & Sexual Health", type: "OTC", price: 1200, desc: "Combined daily oral contraceptive pack" },
+      { id: 124, name: "Durex Featherlite Condoms (3s)", cat: "Mother, Baby & Sexual Health", type: "OTC", price: 2400, desc: "Ultra-thin lubricated latex condoms" },
+      { id: 125, name: "K-Y Jelly Lubricant (50g)", cat: "Mother, Baby & Sexual Health", type: "OTC", price: 4600, desc: "Water-based sterile personal lubricant" },
+      { id: 126, name: "Ovulation Test Strips (5s)", cat: "Mother, Baby & Sexual Health", type: "OTC", price: 3500, desc: "LH surge fertility tracking kit" },
+      { id: 127, name: "Wellbaby Multi-vitamin (150ml)", cat: "Mother, Baby & Sexual Health", type: "OTC", price: 9600, desc: "14 vitamins & minerals for 6m–4yrs" },
+      { id: 128, name: "Bonjela Junior Teething Gel (15g)", cat: "Mother, Baby & Sexual Health", type: "OTC", price: 3900, desc: "Sugar-free soothing baby teething gel" },
 
       // 9. Eye, Ear, Skin & First Aid (14)
-      { id: 129, name: "Chloramphenicol 0.5% Eye Drops (10ml)", cat: "Eye, Ear, Skin & First Aid", type: "RX", price: "₦1,200", desc: "Antibiotic eye drops for bacterial conjunctivitis" },
-      { id: 130, name: "Systane Ultra Lubricant Eye Drops (10ml)", cat: "Eye, Ear, Skin & First Aid", type: "OTC", price: "₦7,800", desc: "Extended relief for dry, irritated or screen-tired eyes" },
-      { id: 131, name: "Visine Original Redness Relief (15ml)", cat: "Eye, Ear, Skin & First Aid", type: "OTC", price: "₦4,500", desc: "Fast relief for minor eye redness & irritation" },
-      { id: 132, name: "Cerumol Ear Drops (11ml)", cat: "Eye, Ear, Skin & First Aid", type: "OTC", price: "₦4,900", desc: "Gentle earwax softening & removal drops" },
-      { id: 133, name: "Hydrocortisone 1% Cream (15g)", cat: "Eye, Ear, Skin & First Aid", type: "OTC", price: "₦1,600", desc: "Mild topical steroid for insect bites, eczema & rashes" },
-      { id: 134, name: "Calamine Lotion (100ml)", cat: "Eye, Ear, Skin & First Aid", type: "OTC", price: "₦1,100", desc: "Cooling antipruritic lotion for heat rash & chickenpox" },
-      { id: 135, name: "Nixoderm Ointment (17.7g)", cat: "Eye, Ear, Skin & First Aid", type: "OTC", price: "₦1,400", desc: "Antiseptic cream for pimples, ringworm & skin blemishes" },
-      { id: 136, name: "Savlon Antiseptic Liquid (250ml)", cat: "Eye, Ear, Skin & First Aid", type: "OTC", price: "₦2,800", desc: "Gentle antiseptic wash for cuts, grazes & first aid" },
-      { id: 137, name: "Dettol Antiseptic Liquid (250ml)", cat: "Eye, Ear, Skin & First Aid", type: "OTC", price: "₦2,900", desc: "Trusted disinfectant for first aid & personal hygiene" },
-      { id: 138, name: "Methylated Spirit (100ml)", cat: "Eye, Ear, Skin & First Aid", type: "OTC", price: "₦850", desc: "Skin disinfection & wound cleansing solution" },
-      { id: 139, name: "Hydrogen Peroxide 6% (100ml)", cat: "Eye, Ear, Skin & First Aid", type: "OTC", price: "₦800", desc: "Antiseptic wound wash & oral rinse" },
-      { id: 140, name: "Elastoplast Fabric Plasters (20 Strips)", cat: "Eye, Ear, Skin & First Aid", type: "OTC", price: "₦1,900", desc: "Flexible breathable adhesive wound dressings" },
-      { id: 141, name: "Sterile Gauze Swabs + Crepe Bandage Pack", cat: "Eye, Ear, Skin & First Aid", type: "OTC", price: "₦2,200", desc: "Essential home & car first-aid dressing bundle" },
-      { id: 142, name: "Dermazin (Silver Sulfadiazine 50g)", cat: "Eye, Ear, Skin & First Aid", type: "RX", price: "₦4,600", desc: "Antimicrobial cream for minor & moderate burns" },
+      { id: 129, name: "Chloramphenicol Eye Drops (10ml)", cat: "Eye, Ear, Skin & First Aid", type: "RX", price: 1200, desc: "Antibiotic drops for bacterial eye infection" },
+      { id: 130, name: "Systane Ultra Eye Drops (10ml)", cat: "Eye, Ear, Skin & First Aid", type: "OTC", price: 7800, desc: "Lubricant drops for dry, tired eyes" },
+      { id: 131, name: "Visine Redness Relief (15ml)", cat: "Eye, Ear, Skin & First Aid", type: "OTC", price: 4500, desc: "Fast relief for minor eye irritation" },
+      { id: 132, name: "Cerumol Ear Drops (11ml)", cat: "Eye, Ear, Skin & First Aid", type: "OTC", price: 4900, desc: "Gentle earwax softening & removal drops" },
+      { id: 133, name: "Hydrocortisone 1% Cream (15g)", cat: "Eye, Ear, Skin & First Aid", type: "OTC", price: 1600, desc: "Soothing cream for bites, eczema & rashes" },
+      { id: 134, name: "Calamine Lotion (100ml)", cat: "Eye, Ear, Skin & First Aid", type: "OTC", price: 1100, desc: "Cooling lotion for heat rash & itching" },
+      { id: 135, name: "Nixoderm Ointment (17.7g)", cat: "Eye, Ear, Skin & First Aid", type: "OTC", price: 1400, desc: "Antiseptic ointment for blemishes & ringworm" },
+      { id: 136, name: "Savlon Antiseptic Liquid (250ml)", cat: "Eye, Ear, Skin & First Aid", type: "OTC", price: 2800, desc: "Gentle antiseptic wash for cuts & grazes" },
+      { id: 137, name: "Dettol Antiseptic Liquid (250ml)", cat: "Eye, Ear, Skin & First Aid", type: "OTC", price: 2900, desc: "Trusted disinfectant for hygiene & first aid" },
+      { id: 138, name: "Methylated Spirit (100ml)", cat: "Eye, Ear, Skin & First Aid", type: "OTC", price: 850, desc: "Skin disinfection & wound cleansing" },
+      { id: 139, name: "Hydrogen Peroxide 6% (100ml)", cat: "Eye, Ear, Skin & First Aid", type: "OTC", price: 800, desc: "Antiseptic wound wash & oral rinse" },
+      { id: 140, name: "Elastoplast Plasters (20 Strips)", cat: "Eye, Ear, Skin & First Aid", type: "OTC", price: 1900, desc: "Breathable fabric adhesive bandages" },
+      { id: 141, name: "Sterile Gauze + Bandage Bundle", cat: "Eye, Ear, Skin & First Aid", type: "OTC", price: 2200, desc: "Home & car first-aid dressing pack" },
+      { id: 142, name: "Dermazin Burn Cream (50g)", cat: "Eye, Ear, Skin & First Aid", type: "RX", price: 4600, desc: "Silver sulfadiazine antimicrobial burn cream" },
 
       // 10. Medical Devices & Diagnostics (13)
-      { id: 143, name: "Omron M2 Basic Automatic BP Monitor", cat: "Medical Devices & Diagnostics", type: "OTC", price: "₦42,000", desc: "Clinically validated upper-arm blood pressure monitor" },
-      { id: 144, name: "Omron M3 Comfort BP Monitor", cat: "Medical Devices & Diagnostics", type: "OTC", price: "₦58,000", desc: "Intelli Wrap cuff BP monitor with irregular heartbeat alert" },
-      { id: 145, name: "Accu-Chek Active Glucometer Kit", cat: "Medical Devices & Diagnostics", type: "OTC", price: "₦24,500", desc: "Blood glucose meter + 10 test strips + Softclix lancing device" },
-      { id: 146, name: "Accu-Chek Active Test Strips (50 Strips)", cat: "Medical Devices & Diagnostics", type: "OTC", price: "₦21,000", desc: "Replacement blood sugar test strips vial" },
-      { id: 147, name: "OneTouch Select Plus Simple Glucometer", cat: "Medical Devices & Diagnostics", type: "OTC", price: "₦23,000", desc: "No-coding blood glucose monitoring system" },
-      { id: 148, name: "OneTouch Select Plus Test Strips (50s)", cat: "Medical Devices & Diagnostics", type: "OTC", price: "₦22,500", desc: "Replacement glucose strips for Select Plus meters" },
-      { id: 149, name: "Digital Clinical Fever Thermometer", cat: "Medical Devices & Diagnostics", type: "OTC", price: "₦2,500", desc: "Fast 10-second waterproof oral/underarm thermometer" },
-      { id: 150, name: "Infrared Non-Contact Forehead Thermometer", cat: "Medical Devices & Diagnostics", type: "OTC", price: "₦16,500", desc: "Hygienic 1-second temperature scanner for families" },
-      { id: 151, name: "Fingertip Pulse Oximeter (SpO2 & Pulse)", cat: "Medical Devices & Diagnostics", type: "OTC", price: "₦11,500", desc: "LED blood oxygen saturation & heart rate monitor" },
-      { id: 152, name: "Omron Compressor Nebulizer Machine", cat: "Medical Devices & Diagnostics", type: "OTC", price: "₦48,000", desc: "Home aerosol therapy device for asthma & bronchitis" },
-      { id: 153, name: "Alcohol Prep Swabs (Box of 100)", cat: "Medical Devices & Diagnostics", type: "OTC", price: "₦2,400", desc: "70% isopropyl sterile injection & finger-prick wipes" },
-      { id: 154, name: "Universal Pill Organizer (7-Day AM/PM)", cat: "Medical Devices & Diagnostics", type: "OTC", price: "₦2,800", desc: "Weekly medication reminder box for chronic refills" },
-      { id: 155, name: "Typhoid IgG/IgM Rapid Test Cassette", cat: "Medical Devices & Diagnostics", type: "OTC", price: "₦1,500", desc: "Single-use rapid diagnostic test kit" }
+      { id: 143, name: "Omron M2 Automatic BP Monitor", cat: "Medical Devices & Diagnostics", type: "OTC", price: 42000, desc: "Clinically validated upper-arm BP monitor" },
+      { id: 144, name: "Omron M3 Comfort BP Monitor", cat: "Medical Devices & Diagnostics", type: "OTC", price: 58000, desc: "Intelli Wrap cuff + irregular heartbeat alert" },
+      { id: 145, name: "Accu-Chek Active Glucometer Kit", cat: "Medical Devices & Diagnostics", type: "OTC", price: 24500, desc: "Blood sugar meter + 10 strips + lancets" },
+      { id: 146, name: "Accu-Chek Active Strips (50s)", cat: "Medical Devices & Diagnostics", type: "OTC", price: 21000, desc: "Replacement blood glucose test strips" },
+      { id: 147, name: "OneTouch Select Plus Glucometer", cat: "Medical Devices & Diagnostics", type: "OTC", price: 23000, desc: "No-coding blood glucose monitor kit" },
+      { id: 148, name: "OneTouch Select Plus Strips (50s)", cat: "Medical Devices & Diagnostics", type: "OTC", price: 22500, desc: "Replacement test strips vial" },
+      { id: 149, name: "Digital Clinical Thermometer", cat: "Medical Devices & Diagnostics", type: "OTC", price: 2500, desc: "Fast 10-second waterproof fever thermometer" },
+      { id: 150, name: "Infrared Forehead Thermometer", cat: "Medical Devices & Diagnostics", type: "OTC", price: 16500, desc: "Non-contact 1-second temperature scanner" },
+      { id: 151, name: "Fingertip Pulse Oximeter", cat: "Medical Devices & Diagnostics", type: "OTC", price: 11500, desc: "LED SpO2 oxygen & pulse rate monitor" },
+      { id: 152, name: "Omron Compressor Nebulizer", cat: "Medical Devices & Diagnostics", type: "OTC", price: 48000, desc: "Home aerosol therapy for asthma & cough" },
+      { id: 153, name: "Alcohol Prep Swabs (Box of 100)", cat: "Medical Devices & Diagnostics", type: "OTC", price: 2400, desc: "70% isopropyl sterile skin wipes" },
+      { id: 154, name: "7-Day AM/PM Pill Organizer", cat: "Medical Devices & Diagnostics", type: "OTC", price: 2800, desc: "Weekly chronic medication reminder box" },
+      { id: 155, name: "Typhoid IgG/IgM Rapid Test Kit", cat: "Medical Devices & Diagnostics", type: "OTC", price: 1500, desc: "Single-use rapid diagnostic cassette" }
     ];
 
     let activeCategory = "All";
+    let visibleLimit = 24;
     let cart = [];
+
+    function formatNaira(num) {
+      return "₦" + Number(num).toLocaleString("en-NG");
+    }
 
     function init() {
       renderSymptoms();
       renderCategories();
-      filterCatalogue();
+      filterCatalogue(true);
+      setupScrollReveal();
+    }
+
+    function setupScrollReveal() {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) entry.target.classList.add("visible");
+        });
+      }, { threshold: 0.08 });
+      document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
     }
 
     function renderSymptoms() {
       const container = document.getElementById("symptom-cards");
       container.innerHTML = SYMPTOMS.map(s => `
-        <button onclick="selectSymptom('${s.cat}')" class="text-left bg-white hover:bg-emerald-50/70 border border-slate-200 hover:border-emerald-500 rounded-2xl p-5 transition shadow-xs group">
-          <div class="flex items-center justify-between mb-2">
-            <span class="text-xs font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full">${s.cat}</span>
-            <span class="text-slate-400 group-hover:text-emerald-600 font-bold">→</span>
+        <button onclick="selectSymptom('${s.cat}')" class="group relative rounded-3xl overflow-hidden aspect-[4/3] sm:aspect-[16/11] text-left shadow-sm card-hover border border-slate-200 bg-slate-900">
+          <img src="${s.img}" alt="${s.title}" loading="lazy" class="w-full h-full object-cover opacity-80 group-hover:scale-105 transition duration-500" />
+          <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/35 to-transparent"></div>
+          <div class="absolute top-3 left-3">
+            <span class="text-[11px] font-extrabold px-2.5 py-1 rounded-full bg-white/90 text-emerald-900">${s.tag}</span>
           </div>
-          <h3 class="font-bold text-slate-900 text-base">${s.title}</h3>
-          <p class="text-xs text-slate-600 mt-1 leading-relaxed">${s.desc}</p>
+          <div class="absolute bottom-3.5 left-4 right-4 text-white">
+            <h3 class="font-extrabold text-sm sm:text-base leading-snug">${s.title}</h3>
+            <span class="text-[11px] text-emerald-300 font-bold inline-flex items-center gap-1 mt-0.5">Browse Category →</span>
+          </div>
         </button>
       `).join("");
     }
@@ -422,8 +535,31 @@
       activeCategory = cat;
       document.getElementById("search-input").value = "";
       renderCategories();
-      filterCatalogue();
+      filterCatalogue(true);
       document.getElementById("catalogue").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function triggerHeroSearch() {
+      const val = document.getElementById("hero-search").value;
+      document.getElementById("search-input").value = val;
+      activeCategory = "All";
+      renderCategories();
+      filterCatalogue(true);
+      document.getElementById("catalogue").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function quickTag(term) {
+      document.getElementById("hero-search").value = term;
+      triggerHeroSearch();
+    }
+
+    function resetFilters() {
+      activeCategory = "All";
+      document.getElementById("search-input").value = "";
+      document.getElementById("hero-search").value = "";
+      document.getElementById("rx-filter").value = "ALL";
+      renderCategories();
+      filterCatalogue(true);
     }
 
     function renderCategories() {
@@ -431,8 +567,8 @@
       const container = document.getElementById("category-tabs");
       container.innerHTML = cats.map(c => {
         const active = c === activeCategory;
-        return `<button onclick="setCategory('${c}')" class="whitespace-nowrap px-3.5 py-2 rounded-xl text-xs font-semibold transition ${
-          active ? "bg-emerald-600 text-white shadow-xs" : "bg-slate-100 text-slate-700 hover:bg-slate-200"
+        return `<button onclick="setCategory('${c}')" class="whitespace-nowrap px-4 py-2 rounded-xl text-xs font-bold transition ${
+          active ? "bg-emerald-600 text-white shadow-sm" : "bg-slate-100 text-slate-700 hover:bg-slate-200"
         }">${c}</button>`;
       }).join("");
     }
@@ -440,12 +576,24 @@
     function setCategory(cat) {
       activeCategory = cat;
       renderCategories();
-      filterCatalogue();
+      filterCatalogue(true);
     }
 
-    function filterCatalogue() {
-      const q = document.getElementById("search-input").value.trim().toLowerCase();
+    function loadMoreItems() {
+      visibleLimit += 24;
+      filterCatalogue(false);
+    }
+
+    function filterCatalogue(resetPagination = true) {
+      if (resetPagination) visibleLimit = 24;
+
+      const rawQ = document.getElementById("search-input").value;
+      const q = rawQ.trim().toLowerCase();
       const rx = document.getElementById("rx-filter").value;
+
+      const clearBtn = document.getElementById("clear-search-btn");
+      if (q.length > 0) clearBtn.classList.remove("hidden");
+      else clearBtn.classList.add("hidden");
 
       const filtered = PRODUCTS.filter(p => {
         const matchCat = activeCategory === "All" || p.cat === activeCategory;
@@ -457,39 +605,57 @@
       document.getElementById("visible-count").textContent = filtered.length;
       const grid = document.getElementById("product-grid");
       const empty = document.getElementById("empty-state");
+      const loadWrap = document.getElementById("load-more-wrap");
 
       if (filtered.length === 0) {
         grid.innerHTML = "";
         empty.classList.remove("hidden");
+        loadWrap.classList.add("hidden");
+        document.getElementById("empty-wa-link").href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent("Hello MediLink Benin City, do you have: " + rawQ)}`;
         return;
       }
 
       empty.classList.add("hidden");
-      grid.innerHTML = filtered.map(p => {
+      const slice = filtered.slice(0, visibleLimit);
+
+      if (filtered.length > visibleLimit) {
+        loadWrap.classList.remove("hidden");
+        document.getElementById("remaining-count").textContent = filtered.length - visibleLimit;
+      } else {
+        loadWrap.classList.add("hidden");
+      }
+
+      grid.innerHTML = slice.map(p => {
         const isRx = p.type === "RX";
+        const imgUrl = CAT_IMAGES[p.cat];
         const badge = isRx
-          ? `<span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-amber-100 text-amber-800 border border-amber-200">Rx Required</span>`
-          : `<span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200">OTC</span>`;
-        const waText = encodeURIComponent(`Hello MediLink Benin City, I want to order/enquire about: ${p.name} (${p.price}).`);
+          ? `<span class="text-[10px] font-extrabold px-2.5 py-1 rounded-lg bg-amber-500 text-slate-950 shadow-xs">Rx Required</span>`
+          : `<span class="text-[10px] font-extrabold px-2.5 py-1 rounded-lg bg-emerald-600 text-white shadow-xs">OTC</span>`;
+        const waText = encodeURIComponent(`Hello MediLink Benin City, I want to order/enquire about: ${p.name} (${formatNaira(p.price)}).`);
 
         return `
-          <div class="bg-white border border-slate-200 rounded-2xl p-4 flex flex-col justify-between hover:border-emerald-400 transition shadow-2xs">
+          <div class="bg-white border border-slate-200/90 rounded-2xl overflow-hidden flex flex-col justify-between card-hover">
             <div>
-              <div class="flex items-center justify-between gap-2 mb-2">
-                <span class="text-[11px] font-medium text-slate-500 truncate">${p.cat}</span>
-                ${badge}
+              <div class="relative h-36 bg-slate-100 overflow-hidden">
+                <img src="${imgUrl}" alt="${p.name}" loading="lazy" class="w-full h-full object-cover" />
+                <div class="absolute inset-0 bg-gradient-to-t from-slate-950/45 via-transparent to-transparent"></div>
+                <div class="absolute top-2.5 right-2.5">${badge}</div>
+                <span class="absolute bottom-2 left-2.5 text-[10px] font-bold text-white/95 bg-slate-950/65 backdrop-blur-xs px-2 py-0.5 rounded-md">${p.cat}</span>
               </div>
-              <h3 class="font-bold text-slate-900 text-sm leading-snug">${p.name}</h3>
-              <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">${p.desc}</p>
+
+              <div class="p-4 pb-2">
+                <h3 class="font-extrabold text-slate-900 text-sm leading-snug">${p.name}</h3>
+                <p class="text-xs text-slate-500 mt-1 line-clamp-2 leading-relaxed">${p.desc}</p>
+              </div>
             </div>
 
-            <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
-              <span class="font-extrabold text-slate-900 text-sm">${p.price}</span>
+            <div class="px-4 pb-4 pt-2 flex items-center justify-between gap-2">
+              <span class="font-extrabold text-slate-950 text-base">${formatNaira(p.price)}</span>
               <div class="flex items-center gap-1.5">
-                <a href="https://wa.me/${WHATSAPP_NUMBER}?text=${waText}" target="_blank" rel="noopener" class="px-2.5 py-1.5 rounded-lg border border-slate-200 hover:border-emerald-600 text-xs font-semibold text-slate-700 hover:text-emerald-700 transition">
+                <a href="https://wa.me/${WHATSAPP_NUMBER}?text=${waText}" target="_blank" rel="noopener" class="px-2.5 py-1.5 rounded-xl border border-slate-200 hover:border-emerald-600 text-xs font-bold text-slate-700 hover:text-emerald-700 transition">
                   Ask
                 </a>
-                <button onclick="addToCart(${p.id})" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition">
+                <button onclick="addToCart(${p.id})" class="px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-2xs transition">
                   + Add
                 </button>
               </div>
@@ -499,6 +665,14 @@
       }).join("");
     }
 
+    function showToast(text) {
+      const t = document.getElementById("toast");
+      t.textContent = text;
+      t.classList.remove("hidden");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => t.classList.add("hidden"), 2200);
+    }
+
     function addToCart(id) {
       const item = PRODUCTS.find(p => p.id === id);
       if (!item) return;
@@ -506,30 +680,40 @@
       if (existing) existing.qty += 1;
       else cart.push({ ...item, qty: 1 });
       updateCartUI();
+      showToast(`Added: ${item.name}`);
     }
 
-    function removeFromCart(id) {
-      cart = cart.filter(c => c.id !== id);
+    function changeQty(id, delta) {
+      const idx = cart.findIndex(c => c.id === id);
+      if (idx === -1) return;
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) cart.splice(idx, 1);
       updateCartUI();
     }
 
     function updateCartUI() {
       const count = cart.reduce((acc, item) => acc + item.qty, 0);
+      const subtotal = cart.reduce((acc, item) => acc + (item.price * item.qty), 0);
       document.getElementById("cart-count").textContent = count;
+      document.getElementById("cart-subtotal").textContent = formatNaira(subtotal);
 
       const list = document.getElementById("cart-items");
       if (cart.length === 0) {
-        list.innerHTML = `<p class="text-sm text-slate-500 text-center py-10">Your order list is empty. Add items from the catalogue to send to our pharmacist.</p>`;
+        list.innerHTML = `<div class="text-center py-12"><p class="text-sm font-bold text-slate-700">Your order list is empty</p><p class="text-xs text-slate-500 mt-1">Tap "+ Add" on any item to build your WhatsApp order.</p></div>`;
         return;
       }
 
       list.innerHTML = cart.map(item => `
-        <div class="flex items-center justify-between gap-3 p-3 rounded-xl border border-slate-200 bg-slate-50">
-          <div>
-            <p class="font-bold text-xs text-slate-900">${item.name}</p>
-            <p class="text-xs text-slate-600 mt-0.5">${item.price} × ${item.qty} ${item.type === "RX" ? "(Rx)" : ""}</p>
+        <div class="flex items-center justify-between gap-3 p-3.5 rounded-2xl border border-slate-200 bg-slate-50">
+          <div class="min-w-0">
+            <p class="font-extrabold text-xs text-slate-900 truncate">${item.name}</p>
+            <p class="text-xs text-emerald-700 font-bold mt-0.5">${formatNaira(item.price * item.qty)} ${item.type === "RX" ? "• Rx" : ""}</p>
           </div>
-          <button onclick="removeFromCart(${item.id})" class="text-xs font-semibold text-rose-600 hover:underline">Remove</button>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button onclick="changeQty(${item.id}, -1)" class="w-7 h-7 rounded-lg bg-white border border-slate-300 font-bold text-xs hover:bg-slate-100">−</button>
+            <span class="w-6 text-center text-xs font-extrabold">${item.qty}</span>
+            <button onclick="changeQty(${item.id}, 1)" class="w-7 h-7 rounded-lg bg-white border border-slate-300 font-bold text-xs hover:bg-slate-100">+</button>
+          </div>
         </div>
       `).join("");
     }
@@ -545,27 +729,14 @@
 
     function checkoutWhatsApp() {
       if (cart.length === 0) {
-        alert("Please add at least one item to your order list first.");
+        showToast("Add at least one item first");
         return;
       }
       const area = document.getElementById("delivery-area").value.trim() || "Benin City (Area not specified)";
-      const lines = cart.map((c, idx) => `${idx + 1}. ${c.name} (Qty: ${c.qty}) - ${c.price}${c.type === "RX" ? " [Rx]" : ""}`).join("
-");
-      const msg = `Hello MediLink Pharmacy (Benin City), I would like to place an order:
-
-${lines}
-
-Delivery Area: ${area}
-Please confirm availability, total cost, and rider dispatch.`;
+      const subtotal = cart.reduce((acc, item) => acc + (item.price * item.qty), 0);
+      const lines = cart.map((c, idx) => `${idx + 1}. ${c.name} × ${c.qty} — ${formatNaira(c.price * c.qty)}${c.type === "RX" ? " [Rx]" : ""}`).join("\n");
+      const msg = `Hello MediLink Pharmacy (Benin City), I would like to place an order:\n\n${lines}\n\nEstimated Total: ${formatNaira(subtotal)}\nDelivery Area: ${area}\nPlease confirm availability and dispatch.`;
       window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank");
-    }
-
-    function sendQuickInquiry() {
-      const val = document.getElementById("quick-symptom-input").value.trim();
-      const text = val
-        ? `Hello MediLink Pharmacist (Benin City), I need guidance regarding: ${val}`
-        : `Hello MediLink Pharmacist (Benin City), I would like a quick consultation.`;
-      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`, "_blank");
     }
 
     init();
