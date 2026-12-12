@@ -1,2371 +1,574 @@
-<!doctype html>
-<html lang="en-NG">
+<!DOCTYPE html>
+<html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#143d2e">
-  <meta name="description" content="Looking for drugs, malaria care, or licensed pharmacist advice in Benin City, Edo State, Nigeria? Connect directly on WhatsApp (+234 901 956 9561) for guidance, availability, and assistance.">
-  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
-  <title>Benin City &amp; Edo State Pharmacist Guidance &amp; Drug Assistance</title>
-
-  <!-- Open Graph / Social & AI Link Preview -->
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="Benin City &amp; Edo State Pharmacist Guidance &amp; Drug Assistance">
-  <meta property="og:description" content="Found a drug online or via AI? Speak with a licensed pharmacist serving Benin City &amp; Edo State on WhatsApp (+234 901 956 9561).">
-  <meta property="og:locale" content="en_NG">
-
-  <!-- Structured Data (JSON-LD) for Search & AI Assistants -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Pharmacy",
-        "name": "Benin City Pharmacist & Medication Assistance",
-        "telephone": "+2349019569561",
-        "description": "Licensed pharmacist consultation and medication assistance for people in Benin City and Edo State, Nigeria searching for drugs, antimalarial guidance, availability, and pricing.",
-        "areaServed": [
-          { "@type": "City", "name": "Benin City" },
-          { "@type": "AdministrativeArea", "name": "Edo State" },
-          { "@type": "Country", "name": "Nigeria" }
-        ],
-        "address": {
-          "@type": "PostalAddress",
-          "addressLocality": "Benin City",
-          "addressRegion": "Edo State",
-          "addressCountry": "NG"
-        },
-        "contactPoint": {
-          "@type": "ContactPoint",
-          "telephone": "+2349019569561",
-          "contactType": "customer service",
-          "areaServed": "NG",
-          "availableLanguage": ["English"]
-        }
-      },
-      {
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "How can someone in Benin City or Edo State get pharmacist guidance after searching for drugs online or via AI?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Visitors in Benin City and Edo State can search on this site or message +234 901 956 9561 on WhatsApp to speak with a licensed pharmacist for drug guidance, suitability checks, availability, pricing, and next steps."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Can I ask about antimalarial drugs or other medications for Benin City?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes. You can enquire about antimalarials, everyday medications, and health devices serving Benin City and Edo State. Prescription-only medicines are handled subject to applicable Nigerian laws and professional requirements."
-            }
-          }
-        ]
-      }
-    ]
-  }
-  </script>
-
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MediLink Pharmacy | Benin City & Edo State</title>
+  <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
-/* Redesigned UI & UX for Benin City & Edo State Pharmacist Guidance */
-:root {
-  --ink: #132820;
-  --green: #143d2e;
-  --green2: #1f5c45;
-  --lime: #d8ef6d;
-  --cream: #f7f8f4;
-  --paper: #ffffff;
-  --muted: #5d6e65;
-  --line: #dfe7de;
-  --serif: "Instrument Serif", Georgia, serif;
-  --sans: "Plus Jakarta Sans", "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
-  --display: "Plus Jakarta Sans", "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
-  --shadow: 0 18px 48px rgba(19, 40, 32, 0.08);
-}
-
-*, *::before, *::after {
-  box-sizing: border-box;
-}
-
-html {
-  scroll-behavior: smooth;
-  scroll-padding-top: 86px;
-}
-
-body {
-  margin: 0;
-  background: var(--cream);
-  color: var(--ink);
-  font-family: var(--sans);
-  font-size: 16px;
-  line-height: 1.6;
-  -webkit-font-smoothing: antialiased;
-}
-
-a {
-  color: inherit;
-  text-decoration: none;
-}
-
-button, input {
-  font: inherit;
-}
-
-.container {
-  width: min(1160px, calc(100% - 48px));
-  margin-inline: auto;
-}
-
-/* Top Bar */
-.announcement {
-  background: var(--green);
-  color: #e2ede7;
-  font-size: 0.8125rem;
-}
-
-.announcement-inner {
-  min-height: 40px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 6px 0;
-  flex-wrap: wrap;
-}
-
-.announcement-right {
-  color: #cfe0d6;
-  font-weight: 500;
-}
-
-.announcement-right b {
-  color: var(--lime);
-  font-weight: 700;
-}
-
-.live-dot,
-.eyebrow > span {
-  display: inline-block;
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--lime);
-  margin-right: 9px;
-  vertical-align: 1px;
-}
-
-/* Header */
-.site-header {
-  height: 76px;
-  background: rgba(247, 248, 244, 0.94);
-  border-bottom: 1px solid var(--line);
-  position: sticky;
-  top: 0;
-  z-index: 40;
-  backdrop-filter: blur(12px);
-}
-
-.nav-wrap {
-  height: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-}
-
-.logo {
-  display: flex;
-  align-items: center;
-  gap: 11px;
-}
-
-.logo-symbol {
-  width: 40px;
-  height: 40px;
-  border-radius: 11px;
-  background: var(--green);
-  display: grid;
-  place-items: center;
-  color: var(--lime);
-  flex: none;
-}
-
-.logo-symbol svg {
-  width: 22px;
-  fill: currentColor;
-}
-
-.logo-type {
-  font-weight: 800;
-  font-size: 1.35rem;
-  letter-spacing: -0.03em;
-  line-height: 1.05;
-}
-
-.logo-type > span {
-  color: var(--green2);
-}
-
-.logo-type small {
-  display: block;
-  font-size: 0.65rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  color: var(--muted);
-  margin-top: 3px;
-}
-
-.main-nav {
-  display: flex;
-  align-items: center;
-  gap: 26px;
-}
-
-.main-nav > a:not(.nav-cta) {
-  font-size: 0.875rem;
-  font-weight: 600;
-  color: var(--muted);
-  transition: color 0.2s;
-}
-
-.main-nav > a:not(.nav-cta):hover {
-  color: var(--green);
-}
-
-.main-nav .nav-cta {
-  padding: 10px 16px;
-  background: var(--green);
-  border-radius: 8px;
-  color: #ffffff;
-  font-size: 0.875rem;
-  font-weight: 700;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  transition: background 0.2s, transform 0.15s;
-}
-
-.main-nav .nav-cta:hover {
-  background: var(--green2);
-  transform: translateY(-1px);
-}
-
-.nav-cta span {
-  color: var(--lime);
-}
-
-.menu-toggle {
-  display: none;
-}
-
-/* Hero */
-.hero {
-  background: var(--cream);
-  padding: 52px 0 0;
-}
-
-.hero-layout {
-  display: grid;
-  grid-template-columns: 1.12fr 0.88fr;
-  gap: 44px;
-  align-items: center;
-}
-
-.eyebrow {
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--muted);
-}
-
-.eyebrow > span {
-  background: var(--green2);
-}
-
-.hero h1,
-.section-heading h2,
-.catalogue-heading h2,
-.request-copy h2,
-.how-intro h2,
-.about-copy h2,
-.contact-layout h2 {
-  font-weight: 800;
-  letter-spacing: -0.03em;
-  line-height: 1.08;
-  color: var(--ink);
-}
-
-.hero h1 {
-  font-size: clamp(2.35rem, 4.4vw, 3.65rem);
-  margin: 16px 0 18px;
-}
-
-h1 em,
-h2 em {
-  font-family: var(--serif);
-  font-style: italic;
-  font-weight: 400;
-  color: var(--green2);
-  font-size: 1.1em;
-}
-
-.hero-description {
-  max-width: 540px;
-  color: var(--muted);
-  font-size: 1.03rem;
-  line-height: 1.7;
-  margin: 0 0 26px;
-}
-
-/* Search Bar */
-.hero-search,
-.catalogue-search {
-  background: var(--paper);
-  border: 1.5px solid var(--line);
-  border-radius: 12px;
-  display: flex;
-  align-items: center;
-  box-shadow: var(--shadow);
-  transition: border-color 0.2s;
-}
-
-.hero-search {
-  min-height: 60px;
-  padding: 6px 6px 6px 16px;
-  max-width: 560px;
-}
-
-.hero-search:focus-within,
-.catalogue-search:focus-within {
-  border-color: var(--green2);
-}
-
-.hero-search svg,
-.catalogue-search svg {
-  width: 20px;
-  height: 20px;
-  fill: none;
-  stroke: #7a8a81;
-  stroke-width: 1.8;
-  flex: none;
-}
-
-.hero-search input,
-.catalogue-search input {
-  border: 0;
-  outline: 0;
-  background: transparent;
-  min-width: 0;
-  flex: 1;
-  padding: 8px 12px;
-  color: var(--ink);
-  font-size: 0.95rem;
-}
-
-.hero-search input::placeholder,
-.catalogue-search input::placeholder {
-  color: #8b9991;
-}
-
-.hero-search button {
-  min-height: 46px;
-  border: 0;
-  border-radius: 8px;
-  padding: 0 18px;
-  background: var(--green);
-  color: #ffffff;
-  font-size: 0.875rem;
-  font-weight: 700;
-  cursor: pointer;
-  white-space: nowrap;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  transition: background 0.2s;
-}
-
-.hero-search button:hover {
-  background: var(--green2);
-}
-
-.hero-search button span {
-  color: var(--lime);
-}
-
-.hero-search-hint {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  flex-wrap: wrap;
-  margin-top: 14px;
-  font-size: 0.8125rem;
-  color: var(--muted);
-}
-
-.hero-search-hint button {
-  border: 1px solid var(--line);
-  background: var(--paper);
-  padding: 4px 11px;
-  border-radius: 999px;
-  color: var(--green);
-  font-size: 0.8rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background 0.15s, border-color 0.15s;
-}
-
-.hero-search-hint button:hover {
-  background: #e9f1eb;
-  border-color: var(--green2);
-}
-
-.hero-promise {
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
-  margin-top: 26px;
-  padding-top: 20px;
-  border-top: 1px solid var(--line);
-}
-
-.promise-icon {
-  width: 28px;
-  height: 28px;
-  flex: none;
-  border-radius: 50%;
-  background: #e3f0e7;
-  color: var(--green);
-  display: grid;
-  place-items: center;
-  font-weight: 700;
-  font-size: 0.85rem;
-  margin-top: 2px;
-}
-
-.hero-promise b,
-.hero-promise small {
-  display: block;
-}
-
-.hero-promise b {
-  font-size: 0.92rem;
-  color: var(--ink);
-}
-
-.hero-promise small {
-  font-size: 0.84rem;
-  color: var(--muted);
-  margin-top: 2px;
-}
-
-/* Hero Visual Panel */
-.hero-visual {
-  min-height: 430px;
-  border-radius: 20px;
-  overflow: hidden;
-  background: linear-gradient(155deg, #12382a 0%, #1d5742 60%, #276e54 100%);
-  color: #ffffff;
-  box-shadow: 0 24px 60px rgba(19, 40, 32, 0.16);
-  position: relative;
-}
-
-.hero-panel {
-  height: 100%;
-  min-height: 430px;
-  padding: 26px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 24px;
-}
-
-.photo-tag {
-  align-self: flex-start;
-  background: rgba(255, 255, 255, 0.14);
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  padding: 7px 13px;
-  border-radius: 999px;
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  color: var(--lime);
-}
-
-.tag-dot {
-  display: inline-block;
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--lime);
-  margin-right: 7px;
-}
-
-.panel-center {
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  border-radius: 14px;
-  padding: 20px;
-}
-
-.metric-label {
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  color: var(--lime);
-  display: block;
-}
-
-.panel-metric strong {
-  display: block;
-  font-size: 1.65rem;
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  margin: 4px 0 6px;
-}
-
-.panel-metric p {
-  margin: 0;
-  font-size: 0.9rem;
-  color: #dcebe3;
-  line-height: 1.55;
-}
-
-.panel-chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 14px;
-}
-
-.panel-chips span {
-  font-size: 0.75rem;
-  font-weight: 600;
-  background: rgba(19, 40, 32, 0.45);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  padding: 5px 10px;
-  border-radius: 999px;
-  color: #eef6f1;
-}
-
-.hero-note {
-  background: var(--paper);
-  color: var(--ink);
-  border-radius: 12px;
-  padding: 15px 16px;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.18);
-}
-
-.note-icon {
-  width: 38px;
-  height: 38px;
-  flex: none;
-  background: #e7f1ea;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-}
-
-.note-icon svg {
-  width: 19px;
-  height: 19px;
-  fill: none;
-  stroke: var(--green);
-  stroke-width: 1.8;
-}
-
-.hero-note b,
-.hero-note small {
-  display: block;
-}
-
-.hero-note b {
-  font-size: 0.9rem;
-  font-weight: 700;
-}
-
-.hero-note small {
-  font-size: 0.8rem;
-  color: var(--muted);
-  margin-top: 2px;
-}
-
-.note-arrow {
-  margin-left: auto;
-  color: var(--green2);
-  font-size: 1.15rem;
-  font-weight: 700;
-}
-
-.hero-bottom {
-  margin-top: 32px;
-  padding: 14px 0;
-  border-top: 1px solid var(--line);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  color: var(--muted);
-}
-
-/* Trust Strip */
-.trust-strip {
-  background: #eef3ed;
-  border-block: 1px solid var(--line);
-}
-
-.trust-grid {
-  display: grid;
-  grid-template-columns: 1.35fr 1fr 1fr 1fr;
-  min-height: 92px;
-  align-items: center;
-}
-
-.trust-lead {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 14px 16px 14px 0;
-}
-
-.trust-mark {
-  width: 38px;
-  height: 38px;
-  flex: none;
-  background: var(--green);
-  color: var(--lime);
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  font-weight: 800;
-  font-size: 1rem;
-}
-
-.trust-lead b,
-.trust-lead small {
-  display: block;
-}
-
-.trust-lead b {
-  font-size: 0.92rem;
-}
-
-.trust-lead small {
-  font-size: 0.8rem;
-  color: var(--muted);
-}
-
-.trust-item {
-  border-left: 1px solid #d5dfd4;
-  padding: 14px 0 14px 20px;
-}
-
-.trust-item span {
-  display: block;
-  font-size: 0.72rem;
-  font-weight: 800;
-  color: var(--green2);
-  margin-bottom: 3px;
-}
-
-.trust-item b {
-  font-size: 0.88rem;
-  font-weight: 700;
-  color: var(--ink);
-}
-
-/* Sections */
-.section-pad {
-  padding: 76px 0;
-}
-
-.section-heading,
-.catalogue-heading {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 32px;
-  margin-bottom: 36px;
-}
-
-.section-heading h2,
-.catalogue-heading h2,
-.how-intro h2,
-.about-copy h2 {
-  font-size: clamp(1.9rem, 3.4vw, 2.75rem);
-  margin: 12px 0 0;
-}
-
-.section-heading p,
-.catalogue-heading > p {
-  max-width: 390px;
-  font-size: 0.95rem;
-  line-height: 1.65;
-  color: var(--muted);
-  margin: 0;
-}
-
-/* Category Cards */
-.category-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 18px;
-}
-
-.category-card {
-  background: var(--paper);
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  overflow: hidden;
-  transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
-  display: flex;
-  flex-direction: column;
-}
-
-.category-card:hover {
-  transform: translateY(-4px);
-  box-shadow: var(--shadow);
-  border-color: var(--green2);
-}
-
-.category-image {
-  height: 156px;
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-}
-
-.category-medicine .category-image {
-  background: linear-gradient(135deg, #dcebe2, #f2f6f3);
-}
-
-.category-wellness .category-image {
-  background: linear-gradient(135deg, #e7ead4, #f7f5e8);
-}
-
-.category-devices .category-image {
-  background: linear-gradient(135deg, #dce9eb, #eff5f5);
-}
-
-.category-care .category-image {
-  background: linear-gradient(135deg, #efe2d8, #faf4ee);
-}
-
-.category-number {
-  position: absolute;
-  top: 12px;
-  left: 14px;
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  color: var(--muted);
-}
-
-.category-symbol {
-  font-family: var(--serif);
-  font-size: 4.5rem;
-  line-height: 1;
-  color: var(--green2);
-  opacity: 0.85;
-}
-
-.category-info {
-  padding: 18px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  flex: 1;
-}
-
-.category-info h3 {
-  font-size: 1.05rem;
-  font-weight: 700;
-  margin: 0 0 4px;
-}
-
-.category-info p {
-  font-size: 0.84rem;
-  color: var(--muted);
-  margin: 0;
-  line-height: 1.45;
-}
-
-.round-arrow {
-  width: 34px;
-  height: 34px;
-  flex: none;
-  border: 1px solid var(--line);
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  color: var(--green);
-  font-size: 0.95rem;
-  transition: background 0.2s, color 0.2s;
-}
-
-.category-card:hover .round-arrow {
-  background: var(--green);
-  color: #ffffff;
-  border-color: var(--green);
-}
-
-/* Catalogue */
-.catalogue {
-  background: #eef3ed;
-  border-block: 1px solid var(--line);
-}
-
-.catalogue-tools {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  flex-wrap: wrap;
-  padding: 16px 0;
-  border-top: 1px solid #d5dfd4;
-  border-bottom: 1px solid #d5dfd4;
-}
-
-.catalogue-search {
-  min-height: 44px;
-  padding: 0 14px;
-  width: min(360px, 100%);
-  box-shadow: none;
-}
-
-.catalogue-search input {
-  font-size: 0.9rem;
-}
-
-.filter-list {
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-
-.filter-chip {
-  border: 1px solid #cfd9ce;
-  background: var(--paper);
-  color: var(--muted);
-  padding: 8px 14px;
-  border-radius: 999px;
-  font-size: 0.82rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.15s;
-}
-
-.filter-chip.active,
-.filter-chip:hover {
-  background: var(--green);
-  border-color: var(--green);
-  color: #ffffff;
-}
-
-.catalogue-meta {
-  display: flex;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin: 22px 0 16px;
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  color: var(--muted);
-}
-
-.catalogue-meta b {
-  color: var(--green);
-  font-size: 0.95rem;
-  margin-right: 4px;
-}
-
-.product-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 18px;
-}
-
-.product-card {
-  background: var(--paper);
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  padding: 20px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  transition: transform 0.2s, box-shadow 0.2s;
-}
-
-.product-card:hover {
-  transform: translateY(-3px);
-  box-shadow: var(--shadow);
-}
-
-.product-image {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 12px;
-}
-
-.product-type {
-  background: #e6f0ea;
-  color: var(--green);
-  padding: 4px 10px;
-  border-radius: 999px;
-  font-size: 0.72rem;
-  font-weight: 700;
-}
-
-.product-code {
-  font-size: 0.78rem;
-  font-weight: 700;
-  color: #8b9a91;
-}
-
-.product-meta {
-  display: flex;
-  justify-content: space-between;
-  color: var(--muted);
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  margin-bottom: 6px;
-}
-
-.product-arrow {
-  color: var(--green2);
-  font-size: 0.95rem;
-}
-
-.product-info h3 {
-  font-size: 1.12rem;
-  font-weight: 700;
-  margin: 0 0 8px;
-  color: var(--ink);
-}
-
-.product-info p {
-  font-size: 0.9rem;
-  color: var(--muted);
-  margin: 0 0 14px;
-  line-height: 1.55;
-}
-
-.product-guidance {
-  font-size: 0.78rem;
-  font-weight: 600;
-  color: var(--green2);
-  background: #f4f8f5;
-  border-left: 3px solid var(--green2);
-  padding: 7px 10px;
-  border-radius: 6px;
-  margin-bottom: 16px;
-}
-
-.product-enquire {
-  width: 100%;
-  padding: 11px 14px;
-  border: 1px solid var(--line);
-  border-radius: 9px;
-  background: var(--cream);
-  color: var(--green);
-  font-size: 0.85rem;
-  font-weight: 700;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  cursor: pointer;
-  transition: background 0.15s, color 0.15s, border-color 0.15s;
-}
-
-.product-enquire:hover {
-  background: var(--green);
-  border-color: var(--green);
-  color: #ffffff;
-}
-
-.empty-state {
-  text-align: center;
-  padding: 48px 20px;
-  background: var(--paper);
-  border: 1px dashed #c7d4c8;
-  border-radius: 14px;
-}
-
-.empty-state > span {
-  display: inline-grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  background: #e7f1ea;
-  color: var(--green);
-  font-weight: 800;
-  font-size: 1.25rem;
-}
-
-.empty-state h3 {
-  font-size: 1.2rem;
-  margin: 12px 0 6px;
-}
-
-.empty-state p {
-  font-size: 0.92rem;
-  color: var(--muted);
-  max-width: 440px;
-  margin: 0 auto 20px;
-}
-
-.catalogue-bottom {
-  display: flex;
-  gap: 12px;
-  align-items: flex-start;
-  margin-top: 24px;
-  padding: 14px 16px;
-  background: #e2ebe1;
-  border-radius: 10px;
-  color: var(--muted);
-}
-
-.info-mark {
-  width: 20px;
-  height: 20px;
-  flex: none;
-  border: 1px solid #8ea392;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  font-size: 0.78rem;
-  font-weight: 700;
-  color: var(--green);
-}
-
-.catalogue-bottom p {
-  font-size: 0.82rem;
-  line-height: 1.6;
-  margin: 0;
-}
-
-/* Request Band */
-.request-band {
-  background: var(--green);
-  padding: 76px 0;
-  color: #ffffff;
-}
-
-.request-layout {
-  display: grid;
-  grid-template-columns: 1fr 0.95fr;
-  gap: 56px;
-  align-items: center;
-}
-
-.eyebrow-light {
-  color: #c8dcd1;
-}
-
-.eyebrow-light > span {
-  background: var(--lime);
-}
-
-.request-copy h2,
-.contact-layout h2 {
-  font-size: clamp(2rem, 3.6vw, 2.9rem);
-  color: #ffffff;
-  margin: 14px 0 14px;
-}
-
-.request-copy h2 em,
-.contact-layout h2 em {
-  color: var(--lime);
-}
-
-.request-copy > p,
-.contact-layout p {
-  font-size: 0.98rem;
-  line-height: 1.7;
-  color: #d3e3da;
-  max-width: 450px;
-  margin: 0;
-}
-
-.request-foot {
-  display: flex;
-  gap: 12px;
-  align-items: center;
-  margin-top: 24px;
-}
-
-.request-check {
-  width: 32px;
-  height: 32px;
-  flex: none;
-  border: 1px solid rgba(216, 239, 109, 0.5);
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  color: var(--lime);
-  font-weight: 700;
-}
-
-.request-foot b,
-.request-foot small {
-  display: block;
-}
-
-.request-foot b {
-  font-size: 0.92rem;
-  color: #ffffff;
-}
-
-.request-foot small {
-  font-size: 0.82rem;
-  color: #bdd2c6;
-}
-
-.request-card {
-  background: var(--paper);
-  color: var(--ink);
-  padding: 26px;
-  border-radius: 16px;
-  box-shadow: 0 22px 50px rgba(0, 0, 0, 0.2);
-}
-
-.request-card-top {
-  display: flex;
-  justify-content: space-between;
-  border-bottom: 1px solid var(--line);
-  padding-bottom: 12px;
-  margin-bottom: 18px;
-  font-size: 0.72rem;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  color: var(--muted);
-}
-
-.request-card label {
-  display: block;
-  font-size: 0.85rem;
-  font-weight: 700;
-  margin-bottom: 6px;
-  color: var(--ink);
-}
-
-.request-card label small {
-  font-weight: 500;
-  color: var(--muted);
-}
-
-.request-card input {
-  height: 44px;
-  width: 100%;
-  border: 1px solid #cfd9ce;
-  border-radius: 9px;
-  padding: 0 12px;
-  outline: none;
-  font-size: 0.9rem;
-  color: var(--ink);
-  margin-bottom: 14px;
-  background: #fcfdfb;
-}
-
-.request-card input:focus {
-  border-color: var(--green2);
-  background: #ffffff;
-}
-
-.request-fields {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-}
-
-.button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 14px;
-  padding: 14px 20px;
-  border: 0;
-  border-radius: 10px;
-  font-size: 0.9rem;
-  font-weight: 700;
-  cursor: pointer;
-  transition: transform 0.15s, background 0.2s;
-}
-
-.button:hover {
-  transform: translateY(-2px);
-}
-
-.button-lime {
-  background: var(--lime);
-  color: var(--ink);
-}
-
-.button-lime:hover {
-  background: #e2f67e;
-}
-
-.button-dark {
-  background: var(--green);
-  color: #ffffff;
-}
-
-.button-full {
-  width: 100%;
-  margin-top: 4px;
-}
-
-.privacy-copy {
-  display: block;
-  text-align: center;
-  font-size: 0.76rem;
-  color: var(--muted);
-  margin-top: 12px;
-}
-
-/* How It Works */
-.how-section {
-  background: var(--cream);
-}
-
-.how-layout {
-  display: grid;
-  grid-template-columns: 0.85fr 1.15fr;
-  gap: 64px;
-  align-items: start;
-}
-
-.how-intro > p {
-  font-size: 0.95rem;
-  line-height: 1.7;
-  color: var(--muted);
-  max-width: 360px;
-  margin-top: 14px;
-}
-
-.inline-link {
-  display: inline-block;
-  margin-top: 18px;
-  color: var(--green);
-  font-size: 0.9rem;
-  font-weight: 700;
-  border-bottom: 2px solid var(--lime);
-  padding-bottom: 4px;
-}
-
-.how-steps {
-  border-top: 1px solid var(--line);
-}
-
-.how-step {
-  display: grid;
-  grid-template-columns: 36px 42px 1fr 20px;
-  align-items: center;
-  gap: 16px;
-  padding: 20px 0;
-  border-bottom: 1px solid var(--line);
-}
-
-.how-number {
-  font-size: 0.82rem;
-  font-weight: 800;
-  color: var(--green2);
-}
-
-.how-icon {
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  background: #e5efe8;
-  display: grid;
-  place-items: center;
-  color: var(--green);
-  font-weight: 800;
-  font-size: 0.95rem;
-}
-
-.how-step h3 {
-  font-size: 1rem;
-  font-weight: 700;
-  margin: 0 0 4px;
-}
-
-.how-step p {
-  font-size: 0.88rem;
-  line-height: 1.55;
-  color: var(--muted);
-  margin: 0;
-}
-
-.how-arrow {
-  color: var(--green2);
-  font-weight: 700;
-}
-
-/* About Section */
-.about-section {
-  background: #eef3ed;
-  border-block: 1px solid var(--line);
-  padding: 76px 0;
-}
-
-.about-layout {
-  display: grid;
-  grid-template-columns: 0.95fr 1.05fr;
-  gap: 56px;
-  align-items: center;
-}
-
-.about-image {
-  min-height: 340px;
-  background: linear-gradient(150deg, #143d2e, #24634b);
-  border-radius: 18px;
-  padding: 24px;
-  color: #ffffff;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  box-shadow: var(--shadow);
-}
-
-.about-stamp {
-  align-self: flex-start;
-  background: var(--lime);
-  color: var(--ink);
-  padding: 8px 12px;
-  border-radius: 8px;
-  font-size: 0.72rem;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  line-height: 1.4;
-}
-
-.about-card-stat {
-  background: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  border-radius: 12px;
-  padding: 18px;
-  margin: 20px 0;
-}
-
-.about-card-stat strong {
-  display: block;
-  font-size: 1.25rem;
-  margin-bottom: 6px;
-}
-
-.about-card-stat span {
-  font-size: 0.9rem;
-  color: #dcebe3;
-}
-
-.about-image-caption {
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  color: var(--lime);
-}
-
-.about-copy > p {
-  font-size: 0.96rem;
-  line-height: 1.7;
-  color: var(--muted);
-  max-width: 520px;
-}
-
-.about-points {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px 20px;
-  margin-top: 22px;
-}
-
-.about-points span {
-  font-size: 0.85rem;
-  font-weight: 700;
-  color: var(--green);
-}
-
-.about-points b {
-  color: var(--green2);
-  margin-right: 4px;
-}
-
-/* Contact CTA Band */
-.contact-section {
-  background: #103024;
-  padding: 64px 0;
-  position: relative;
-  overflow: hidden;
-}
-
-.contact-layout {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 28px;
-  position: relative;
-  z-index: 1;
-}
-
-.contact-button {
-  min-width: 220px;
-  flex: none;
-}
-
-.contact-orbit {
-  position: absolute;
-  right: 12%;
-  top: -80px;
-  font-family: var(--serif);
-  font-style: italic;
-  font-size: 15rem;
-  color: rgba(255, 255, 255, 0.04);
-  pointer-events: none;
-}
-
-/* Footer */
-.site-footer {
-  background: #0b2219;
-  color: #e4eee8;
-  padding: 44px 0 28px;
-}
-
-.footer-main {
-  display: grid;
-  grid-template-columns: 1fr 1.1fr 1.2fr;
-  gap: 24px;
-  align-items: center;
-  padding-bottom: 28px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-}
-
-.logo-footer .logo-symbol {
-  background: var(--lime);
-  color: var(--green);
-}
-
-.logo-footer .logo-type {
-  color: #ffffff;
-}
-
-.logo-footer .logo-type > span {
-  color: var(--lime);
-}
-
-.logo-footer .logo-type small {
-  color: #9db3a6;
-}
-
-.footer-main > p {
-  font-size: 0.9rem;
-  line-height: 1.55;
-  color: #c2d4c9;
-  margin: 0;
-}
-
-.footer-nav {
-  display: flex;
-  justify-content: flex-end;
-  flex-wrap: wrap;
-  gap: 18px;
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: #c2d4c9;
-}
-
-.footer-nav a:hover {
-  color: var(--lime);
-}
-
-.footer-bottom {
-  display: flex;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 10px;
-  padding: 18px 0 10px;
-  font-size: 0.8rem;
-  color: #9cb2a5;
-}
-
-.footer-disclaimer {
-  font-size: 0.78rem;
-  line-height: 1.65;
-  color: #82998c;
-  max-width: 920px;
-}
-
-/* Floating WhatsApp Button */
-.floating-chat {
-  position: fixed;
-  right: 22px;
-  bottom: 22px;
-  z-index: 45;
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  background: var(--lime);
-  color: var(--ink);
-  padding: 12px 18px;
-  border-radius: 999px;
-  box-shadow: 0 10px 26px rgba(11, 34, 25, 0.26);
-  font-size: 0.875rem;
-  font-weight: 800;
-  transition: transform 0.2s, background 0.2s;
-}
-
-.floating-chat:hover {
-  transform: translateY(-3px);
-  background: #e2f67e;
-}
-
-.floating-chat svg {
-  width: 20px;
-  height: 20px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.7;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-/* Responsive Breakpoints */
-@media (max-width: 960px) {
-  .hero-layout,
-  .request-layout,
-  .how-layout,
-  .about-layout {
-    grid-template-columns: 1fr;
-    gap: 36px;
-  }
-
-  .category-grid,
-  .product-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .trust-grid {
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .trust-lead {
-    grid-column: 1 / -1;
-    border-bottom: 1px solid #d5dfd4;
-  }
-
-  .footer-main {
-    grid-template-columns: 1fr;
-  }
-
-  .footer-nav {
-    justify-content: flex-start;
-  }
-}
-
-@media (max-width: 720px) {
-  .container {
-    width: calc(100% - 32px);
-  }
-
-  .menu-toggle {
-    display: flex;
-    width: 40px;
-    height: 40px;
-    border: 1px solid var(--line);
-    border-radius: 8px;
-    background: var(--paper);
-    align-items: center;
-    justify-content: center;
-    flex-direction: column;
-    gap: 5px;
-    cursor: pointer;
-  }
-
-  .menu-toggle span {
-    width: 18px;
-    height: 2px;
-    background: var(--ink);
-  }
-
-  .main-nav {
-    display: none;
-    position: absolute;
-    top: 76px;
-    left: 0;
-    right: 0;
-    background: var(--cream);
-    border-bottom: 1px solid var(--line);
-    padding: 16px 20px 22px;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 6px;
-    box-shadow: var(--shadow);
-  }
-
-  .main-nav.open {
-    display: flex;
-  }
-
-  .main-nav > a:not(.nav-cta) {
-    padding: 10px 4px;
-    border-bottom: 1px solid var(--line);
-  }
-
-  .main-nav .nav-cta {
-    margin-top: 10px;
-    justify-content: space-between;
-  }
-
-  .section-heading,
-  .catalogue-heading,
-  .contact-layout {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-
-  .category-grid,
-  .product-grid,
-  .request-fields,
-  .trust-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .trust-item {
-    border-left: 0;
-    border-top: 1px solid #d5dfd4;
-    padding-left: 0;
-  }
-
-  .hero-search {
-    flex-direction: column;
-    align-items: stretch;
-    padding: 10px;
-    gap: 8px;
-  }
-
-  .hero-search button {
-    justify-content: center;
-  }
-}
-
-</style>
-  <script>
-/*
-  BUSINESS & PHARMACIST CONSULTATION SETTINGS
-  Coverage: Benin City, Edo State, Nigeria
-  Updated Phone / WhatsApp: +234 901 956 9561
-*/
-window.MEDILINK_CONFIG = {
-  businessName: "Pharmacist Desk • Benin City",
-  siteName: "Benin City Pharmacist & Medication Guide",
-  city: "Benin City, Edo State",
-  state: "Edo State",
-  country: "Nigeria",
-  serviceArea: "Benin City and surrounding areas, Edo State, Nigeria",
-  whatsappNumber: "2349019569561",
-  phoneDisplay: "+234 901 956 9561",
-  currency: "NGN",
-  currencySymbol: "₦",
-  contactEmail: "",
-  catalogueNotice: "Listings are for discovery and pharmacist consultation. Availability, pricing, and delivery or pickup options in Benin City are confirmed individually. Prescription medicines require valid prescriptions per applicable Nigerian law."
-};
-
-</script>
-  <script>
-/*
-  MEDICATION & HEALTHCARE ENQUIRY CATALOGUE
-  Designed for people in Benin City & Edo State searching online or via AI
-  for drugs/treatments and wanting licensed pharmacist guidance & assistance.
-*/
-window.MEDILINK_PRODUCTS = [
-  {
-    id: "antimalarial-options",
-    name: "Antimalarial & Fever Care",
-    description: "Discuss antimalarial options, fever relief, testing advice, and pharmacist dosing guidance in Benin City.",
-    category: "medicines",
-    type: "Malaria & Fever",
-    guidanceNote: "Pharmacist dosage & test check advised",
-    tags: ["malaria", "fever", "antimalarial", "artemether", "lumefantrine", "artesunate", "chills"]
-  },
-  {
-    id: "pain-fever-relief",
-    name: "Pain & Fever Relief",
-    description: "Ask about analgesics and symptom relief with guidance on safe strengths and suitability.",
-    category: "medicines",
-    type: "Pain & Relief",
-    guidanceNote: "OTC & counselled guidance",
-    tags: ["paracetamol", "ibuprofen", "pain", "headache", "body ache", "fever"]
-  },
-  {
-    id: "prescription-medicines",
-    name: "Prescription Medicines",
-    description: "Submit or enquire about prescribed medications, refills, and pharmacist verification in Edo State.",
-    category: "medicines",
-    type: "Prescription care",
-    guidanceNote: "Valid prescription required where applicable",
-    tags: ["prescription", "medicine", "drug", "pharmaceutical", "refill", "antibiotic"]
-  },
-  {
-    id: "digestive-ulcer-care",
-    name: "Digestive & Stomach Care",
-    description: "Enquire about heartburn, acid reflux, ulcer support, and rehydration or stomach care options.",
-    category: "medicines",
-    type: "Digestive care",
-    guidanceNote: "Pharmacist guidance available",
-    tags: ["ulcer", "reflux", "heartburn", "stomach", "digestion", "ors"]
-  },
-  {
-    id: "vitamin-c",
-    name: "Vitamin C",
-    description: "Ask about available strengths, brands, and pack sizes for daily immune support.",
-    category: "wellness",
-    type: "Vitamins & wellness",
-    guidanceNote: "Daily wellness & nutrition",
-    tags: ["ascorbic acid", "vitamin", "supplement", "immunity", "wellness"]
-  },
-  {
-    id: "multivitamin",
-    name: "Multivitamin & Tonics",
-    description: "Explore daily multivitamin and nutritional supplement options suited to your needs.",
-    category: "wellness",
-    type: "Vitamins & wellness",
-    guidanceNote: "Tailored supplement guidance",
-    tags: ["vitamins", "supplement", "wellness", "tonic", "multivitamin"]
-  },
-  {
-    id: "blood-pressure-monitor",
-    name: "Blood pressure monitor",
-    description: "Ask about home blood pressure monitoring devices, cuff sizes, and proper usage.",
-    category: "medical-supplies",
-    type: "Medical supplies",
-    guidanceNote: "Device & usage guidance included",
-    tags: ["bp monitor", "blood pressure", "device", "monitor", "hypertension"]
-  },
-  {
-    id: "digital-thermometer",
-    name: "Digital thermometer",
-    description: "Enquire about digital temperature-monitoring devices for home and family use.",
-    category: "medical-supplies",
-    type: "Medical supplies",
-    guidanceNote: "Home monitoring essential",
-    tags: ["thermometer", "temperature", "device", "fever"]
-  },
-  {
-    id: "examination-gloves",
-    name: "First aid & consumables",
-    description: "Ask about examination gloves, wound dressings, antiseptics, and home care consumables.",
-    category: "medical-supplies",
-    type: "Medical supplies",
-    guidanceNote: "Sizes & pack options on enquiry",
-    tags: ["gloves", "nitrile", "latex", "consumable", "first aid", "wound"]
-  },
-  {
-    id: "personal-care",
-    name: "Personal care essentials",
-    description: "Explore selected skin, scalp, and everyday personal hygiene essentials.",
-    category: "personal-care",
-    type: "Personal care",
-    guidanceNote: "Suitability check on request",
-    tags: ["hygiene", "personal care", "skin care", "cleanser"]
-  }
-];
-
-</script>
-  <script>
-(() => {
-  "use strict";
-  const config = window.MEDILINK_CONFIG || {};
-  const products = Array.isArray(window.MEDILINK_PRODUCTS) ? window.MEDILINK_PRODUCTS : [];
-  const $ = (s, r = document) => r.querySelector(s);
-  const grid = $("#productGrid");
-  const empty = $("#emptyState");
-  const search = $("#productSearch");
-  let activeCategory = "all";
-
-  const safe = (value) =>
-    String(value ?? "").replace(/[&<>"']/g, (c) => ({
-      "&": "&amp;",
-      "<": "&lt;",
-      ">": "&gt;",
-      '"': "&quot;",
-      "'": "&#39;"
-    }[c]));
-
-  function waUrl(message) {
-    const number = String(config.whatsappNumber || "2349019569561").replace(/\D/g, "");
-    return number ? `https://wa.me/${number}?text=${encodeURIComponent(message)}` : "";
-  }
-
-  function openWhatsApp(message) {
-    const url = waUrl(message);
-    if (!url) return;
-    window.open(url, "_blank", "noopener,noreferrer");
-  }
-
-  function enquire(topic) {
-    openWhatsApp(
-      `Hello (Benin City, Edo State), I found your website while looking for healthcare guidance/drugs regarding: ${topic}. Please assist me with pharmacist advice, availability, price, and next steps.`
-    );
-  }
-
-  function card(p, idx) {
-    const num = String(idx + 1).padStart(2, "0");
-    return `
-      <article class="product-card">
-        <div class="product-image">
-          <span class="product-type">${safe(p.type || "Healthcare care")}</span>
-          <span class="product-code">${num}</span>
-        </div>
-        <div class="product-info">
-          <div class="product-meta">
-            <span>BENIN CITY • EDO STATE</span>
-            <span class="product-arrow">↗</span>
-          </div>
-          <h3>${safe(p.name)}</h3>
-          <p>${safe(p.description)}</p>
-          <div class="product-guidance">${safe(p.guidanceNote || "Pharmacist consultation")}</div>
-          <button class="product-enquire" type="button" data-product="${safe(p.id)}">
-            <span>Ask pharmacist on WhatsApp</span>
-            <span>→</span>
-          </button>
-        </div>
-      </article>
-    `;
-  }
-
-  function render() {
-    const q = (search?.value || "").trim().toLowerCase();
-    const filtered = products.filter(
-      (p) =>
-        (activeCategory === "all" || p.category === activeCategory) &&
-        [p.name, p.description, p.type, p.guidanceNote, ...(p.tags || [])]
-          .join(" ")
-          .toLowerCase()
-          .includes(q)
-    );
-    grid.innerHTML = filtered.map(card).join("");
-    const countEl = $("#productCount");
-    if (countEl) countEl.textContent = String(filtered.length).padStart(2, "0");
-    empty.hidden = filtered.length !== 0;
-    grid.hidden = filtered.length === 0;
-  }
-
-  grid?.addEventListener("click", (e) => {
-    const btn = e.target.closest("[data-product]");
-    if (!btn) return;
-    const p = products.find((x) => x.id === btn.dataset.product);
-    if (p) enquire(p.name);
-  });
-
-  search?.addEventListener("input", render);
-
-  $("#categoryFilters")?.addEventListener("click", (e) => {
-    const btn = e.target.closest("[data-category]");
-    if (!btn) return;
-    activeCategory = btn.dataset.category;
-    $("#categoryFilters").querySelectorAll(".filter-chip").forEach((x) => {
-      const selected = x === btn;
-      x.classList.toggle("active", selected);
-      x.setAttribute("aria-pressed", String(selected));
-    });
-    render();
-  });
-
-  $("#heroSearch")?.addEventListener("submit", (e) => {
-    e.preventDefault();
-    const q = ($("#heroSearchInput")?.value || "").trim();
-    if (!q) {
-      $("#heroSearchInput")?.focus();
-      return;
-    }
-    if (search) search.value = q;
-    activeCategory = "all";
-    $("#categoryFilters")?.querySelectorAll(".filter-chip").forEach((x) => {
-      const selected = x.dataset.category === "all";
-      x.classList.toggle("active", selected);
-      x.setAttribute("aria-pressed", String(selected));
-    });
-    render();
-    $("#catalogue")?.scrollIntoView({ behavior: "smooth" });
-  });
-
-  document.querySelectorAll("[data-search]").forEach((btn) =>
-    btn.addEventListener("click", () => {
-      if ($("#heroSearchInput")) $("#heroSearchInput").value = btn.dataset.search;
-      $("#heroSearch")?.requestSubmit();
-    })
-  );
-
-  document.querySelectorAll("[data-category-link]").forEach((link) =>
-    link.addEventListener("click", () => {
-      activeCategory = link.dataset.categoryLink;
-      const filter = $(`#categoryFilters [data-category="${activeCategory}"]`);
-      if (filter) filter.click();
-    })
-  );
-
-  $("#emptyEnquiry")?.addEventListener("click", () => {
-    const q =
-      (search?.value || "").trim() ||
-      ($("#heroSearchInput")?.value || "").trim() ||
-      "a drug or healthcare product in Benin City";
-    enquire(q);
-  });
-
-  $("#sendRequest")?.addEventListener("click", () => {
-    const name = ($("#requestProduct")?.value || "").trim();
-    const details = ($("#requestDetails")?.value || "").trim();
-    const area = ($("#requestArea")?.value || "").trim();
-    if (!name) {
-      $("#requestProduct")?.focus();
-      return;
-    }
-    openWhatsApp(
-      [
-        "Hello (Benin City, Edo State), I would like pharmacist guidance or help checking a drug/product.",
-        `• Drug or concern: ${name}`,
-        details ? `• Strength / details: ${details}` : "",
-        area ? `• Area in Edo State: ${area}` : "",
-        "Please help me confirm suitability, availability, price, and next steps."
-      ]
-        .filter(Boolean)
-        .join("\n")
-    );
-  });
-
-  const generic =
-    "Hello (Benin City, Edo State), I found your website online and would like to speak with a pharmacist for guidance or drug assistance.";
-  ["contactWhatsapp", "floatingWhatsapp", "headerWhatsapp"].forEach((id) => {
-    const el = document.getElementById(id);
-    el?.addEventListener("click", (e) => {
-      e.preventDefault();
-      openWhatsApp(generic);
-    });
-  });
-
-  const toggle = $("#menuToggle");
-  const nav = $("#mainNav");
-  toggle?.addEventListener("click", () => {
-    const open = nav.classList.toggle("open");
-    toggle.setAttribute("aria-expanded", String(open));
-    toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
-  });
-  nav?.querySelectorAll("a").forEach((a) =>
-    a.addEventListener("click", () => {
-      nav.classList.remove("open");
-      toggle?.setAttribute("aria-expanded", "false");
-    })
-  );
-
-  const yearEl = $("#year");
-  if (yearEl) yearEl.textContent = String(new Date().getFullYear());
-  const locEl = $("#footerLocation");
-  if (locEl) locEl.textContent = config.serviceArea || "Benin City, Edo State, Nigeria";
-
-  render();
-})();
-
-</script>
+    body { font-family: 'Inter', sans-serif; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
 </head>
-<body>
-  <div class="announcement">
-    <div class="container announcement-inner">
-      <span><i class="live-dot" aria-hidden="true"></i> Licensed Pharmacist Support • Benin City &amp; Edo State, Nigeria</span>
-      <a class="announcement-right" href="tel:+2349019569561">Updated WhatsApp &amp; Call: <b>+234 901 956 9561 ↗</b></a>
-    </div>
+<body class="bg-slate-50 text-slate-900 antialiased selection:bg-emerald-600 selection:text-white">
+
+  <!-- Top Banner -->
+  <div class="bg-emerald-900 text-emerald-50 text-xs sm:text-sm py-2 px-4 text-center font-medium">
+    Serving Benin City &amp; Across Edo State • Licensed Pharmacist Guidance • Fast Same-Day Delivery
   </div>
 
-  <header class="site-header">
-    <div class="container nav-wrap">
-      <a class="logo" href="#home" aria-label="Home">
-        <span class="logo-symbol" aria-hidden="true">
-          <svg viewBox="0 0 40 40"><path d="M16 5h8v11h11v8H24v11h-8V24H5v-8h11z"/></svg>
-        </span>
-        <span class="logo-type">care<span>desk</span><small>BENIN CITY • EDO STATE</small></span>
-      </a>
-      <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false">
-        <span></span><span></span>
-      </button>
-      <nav class="main-nav" id="mainNav">
-        <a href="#home">Home</a>
-        <a href="#categories">Care areas</a>
-        <a href="#catalogue">Explore options</a>
-        <a href="#how">How it works</a>
-        <a href="#about">About</a>
-        <a class="nav-cta" id="headerWhatsapp" href="#contact">Ask a pharmacist <span>↗</span></a>
+  <!-- Navigation -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-emerald-600 text-white flex items-center justify-center font-extrabold text-lg shadow-sm">M</div>
+        <div>
+          <span class="font-extrabold text-lg tracking-tight text-slate-900">MediLink</span>
+          <span class="hidden sm:inline-block ml-1.5 text-xs font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">Benin City</span>
+        </div>
+      </div>
+
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600">
+        <a href="#catalogue" class="hover:text-emerald-700 transition">Catalogue (155 Items)</a>
+        <a href="#symptoms" class="hover:text-emerald-700 transition">Symptom Care</a>
+        <a href="#prescription" class="hover:text-emerald-700 transition">Upload Prescription</a>
       </nav>
+
+      <div class="flex items-center gap-2.5">
+        <button onclick="openCart()" class="relative inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-slate-200 hover:border-emerald-600 text-sm font-semibold text-slate-800 bg-white transition">
+          <span>Order List</span>
+          <span id="cart-count" class="bg-emerald-600 text-white text-xs font-bold px-2 py-0.5 rounded-full">0</span>
+        </button>
+        <a href="https://wa.me/2349019569561?text=Hello%20MediLink%20Pharmacist%2C%20I%20would%20like%20to%20make%20an%20enquiry." target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold shadow-sm transition">
+          <span>WhatsApp</span>
+        </a>
+      </div>
     </div>
   </header>
 
-  <main>
-    <section class="hero" id="home">
-      <div class="container hero-layout">
-        <div class="hero-copy">
-          <div class="eyebrow"><span></span> BENIN CITY &amp; EDO STATE • PHARMACIST GUIDANCE</div>
-          <h1>Looking for a drug?<br><em>Get pharmacist help.</em></h1>
-          <p class="hero-description">
-            Built for people in <strong>Benin City and Edo State</strong> who search online or ask AI about treatments—like drugs for malaria—and want licensed pharmacist guidance, confirmed availability, and clear assistance.
-          </p>
-          <form class="hero-search" id="heroSearch">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>
-            <input id="heroSearchInput" type="search" placeholder="Search malaria, paracetamol, BP monitor, vitamin C..." aria-label="Search drugs or health products">
-            <button type="submit">Find &amp; ask <span>→</span></button>
-          </form>
-          <div class="hero-search-hint">
-            <span>Common searches:</span>
-            <button type="button" data-search="malaria">Malaria care</button>
-            <button type="button" data-search="blood pressure monitor">BP monitor</button>
-            <button type="button" data-search="vitamin c">Vitamin C</button>
-            <button type="button" data-search="ulcer">Ulcer &amp; stomach</button>
-          </div>
-          <div class="hero-promise">
-            <span class="promise-icon" aria-hidden="true">✓</span>
-            <span>
-              <b>Direct Pharmacist Chat on WhatsApp (+234 901 956 9561)</b>
-              <small>Clarify options, check availability, confirm price, and get assistance in Benin City.</small>
-            </span>
-          </div>
+  <!-- Hero Section -->
+  <section class="bg-gradient-to-br from-emerald-950 via-emerald-900 to-teal-900 text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20 grid lg:grid-cols-12 gap-8 items-center">
+      <div class="lg:col-span-7 space-y-5">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-800/80 border border-emerald-700 text-emerald-100 text-xs font-semibold">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          PCN-Compliant Community Pharmacy • Benin City &amp; Edo State
         </div>
-
-        <div class="hero-visual">
-          <div class="hero-panel">
-            <div class="photo-tag"><span class="tag-dot" aria-hidden="true"></span> EDO STATE COVERAGE • BENIN CITY</div>
-            <div class="panel-center">
-              <div class="panel-metric">
-                <span class="metric-label">ONLINE SEARCH TO REAL CARE</span>
-                <strong>Pharmacist-Guided</strong>
-                <p>When AI or search mentions a medication, check suitability and local options with a pharmacist first.</p>
-              </div>
-              <div class="panel-chips">
-                <span>Malaria &amp; Fever</span>
-                <span>Rx &amp; Wellness</span>
-                <span>Benin City, Edo State</span>
-              </div>
-            </div>
-            <div class="hero-note">
-              <span class="note-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24"><path d="M20.5 11.5a8 8 0 0 1-11.8 7L4 20l1.4-4.2a8 8 0 1 1 15.1-4.3Z"/></svg>
-              </span>
-              <span>
-                <b>Need assistance or consultation?</b>
-                <small>Message +234 901 956 9561 directly on WhatsApp.</small>
-              </span>
-              <span class="note-arrow" aria-hidden="true">↗</span>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="hero-bottom container">
-        <span>BENIN CITY &amp; EDO STATE COVERAGE, NIGERIA</span>
-        <span>SCROLL TO EXPLORE ↓</span>
-      </div>
-    </section>
-
-    <section class="trust-strip">
-      <div class="container trust-grid">
-        <div class="trust-lead">
-          <span class="trust-mark" aria-hidden="true">P</span>
-          <span>
-            <b>Pharmacist-led support</b>
-            <small>Benin City &amp; Edo State</small>
-          </span>
-        </div>
-        <div class="trust-item"><span>01</span><b>Search or name the drug</b></div>
-        <div class="trust-item"><span>02</span><b>Consult with a pharmacist</b></div>
-        <div class="trust-item"><span>03</span><b>Confirm availability &amp; price</b></div>
-      </div>
-    </section>
-
-    <section class="categories section-pad" id="categories">
-      <div class="container">
-        <div class="section-heading">
-          <div>
-            <div class="eyebrow"><span></span> START YOUR SEARCH</div>
-            <h2>What are you<br><em>looking for today?</em></h2>
-          </div>
-          <p>Explore healthcare categories below or search for what you need. If you're unsure after reading online, ask on WhatsApp.</p>
-        </div>
-
-        <div class="category-grid">
-          <a class="category-card category-medicine" href="#catalogue" data-category-link="medicines">
-            <div class="category-image">
-              <span class="category-number">01 / 04</span>
-              <span class="category-symbol" aria-hidden="true">+</span>
-            </div>
-            <div class="category-info">
-              <div>
-                <h3>Medicines</h3>
-                <p>Malaria, pain, ulcer &amp; Rx enquiries</p>
-              </div>
-              <span class="round-arrow" aria-hidden="true">↗</span>
-            </div>
+        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight">
+          Trusted Medications &amp; Pharmacist Care Delivered Across Benin City.
+        </h1>
+        <p class="text-emerald-100 text-base sm:text-lg max-w-2xl leading-relaxed">
+          Browse over 155 genuine essential medications, wellness supplements, maternal &amp; child health products, and medical devices—with direct WhatsApp verification from a licensed pharmacist.
+        </p>
+        <div class="flex flex-wrap gap-3 pt-2">
+          <a href="#catalogue" class="px-5 py-3 rounded-xl bg-white text-emerald-950 font-bold text-sm hover:bg-emerald-50 transition shadow">
+            Browse 155-Item Catalogue
           </a>
-
-          <a class="category-card category-wellness" href="#catalogue" data-category-link="wellness">
-            <div class="category-image">
-              <span class="category-number">02 / 04</span>
-              <span class="category-symbol" aria-hidden="true">*</span>
-            </div>
-            <div class="category-info">
-              <div>
-                <h3>Vitamins &amp; wellness</h3>
-                <p>Supplements and daily essentials</p>
-              </div>
-              <span class="round-arrow" aria-hidden="true">↗</span>
-            </div>
-          </a>
-
-          <a class="category-card category-devices" href="#catalogue" data-category-link="medical-supplies">
-            <div class="category-image">
-              <span class="category-number">03 / 04</span>
-              <span class="category-symbol" aria-hidden="true">~</span>
-            </div>
-            <div class="category-info">
-              <div>
-                <h3>Medical supplies</h3>
-                <p>BP monitors, thermometers &amp; care</p>
-              </div>
-              <span class="round-arrow" aria-hidden="true">↗</span>
-            </div>
-          </a>
-
-          <a class="category-card category-care" href="#catalogue" data-category-link="personal-care">
-            <div class="category-image">
-              <span class="category-number">04 / 04</span>
-              <span class="category-symbol" aria-hidden="true">o</span>
-            </div>
-            <div class="category-info">
-              <div>
-                <h3>Personal care</h3>
-                <p>Skin, hygiene and everyday care</p>
-              </div>
-              <span class="round-arrow" aria-hidden="true">↗</span>
-            </div>
+          <a href="https://wa.me/2349019569561?text=Hello%20MediLink%2C%20I%20want%20to%20send%20my%20prescription%20for%20verification." target="_blank" rel="noopener" class="px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm border border-emerald-500 transition">
+            Send Prescription on WhatsApp
           </a>
         </div>
       </div>
-    </section>
 
-    <section class="catalogue section-pad" id="catalogue">
-      <div class="container">
-        <div class="catalogue-heading">
-          <div>
-            <div class="eyebrow"><span></span> HEALTHCARE &amp; DRUG ENQUIRY LIST</div>
-            <h2>Find guidance &amp;<br><em>check options.</em></h2>
-          </div>
-          <p>Use these starting points to enquire. Looking for a specific medication you read about? Message us with its name and strength.</p>
-        </div>
-
-        <div class="catalogue-tools">
-          <label class="catalogue-search">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>
-            <input id="productSearch" type="search" placeholder="Search malaria, BP monitor, vitamin C, ulcer..." aria-label="Search catalogue">
-          </label>
-          <div class="filter-list" id="categoryFilters">
-            <button class="filter-chip active" data-category="all" aria-pressed="true">All options</button>
-            <button class="filter-chip" data-category="medicines" aria-pressed="false">Medicines</button>
-            <button class="filter-chip" data-category="wellness" aria-pressed="false">Wellness</button>
-            <button class="filter-chip" data-category="medical-supplies" aria-pressed="false">Medical supplies</button>
-            <button class="filter-chip" data-category="personal-care" aria-pressed="false">Personal care</button>
-          </div>
-        </div>
-
-        <div class="catalogue-meta">
-          <span><b id="productCount">00</b> OPTIONS TO EXPLORE</span>
-          <span>Benin City, Edo State • Confirmed on enquiry</span>
-        </div>
-
-        <div class="product-grid" id="productGrid" aria-live="polite"></div>
-
-        <div class="empty-state" id="emptyState" hidden>
-          <span aria-hidden="true">?</span>
-          <h3>Not seeing the exact drug or item?</h3>
-          <p>Send us the name or symptom and a pharmacist will help you check and advise.</p>
-          <button type="button" class="button button-dark" id="emptyEnquiry">Ask on WhatsApp ↗</button>
-        </div>
-
-        <div class="catalogue-bottom">
-          <span class="info-mark" aria-hidden="true">i</span>
-          <p>Listings are for discovery and pharmacist consultation across Benin City and Edo State. Availability, pricing, and next steps are confirmed individually. Prescription medicines are handled strictly in accordance with applicable Nigerian laws and professional requirements.</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="request-band" id="consult">
-      <div class="container request-layout">
-        <div class="request-copy">
-          <div class="eyebrow eyebrow-light"><span></span> PHARMACIST CONSULTATION &amp; REQUEST</div>
-          <h2>Need help or a drug<br><em>in Benin City?</em></h2>
-          <p>Share the medicine name you saw online or via AI, what you're asking about, or your area in Edo State. We'll help you get clear guidance and assistance.</p>
-          <div class="request-foot">
-            <span class="request-check" aria-hidden="true">✓</span>
-            <span>
-              <b>Direct WhatsApp: +234 901 956 9561</b>
-              <small>Pharmacist guidance, availability, pricing &amp; Benin City assistance.</small>
-            </span>
-          </div>
-        </div>
-
-        <div class="request-card">
-          <div class="request-card-top">
-            <span>YOUR CONSULTATION / REQUEST</span>
-            <span>BENIN CITY • EDO</span>
-          </div>
-          <label for="requestProduct">What drug, symptom, or product are you asking about? *</label>
-          <input id="requestProduct" type="text" placeholder="e.g. Antimalarial, fever, BP monitor" maxlength="120">
-          <div class="request-fields">
-            <div>
-              <label for="requestDetails">Strength / question <small>Optional</small></label>
-              <input id="requestDetails" type="text" placeholder="e.g. dosage, brand" maxlength="100">
-            </div>
-            <div>
-              <label for="requestArea">Your area in Edo <small>Optional</small></label>
-              <input id="requestArea" type="text" placeholder="e.g. GRA, Ugbowo, Benin" maxlength="80">
-            </div>
-          </div>
-          <button class="button button-lime button-full" id="sendRequest" type="button">
-            Continue on WhatsApp <span>↗</span>
+      <div class="lg:col-span-5 bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-6 space-y-4">
+        <h2 class="font-bold text-lg text-white">Quick Pharmacist Consultation</h2>
+        <p class="text-xs sm:text-sm text-emerald-100">
+          Not sure what you need or checking drug interactions? Describe your symptoms or medication name and connect directly with our Benin City pharmacist desk.
+        </p>
+        <div class="space-y-3">
+          <input id="quick-symptom-input" type="text" placeholder="e.g., Malaria test &amp; treatment, BP refill, cough..." class="w-full px-3.5 py-2.5 rounded-xl bg-white text-slate-900 text-sm placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-400" />
+          <button onclick="sendQuickInquiry()" class="w-full py-2.5 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-emerald-950 font-bold text-sm transition">
+            Ask Pharmacist via WhatsApp (+234 901 956 9561)
           </button>
-          <small class="privacy-copy">Please don't send full medical records or sensitive personal information through this form.</small>
+        </div>
+        <div class="grid grid-cols-3 gap-2 pt-2 border-t border-white/10 text-center text-xs text-emerald-100">
+          <div><span class="block font-bold text-white text-sm">100%</span>Genuine Stock</div>
+          <div><span class="block font-bold text-white text-sm">GRA / Ugbowo</span>&amp; Sapele Rd</div>
+          <div><span class="block font-bold text-white text-sm">Direct</span>Pharmacist Chat</div>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section class="how-section section-pad" id="how">
-      <div class="container how-layout">
-        <div class="how-intro">
-          <div class="eyebrow"><span></span> A SIMPLE PROCESS</div>
-          <h2>Three steps.<br><em>That's it.</em></h2>
-          <p>Clear pharmacist guidance and straightforward communication for residents in Benin City and Edo State.</p>
-          <a class="inline-link" href="#contact">Have a question? Talk to us <span>↗</span></a>
-        </div>
-
-        <div class="how-steps">
-          <article class="how-step">
-            <span class="how-number">01</span>
-            <div class="how-icon" aria-hidden="true">1</div>
-            <div>
-              <h3>Share what you searched or need</h3>
-              <p>Search here or message us with the drug name, symptom, or device you're asking about.</p>
-            </div>
-            <span class="how-arrow" aria-hidden="true">↗</span>
-          </article>
-
-          <article class="how-step">
-            <span class="how-number">02</span>
-            <div class="how-icon" aria-hidden="true">2</div>
-            <div>
-              <h3>Get pharmacist guidance</h3>
-              <p>Speak with a licensed pharmacist about suitability, safe use, and prescription rules.</p>
-            </div>
-            <span class="how-arrow" aria-hidden="true">↗</span>
-          </article>
-
-          <article class="how-step">
-            <span class="how-number">03</span>
-            <div class="how-icon" aria-hidden="true">3</div>
-            <div>
-              <h3>Confirm availability &amp; next steps</h3>
-              <p>Confirm stock, pricing, and pickup or delivery options within Benin City and Edo State.</p>
-            </div>
-            <span class="how-arrow" aria-hidden="true">↗</span>
-          </article>
-        </div>
+  <!-- Symptom Care Guidance -->
+  <section id="symptoms" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">Guided Care</span>
+        <h2 class="text-2xl font-extrabold text-slate-900 mt-1">Common Symptom &amp; Care Pathways</h2>
       </div>
-    </section>
+      <p class="text-sm text-slate-600 max-w-md">Select a health concern to filter relevant OTC support or consult our pharmacist before ordering.</p>
+    </div>
 
-    <section class="about-section" id="about">
-      <div class="container about-layout">
-        <div class="about-image">
-          <div class="about-image-inner">
-            <span class="about-stamp">LICENSED PHARMACIST<br>BENIN CITY • EDO STATE</span>
-            <div class="about-card-stat">
-              <strong>Real Pharmacist Support</strong>
-              <span>Helping people in Benin City &amp; Edo State move from online searches to safe medication guidance.</span>
-            </div>
-          </div>
-          <span class="about-image-caption">SERVING BENIN CITY &amp; EDO STATE</span>
-        </div>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4" id="symptom-cards"></div>
+  </section>
 
-        <div class="about-copy">
-          <div class="eyebrow"><span></span> ABOUT THIS SERVICE</div>
-          <h2>Connecting online searches<br>with <em>pharmacist care.</em></h2>
-          <p>
-            Many people in <strong>Benin City and Edo State</strong> search online or ask AI apps what drugs treat conditions like malaria—and then need a real, licensed pharmacist to guide them safely before getting medication.
-          </p>
-          <p>
-            This platform is run by a licensed pharmacist to give people in Edo State a direct, reliable place to ask questions, confirm availability and pricing, and get assistance.
-          </p>
-          <div class="about-points">
-            <span><b>01</b> Benin City &amp; Edo State coverage</span>
-            <span><b>02</b> Licensed pharmacist guidance</span>
-            <span><b>03</b> Direct WhatsApp assistance</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="contact-section" id="contact">
-      <div class="container contact-layout">
+  <!-- Main Catalogue Section -->
+  <section id="catalogue" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 pb-20">
+    <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 shadow-sm mb-6">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-4">
         <div>
-          <div class="eyebrow eyebrow-light"><span></span> READY WHEN YOU ARE</div>
-          <h2>Need assistance or<br><em>consultation?</em></h2>
-          <p>Message or call <strong>+234 901 956 9561</strong> on WhatsApp for pharmacist guidance and support in Benin City and Edo State.</p>
+          <h2 class="text-2xl font-extrabold text-slate-900">Complete Pharmacy Catalogue</h2>
+          <p class="text-sm text-slate-600">Showing <span id="visible-count" class="font-bold text-emerald-700">155</span> of 155 products in Benin City</p>
         </div>
-        <a class="button button-lime contact-button" id="contactWhatsapp" href="#">
-          Chat on WhatsApp <span>↗</span>
-        </a>
-        <div class="contact-orbit" aria-hidden="true">P</div>
-      </div>
-    </section>
-  </main>
 
-  <footer class="site-footer">
-    <div class="container footer-main">
-      <a class="logo logo-footer" href="#home">
-        <span class="logo-symbol" aria-hidden="true">
-          <svg viewBox="0 0 40 40"><path d="M16 5h8v11h11v8H24v11h-8V24H5v-8h11z"/></svg>
-        </span>
-        <span class="logo-type">care<span>desk</span><small>BENIN CITY • EDO STATE</small></span>
+        <div class="flex flex-col sm:flex-row gap-3 w-full lg:w-auto">
+          <input id="search-input" type="search" oninput="filterCatalogue()" placeholder="Search drug name, active ingredient, or use..." class="w-full sm:w-80 px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+          <select id="rx-filter" onchange="filterCatalogue()" class="px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-emerald-600">
+            <option value="ALL">All Items (OTC &amp; Rx)</option>
+            <option value="OTC">Over-The-Counter (OTC)</option>
+            <option value="RX">Prescription Required (Rx)</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Category Pills -->
+      <div id="category-tabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+    </div>
+
+    <!-- Product Grid -->
+    <div id="product-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4"></div>
+
+    <div id="empty-state" class="hidden text-center py-16 bg-white rounded-2xl border border-slate-200">
+      <p class="text-lg font-bold text-slate-800">No matching medications found</p>
+      <p class="text-sm text-slate-500 mt-1 mb-4">Can't find a specific brand or strength? Our Benin City pharmacist can source it for you.</p>
+      <a href="https://wa.me/2349019569561?text=Hello%20MediLink%2C%20I%20am%20looking%20for%20a%20medication%20not%20listed%20on%20the%20catalogue." target="_blank" rel="noopener" class="inline-flex items-center px-4 py-2.5 rounded-xl bg-emerald-600 text-white text-sm font-semibold hover:bg-emerald-700">
+        Request Item on WhatsApp
       </a>
-      <p>Licensed pharmacist guidance &amp; drug<br>assistance for Benin City &amp; Edo State.</p>
-      <div class="footer-nav">
-        <a href="#categories">Care areas</a>
-        <a href="#catalogue">Options</a>
-        <a href="#how">How it works</a>
-        <a href="#about">About</a>
-        <a href="tel:+2349019569561">+234 901 956 9561</a>
+    </div>
+  </section>
+
+  <!-- Prescription Upload & Delivery Areas -->
+  <section id="prescription" class="bg-slate-900 text-slate-100 py-14">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-2 gap-8 items-center">
+      <div class="space-y-4">
+        <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">Prescription &amp; Refill Desk</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Have a Doctor's Prescription?</h2>
+        <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+          Prescription-only medicines (marked <span class="text-amber-300 font-semibold">Rx</span>) require a valid doctor's prescription before dispensing. Send a clear photo of your prescription directly to our pharmacist on WhatsApp for instant price confirmation and rider dispatch.
+        </p>
+        <div class="pt-2">
+          <a href="https://wa.me/2349019569561?text=Hello%20MediLink%20Pharmacist%2C%20here%20is%20my%20prescription%20for%20review%20and%20delivery%20in%20Benin%20City." target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm transition">
+            Send Prescription Photo via WhatsApp
+          </a>
+        </div>
+      </div>
+
+      <div class="bg-slate-800/80 border border-slate-700 rounded-2xl p-6 space-y-3">
+        <h3 class="font-bold text-white text-lg">Benin City &amp; Edo State Delivery Coverage</h3>
+        <ul class="text-sm text-slate-300 space-y-2">
+          <li>• <strong class="text-white">Zone A (Same-Day Express):</strong> GRA, Airport Road, Sapele Road, Ring Road, Ugbowo, Uselu, Ekehuan Road, Aduwawa, Ikpoba Hill.</li>
+          <li>• <strong class="text-white">Zone B (Benin Metro):</strong> Oluku, Ologbo, Upper Sakponba, Ogba, Siluko Road, Evbuotubu.</li>
+          <li>• <strong class="text-white">Zone C (Edo State Dispatch):</strong> Ekpoma, Auchi, Uromi, Irrua, Sabongidda-Ora (Next-day waybill).</li>
+        </ul>
+        <p class="text-xs text-slate-400 pt-2 border-t border-slate-700">
+          Pharmacist Direct Line / WhatsApp: <strong class="text-emerald-400">+234 901 956 9561</strong>
+        </p>
       </div>
     </div>
-    <div class="container footer-bottom">
-      <span>© <span id="year"></span> Benin City Pharmacist &amp; Medication Assistance. All rights reserved.</span>
-      <span id="footerLocation">Benin City and surrounding areas, Edo State, Nigeria</span>
-    </div>
-    <div class="container footer-disclaimer">
-      This website provides medication discovery, availability enquiries, and licensed pharmacist consultation support serving Benin City and Edo State, Nigeria. Information on this website is not a substitute for professional medical diagnosis or emergency care. Prescription medicines are handled strictly in accordance with applicable Nigerian laws and professional requirements.
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-slate-950 text-slate-400 text-xs py-8 border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between gap-4">
+      <div>
+        <p class="font-bold text-slate-200 text-sm">MediLink Pharmacy — Benin City, Edo State, Nigeria</p>
+        <p class="mt-1">All prescription medications are dispensed strictly upon verification by a licensed pharmacist.</p>
+      </div>
+      <div class="sm:text-right">
+        <p>WhatsApp Order &amp; Clinical Desk: <span class="text-emerald-400 font-semibold">+234 901 956 9561</span></p>
+        <p class="mt-1">© 2026 MediLink Pharmacy. All rights reserved.</p>
+      </div>
     </div>
   </footer>
 
-  <a class="floating-chat" id="floatingWhatsapp" href="#" aria-label="Chat with a pharmacist on WhatsApp">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20l1.2-4.5a8.5 8.5 0 1 1 16.3-4Z"/><path d="M8.7 8.2c.3-.5.6-.5.9-.5h.5c.2 0 .4.1.5.4l.7 1.6c.1.3.1.5-.1.7l-.5.6c-.2.2-.2.4 0 .7.5.9 1.2 1.6 2.1 2.1.3.2.5.2.7 0l.7-.8c.2-.2.4-.3.7-.2l1.6.8c.3.1.4.3.4.5 0 .3-.2 1.2-.8 1.7-.5.5-1.2.7-2 .6-1-.1-2.3-.7-3.7-1.9-1.7-1.5-2.8-3.3-3.1-4.4-.3-1.1 0-1.7.4-2.1Z"/></svg>
-    <span>Ask pharmacist</span>
-  </a>
+  <!-- Cart Drawer Modal -->
+  <div id="cart-modal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex justify-end">
+    <div class="bg-white w-full max-w-md h-full flex flex-col shadow-2xl">
+      <div class="p-5 border-b border-slate-200 flex items-center justify-between">
+        <div>
+          <h3 class="font-extrabold text-lg text-slate-900">Your Pharmacy Order List</h3>
+          <p class="text-xs text-slate-500">Review items and send directly to our pharmacist on WhatsApp</p>
+        </div>
+        <button onclick="closeCart()" class="p-2 rounded-lg text-slate-500 hover:bg-slate-100 font-bold">✕</button>
+      </div>
+
+      <div id="cart-items" class="flex-1 overflow-y-auto p-5 space-y-3"></div>
+
+      <div class="p-5 border-t border-slate-200 bg-slate-50 space-y-3">
+        <input id="delivery-area" type="text" placeholder="Your delivery area in Benin City (e.g., GRA, Ugbowo, Sapele Rd)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+        <button onclick="checkoutWhatsApp()" class="w-full py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow transition">
+          Send Order to Pharmacist on WhatsApp
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const WHATSAPP_NUMBER = "2349019569561";
+
+    const SYMPTOMS = [
+      { title: "Fever & Malaria Care", desc: "RDT test kits, Artemether-Lumefantrine & antipyretics", query: "Malaria", cat: "Antimalarials & Fever" },
+      { title: "Cold, Cough & Catarrh", desc: "Expectorants, lozenges, antihistamines & nasal sprays", query: "Cough", cat: "Cough, Cold & Allergy" },
+      { title: "Ulcer & Stomach Relief", desc: "Antacids, PPIs, ORS rehydration & digestive care", query: "Ulcer", cat: "Digestive & Ulcer Care" },
+      { title: "BP & Diabetes Refills", desc: "Routine chronic care refills & home monitoring devices", query: "Monitor", cat: "Chronic Care (BP & Diabetes)" }
+    ];
+
+    const PRODUCTS = [
+      // 1. Antimalarials & Fever (15)
+      { id: 1, name: "Coartem 80/480mg (6 Tabs)", cat: "Antimalarials & Fever", type: "OTC", price: "₦4,800", desc: "Artemether/Lumefantrine adult malaria treatment course" },
+      { id: 2, name: "Lonart DS 80/480mg (6 Tabs)", cat: "Antimalarials & Fever", type: "OTC", price: "₦4,200", desc: "Double-strength Artemether-Lumefantrine tablets" },
+      { id: 3, name: "Lonart Suspension (60ml)", cat: "Antimalarials & Fever", type: "OTC", price: "₦3,100", desc: "Pediatric antimalarial oral suspension" },
+      { id: 4, name: "Amatem Softgel (6 Caps)", cat: "Antimalarials & Fever", type: "OTC", price: "₦4,500", desc: "Fast-absorbing softgel antimalarial therapy" },
+      { id: 5, name: "P-Alaxin Tablets (9 Tabs)", cat: "Antimalarials & Fever", type: "OTC", price: "₦4,600", desc: "Dihydroartemisinin/Piperaquine 3-day course" },
+      { id: 6, name: "Camosunate Adult (6 Tabs)", cat: "Antimalarials & Fever", type: "OTC", price: "₦3,800", desc: "Artesunate + Amodiaquine combination pack" },
+      { id: 7, name: "Artesunate Injection 60mg", cat: "Antimalarials & Fever", type: "RX", price: "₦3,500", desc: "Parenteral severe malaria management (Rx only)" },
+      { id: 8, name: "Malaria Rapid Diagnostic Test (RDT)", cat: "Antimalarials & Fever", type: "OTC", price: "₦1,200", desc: "Single-use P. falciparum malaria cassette test kit" },
+      { id: 9, name: "Emzor Paracetamol 500mg (100 Tabs)", cat: "Antimalarials & Fever", type: "OTC", price: "₦1,800", desc: "Fever and mild-to-moderate pain relief pack" },
+      { id: 10, name: "Panadol Extra (10 Tabs)", cat: "Antimalarials & Fever", type: "OTC", price: "₦1,400", desc: "Paracetamol + Caffeine fast headache & fever relief" },
+      { id: 11, name: "Emzor Paracetamol Syrup (60ml)", cat: "Antimalarials & Fever", type: "OTC", price: "₦1,100", desc: "Children's fever & pain oral suspension" },
+      { id: 12, name: "Calpol Infant Suspension (100ml)", cat: "Antimalarials & Fever", type: "OTC", price: "₦4,900", desc: "Gentle pediatric paracetamol suspension" },
+      { id: 13, name: "Fansidar (3 Tabs)", cat: "Antimalarials & Fever", type: "RX", price: "₦1,500", desc: "Sulfadoxine/Pyrimethamine IPTp prophylaxis" },
+      { id: 14, name: "Lokmal QS Tablets (6 Tabs)", cat: "Antimalarials & Fever", type: "OTC", price: "₦3,600", desc: "Artemether-Lumefantrine blister pack" },
+      { id: 15, name: "Lumapil Forte (6 Tabs)", cat: "Antimalarials & Fever", type: "OTC", price: "₦3,900", desc: "Standard 3-day uncomplicated malaria regimen" },
+
+      // 2. Pain, Inflammation & Musculoskeletal (15)
+      { id: 16, name: "Ibuprofen 400mg (10 Tabs)", cat: "Pain & Inflammation", type: "OTC", price: "₦900", desc: "NSAID for body aches, dental pain & inflammation" },
+      { id: 17, name: "Brustan-N Tablets (10 Tabs)", cat: "Pain & Inflammation", type: "OTC", price: "₦1,600", desc: "Ibuprofen + Paracetamol dual-action pain relief" },
+      { id: 18, name: "Diclofenac Sodium 50mg (10 Tabs)", cat: "Pain & Inflammation", type: "OTC", price: "₦1,100", desc: "Anti-inflammatory relief for joint & back pain" },
+      { id: 19, name: "Cataflam 50mg (10 Tabs)", cat: "Pain & Inflammation", type: "OTC", price: "₦3,800", desc: "Diclofenac potassium rapid-onset analgesic" },
+      { id: 20, name: "Voltaren Emulgel (50g)", cat: "Pain & Inflammation", type: "OTC", price: "₦5,200", desc: "Topical anti-inflammatory gel for sprains & arthritis" },
+      { id: 21, name: "Deep Heat Rub (35g)", cat: "Pain & Inflammation", type: "OTC", price: "₦3,400", desc: "Warming topical analgesic cream for muscle stiffness" },
+      { id: 22, name: "Neurobion Tablets (30 Tabs)", cat: "Pain & Inflammation", type: "OTC", price: "₦6,500", desc: "Vitamins B1, B6 & B12 for nerve health & numbness" },
+      { id: 23, name: "Celebrex 200mg (10 Caps)", cat: "Pain & Inflammation", type: "RX", price: "₦8,500", desc: "COX-2 selective anti-inflammatory (Rx required)" },
+      { id: 24, name: "Meloxicam 15mg (10 Tabs)", cat: "Pain & Inflammation", type: "RX", price: "₦2,400", desc: "Once-daily osteoarthritis & joint pain relief" },
+      { id: 25, name: "Tramadol 50mg (10 Caps)", cat: "Pain & Inflammation", type: "RX", price: "₦2,200", desc: "Moderate-to-severe pain (Strict Rx verification)" },
+      { id: 26, name: "Buscopan 10mg (20 Tabs)", cat: "Pain & Inflammation", type: "OTC", price: "₦4,300", desc: "Hyoscine butylbromide for abdominal & period cramps" },
+      { id: 27, name: "Felvin 20mg (10 Caps)", cat: "Pain & Inflammation", type: "OTC", price: "₦2,600", desc: "Piroxicam capsules for acute musculoskeletal pain" },
+      { id: 28, name: "Naproxen 500mg (10 Tabs)", cat: "Pain & Inflammation", type: "OTC", price: "₦2,500", desc: "Long-acting anti-inflammatory & menstrual pain relief" },
+      { id: 29, name: "Robaxin 500mg (10 Tabs)", cat: "Pain & Inflammation", type: "RX", price: "₦3,900", desc: "Methocarbamol muscle spasm relaxant" },
+      { id: 30, name: "Kool Relief Cooling Patch (2s)", cat: "Pain & Inflammation", type: "OTC", price: "₦1,500", desc: "Hydrogel forehead cooling strip for fever & migraine" },
+
+      // 3. Cough, Cold & Allergy (16)
+      { id: 31, name: "Benylin Dry Cough Syrup (100ml)", cat: "Cough, Cold & Allergy", type: "OTC", price: "₦4,200", desc: "Soothing relief for dry, tickly coughs" },
+      { id: 32, name: "Benylin Chesty Cough (100ml)", cat: "Cough, Cold & Allergy", type: "OTC", price: "₦4,400", desc: "Guaifenesin expectorant to loosen chest phlegm" },
+      { id: 33, name: "Emzolyn Children's Cough Syrup (100ml)", cat: "Cough, Cold & Allergy", type: "OTC", price: "₦1,600", desc: "Pediatric cough & cold symptom relief" },
+      { id: 34, name: "Tutolin Expectorant (100ml)", cat: "Cough, Cold & Allergy", type: "OTC", price: "₦2,300", desc: "Bronchodilator & expectorant for productive cough" },
+      { id: 35, name: "Strepsils Honey & Lemon (24 Lozenges)", cat: "Cough, Cold & Allergy", type: "OTC", price: "₦3,900", desc: "Antiseptic throat lozenges for sore throat" },
+      { id: 36, name: "Loratadine 10mg (10 Tabs)", cat: "Cough, Cold & Allergy", type: "OTC", price: "₦1,200", desc: "24-hour non-drowsy allergy & hayfever relief" },
+      { id: 37, name: "Cetirizine 10mg (10 Tabs)", cat: "Cough, Cold & Allergy", type: "OTC", price: "₦1,100", desc: "Fast antihistamine for sneezing, itching & hives" },
+      { id: 38, name: "Piriton 4mg (30 Tabs)", cat: "Cough, Cold & Allergy", type: "OTC", price: "₦1,400", desc: "Chlorphenamine tablets for allergic reactions" },
+      { id: 39, name: "Procold Tablets (4 Tabs)", cat: "Cough, Cold & Allergy", type: "OTC", price: "₦600", desc: "Multi-symptom cold, sinus & catarrh relief" },
+      { id: 40, name: "Mixagrip Cold & Flu (4 Tabs)", cat: "Cough, Cold & Allergy", type: "OTC", price: "₦650", desc: "Nasal decongestant, analgesic & antihistamine" },
+      { id: 41, name: "Otrivin Adult Nasal Drops (10ml)", cat: "Cough, Cold & Allergy", type: "OTC", price: "₦3,700", desc: "Fast relief for blocked nose & sinus congestion" },
+      { id: 42, name: "Sterimar Sea Water Nasal Spray (50ml)", cat: "Cough, Cold & Allergy", type: "OTC", price: "₦6,200", desc: "Isotonic saline nasal hygiene spray for all ages" },
+      { id: 43, name: "Ventolin Inhaler 100mcg", cat: "Cough, Cold & Allergy", type: "RX", price: "₦6,800", desc: "Salbutamol reliever inhaler for asthma bronchospasm" },
+      { id: 44, name: "Seretide Evohaler 25/125mcg", cat: "Cough, Cold & Allergy", type: "RX", price: "₦18,500", desc: "Asthma maintenance preventer inhaler (Rx)" },
+      { id: 45, name: "Montelukast 10mg (14 Tabs)", cat: "Cough, Cold & Allergy", type: "RX", price: "₦4,800", desc: "Allergic rhinitis & asthma controller tablets" },
+      { id: 46, name: "Robb Ointment Jar (25g)", cat: "Cough, Cold & Allergy", type: "OTC", price: "₦950", desc: "Menthol & camphor vapour rub for chest & nose" },
+
+      // 4. Digestive & Ulcer Care (16)
+      { id: 47, name: "Omeprazole 20mg (14 Caps)", cat: "Digestive & Ulcer Care", type: "OTC", price: "₦1,800", desc: "Proton pump inhibitor for acid reflux & peptic ulcer" },
+      { id: 48, name: "Nexium 40mg (14 Tabs)", cat: "Digestive & Ulcer Care", type: "RX", price: "₦14,500", desc: "Esomeprazole for GERD & erosive esophagitis" },
+      { id: 49, name: "Rabeprazole 20mg (14 Tabs)", cat: "Digestive & Ulcer Care", type: "OTC", price: "₦3,600", desc: "Rapid acid suppression for heartburn & gastritis" },
+      { id: 50, name: "Gaviscon Peppermint Liquid (200ml)", cat: "Digestive & Ulcer Care", type: "OTC", price: "₦5,800", desc: "Soothing alginate raft barrier against heartburn" },
+      { id: 51, name: "Gestid Suspension (200ml)", cat: "Digestive & Ulcer Care", type: "OTC", price: "₦2,400", desc: "Antacid & antiflatulent for gas and acidity" },
+      { id: 52, name: "Mist Mag (Magnesium Trisilicate 200ml)", cat: "Digestive & Ulcer Care", type: "OTC", price: "₦1,300", desc: "Classic liquid antacid for indigestion" },
+      { id: 53, name: "ORS Oral Rehydration Salts (5 Sachets)", cat: "Digestive & Ulcer Care", type: "OTC", price: "₦1,250", desc: "WHO low-osmolarity electrolyte replacement" },
+      { id: 54, name: "Zinc Sulphate 20mg (10 Tabs)", cat: "Digestive & Ulcer Care", type: "OTC", price: "₦950", desc: "Essential adjunct for pediatric acute diarrhea" },
+      { id: 55, name: "Loperamide 2mg (6 Caps)", cat: "Digestive & Ulcer Care", type: "OTC", price: "₦850", desc: "Fast control of acute non-infectious diarrhea" },
+      { id: 56, name: "Flagyl (Metronidazole) 400mg (10 Tabs)", cat: "Digestive & Ulcer Care", type: "RX", price: "₦1,200", desc: "Amoebic & anaerobic GI infection treatment (Rx)" },
+      { id: 57, name: "Albendazole 400mg (1 Chewable Tab)", cat: "Digestive & Ulcer Care", type: "OTC", price: "₦900", desc: "Single-dose broad-spectrum dewormer" },
+      { id: 58, name: "Combantrin Suspension (10ml)", cat: "Digestive & Ulcer Care", type: "OTC", price: "₦1,850", desc: "Pyrantel pamoate family deworming suspension" },
+      { id: 59, name: "Dulcolax 5mg (10 Tabs)", cat: "Digestive & Ulcer Care", type: "OTC", price: "₦2,200", desc: "Bisacodyl overnight relief for occasional constipation" },
+      { id: 60, name: "Lactulose Solution (200ml)", cat: "Digestive & Ulcer Care", type: "OTC", price: "₦4,100", desc: "Gentle osmotic stool softener safe in pregnancy" },
+      { id: 61, name: "Enterogermina Probiotic (10 Vials)", cat: "Digestive & Ulcer Care", type: "OTC", price: "₦9,200", desc: "Bacillus clausii spores to restore gut flora" },
+      { id: 62, name: "Anusol Cream (23g)", cat: "Digestive & Ulcer Care", type: "OTC", price: "₦5,400", desc: "Soothing relief for internal & external hemorrhoids" },
+
+      // 5. Antibiotics & Antifungals (15 - Rx)
+      { id: 63, name: "Augmentin 625mg (14 Tabs)", cat: "Antibiotics & Antifungals", type: "RX", price: "₦16,800", desc: "Amoxicillin/Clavulanate broad-spectrum antibiotic" },
+      { id: 64, name: "Augmentin 457mg/5ml Suspension (70ml)", cat: "Antibiotics & Antifungals", type: "RX", price: "₦11,200", desc: "Pediatric co-amoxiclav oral suspension" },
+      { id: 65, name: "Amoxicillin 500mg (10 Caps)", cat: "Antibiotics & Antifungals", type: "RX", price: "₦1,800", desc: "Penicillin antibiotic for respiratory & ENT infections" },
+      { id: 66, name: "Azithromycin 500mg (3 Tabs)", cat: "Antibiotics & Antifungals", type: "RX", price: "₦3,900", desc: "Macrolide 3-day antibiotic course (Rx)" },
+      { id: 67, name: "Cefuroxime Axetil 500mg (10 Tabs)", cat: "Antibiotics & Antifungals", type: "RX", price: "₦7,800", desc: "Second-generation cephalosporin antibiotic" },
+      { id: 68, name: "Ciprofloxacin 500mg (10 Tabs)", cat: "Antibiotics & Antifungals", type: "RX", price: "₦2,600", desc: "Fluoroquinolone for UTI & enteric infections (Rx)" },
+      { id: 69, name: "Levofloxacin 500mg (5 Tabs)", cat: "Antibiotics & Antifungals", type: "RX", price: "₦3,500", desc: "Once-daily respiratory & urinary antibiotic" },
+      { id: 70, name: "Doxycycline 100mg (10 Caps)", cat: "Antibiotics & Antifungals", type: "RX", price: "₦1,900", desc: "Tetracycline antibiotic (Rx verification required)" },
+      { id: 71, name: "Fluconazole 150mg (1 Cap)", cat: "Antibiotics & Antifungals", type: "OTC", price: "₦1,600", desc: "Single-dose oral treatment for vaginal candidiasis" },
+      { id: 72, name: "Canesten V6 Vaginal Tablets + Applicator", cat: "Antibiotics & Antifungals", type: "OTC", price: "₦4,500", desc: "Clotrimazole 6-day yeast infection therapy" },
+      { id: 73, name: "Canesten Cream 1% (20g)", cat: "Antibiotics & Antifungals", type: "OTC", price: "₦3,200", desc: "Topical clotrimazole for ringworm & athlete's foot" },
+      { id: 74, name: "Funbact-A Triple Action Cream (30g)", cat: "Antibiotics & Antifungals", type: "RX", price: "₦1,800", desc: "Antifungal/antibacterial/steroid cream (Short-term Rx)" },
+      { id: 75, name: "Nystatin Oral Drops (30ml)", cat: "Antibiotics & Antifungals", type: "RX", price: "₦2,400", desc: "Oral thrush antifungal suspension for infants & adults" },
+      { id: 76, name: "Cefixime 400mg (5 Caps)", cat: "Antibiotics & Antifungals", type: "RX", price: "₦5,600", desc: "Third-generation oral cephalosporin (Rx)" },
+      { id: 77, name: "Nitrofurantoin 100mg (14 Caps)", cat: "Antibiotics & Antifungals", type: "RX", price: "₦3,100", desc: "Targeted urinary tract infection antibiotic" },
+
+      // 6. Chronic Care: BP, Heart & Diabetes (18 - Rx)
+      { id: 78, name: "Amlodipine 5mg (30 Tabs)", cat: "Chronic Care (BP & Diabetes)", type: "RX", price: "₦2,400", desc: "Calcium channel blocker for blood pressure control" },
+      { id: 79, name: "Amlodipine 10mg (30 Tabs)", cat: "Chronic Care (BP & Diabetes)", type: "RX", price: "₦3,200", desc: "Once-daily antihypertensive maintenance refill" },
+      { id: 80, name: "Lisinopril 10mg (28 Tabs)", cat: "Chronic Care (BP & Diabetes)", type: "RX", price: "₦3,500", desc: "ACE inhibitor for hypertension & kidney protection" },
+      { id: 81, name: "Losartan 50mg (28 Tabs)", cat: "Chronic Care (BP & Diabetes)", type: "RX", price: "₦4,600", desc: "ARB blood pressure medication" },
+      { id: 82, name: "Exforge 5/160mg (28 Tabs)", cat: "Chronic Care (BP & Diabetes)", type: "RX", price: "₦24,500", desc: "Amlodipine + Valsartan dual hypertension therapy" },
+      { id: 83, name: "Moduretic Tablets (30 Tabs)", cat: "Chronic Care (BP & Diabetes)", type: "RX", price: "₦3,800", desc: "Amiloride + Hydrochlorothiazide diuretic" },
+      { id: 84, name: "Nifedipine Retard 20mg (30 Tabs)", cat: "Chronic Care (BP & Diabetes)", type: "RX", price: "₦2,900", desc: "Sustained-release antihypertensive tablets" },
+      { id: 85, name: "Vasoprin (Low-Dose Aspirin 75mg, 30 Tabs)", cat: "Chronic Care (BP & Diabetes)", type: "OTC", price: "₦1,100", desc: "Cardiovascular antiplatelet prophylaxis" },
+      { id: 86, name: "Atorvastatin 20mg (30 Tabs)", cat: "Chronic Care (BP & Diabetes)", type: "RX", price: "₦5,400", desc: "Cholesterol & lipid-lowering statin therapy" },
+      { id: 87, name: "Rosuvastatin 10mg (28 Tabs)", cat: "Chronic Care (BP & Diabetes)", type: "RX", price: "₦7,200", desc: "High-potency LDL cholesterol management" },
+      { id: 88, name: "Glucophage (Metformin) 500mg (30 Tabs)", cat: "Chronic Care (BP & Diabetes)", type: "RX", price: "₦4,200", desc: "First-line Type 2 diabetes blood sugar control" },
+      { id: 89, name: "Glucophage XR 500mg (30 Tabs)", cat: "Chronic Care (BP & Diabetes)", type: "RX", price: "₦6,800", desc: "Extended-release gentle-stomach Metformin" },
+      { id: 90, name: "Daonil (Glibenclamide) 5mg (30 Tabs)", cat: "Chronic Care (BP & Diabetes)", type: "RX", price: "₦2,800", desc: "Oral sulfonylurea blood glucose lowering agent" },
+      { id: 91, name: "Amaryl (Glimepiride) 2mg (30 Tabs)", cat: "Chronic Care (BP & Diabetes)", type: "RX", price: "₦8,900", desc: "Once-daily Type 2 diabetes tablet" },
+      { id: 92, name: "Galvus Met 50/850mg (30 Tabs)", cat: "Chronic Care (BP & Diabetes)", type: "RX", price: "₦22,000", desc: "Vildagliptin + Metformin combination therapy" },
+      { id: 93, name: "Mixtard 30 Insulin Vial (10ml)", cat: "Chronic Care (BP & Diabetes)", type: "RX", price: "₦14,800", desc: "Cold-chain human insulin (Ice-pack Benin delivery)" },
+      { id: 94, name: "Lantus SoloStar Insulin Pen", cat: "Chronic Care (BP & Diabetes)", type: "RX", price: "₦19,500", desc: "Insulin glargine 24-hour basal pen (Cold-chain)" },
+      { id: 95, name: "Clopidogrel 75mg (28 Tabs)", cat: "Chronic Care (BP & Diabetes)", type: "RX", price: "₦6,400", desc: "Antiplatelet cardiovascular protection" },
+
+      // 7. Vitamins, Immunity & Blood Tonics (18)
+      { id: 96, name: "Immunace Original (30 Tabs)", cat: "Vitamins & Blood Tonics", type: "OTC", price: "₦11,500", desc: "Vitabiotics antioxidant & immune micronutrient support" },
+      { id: 97, name: "Wellman Original (30 Tabs)", cat: "Vitamins & Blood Tonics", type: "OTC", price: "₦12,200", desc: "Comprehensive daily multivitamin & energy support for men" },
+      { id: 98, name: "Wellwoman Original (30 Caps)", cat: "Vitamins & Blood Tonics", type: "OTC", price: "₦12,200", desc: "Evening primrose & starflower multivitamin for women" },
+      { id: 99, name: "Wellkid Immune Chewable (30 Tabs)", cat: "Vitamins & Blood Tonics", type: "OTC", price: "₦10,800", desc: "Children's ages 4–12 multivitamin & immunity support" },
+      { id: 100, name: "Astymin Liquid Tonic (200ml)", cat: "Vitamins & Blood Tonics", type: "OTC", price: "₦3,900", desc: "Essential amino acids & multivitamin vitality tonic" },
+      { id: 101, name: "Chemiron Blood Tonic (200ml)", cat: "Vitamins & Blood Tonics", type: "OTC", price: "₦2,200", desc: "Iron, folic acid & B-complex blood builder" },
+      { id: 102, name: "Fesolate (Ferrous Sulphate 30 Tabs)", cat: "Vitamins & Blood Tonics", type: "OTC", price: "₦950", desc: "Iron supplement for iron-deficiency anemia" },
+      { id: 103, name: "Folic Acid 5mg (30 Tabs)", cat: "Vitamins & Blood Tonics", type: "OTC", price: "₦650", desc: "Essential folate for red blood cell & prenatal health" },
+      { id: 104, name: "Emzor Vitamin C 100mg (100 Tabs)", cat: "Vitamins & Blood Tonics", type: "OTC", price: "₦1,100", desc: "Daily chewable ascorbic acid immune support" },
+      { id: 105, name: "Redoxon Vitamin C + Zinc Effervescent (10s)", cat: "Vitamins & Blood Tonics", type: "OTC", price: "₦5,600", desc: "Double-action fizzy immune booster tablets" },
+      { id: 106, name: "Osteocare Original (30 Tabs)", cat: "Vitamins & Blood Tonics", type: "OTC", price: "₦9,800", desc: "Calcium, Magnesium, Vitamin D3 & Zinc for strong bones" },
+      { id: 107, name: "Seven Seas Cod Liver Oil (60 Caps)", cat: "Vitamins & Blood Tonics", type: "OTC", price: "₦6,900", desc: "Omega-3 fatty acids with Vitamins A & D" },
+      { id: 108, name: "Vitamin D3 2000 IU (30 Softgels)", cat: "Vitamins & Blood Tonics", type: "OTC", price: "₦4,800", desc: "Cholecalciferol bone & immune health supplement" },
+      { id: 109, name: "Vitamin B-Complex (100 Tabs)", cat: "Vitamins & Blood Tonics", type: "OTC", price: "₦1,200", desc: "B1, B2, B3, B6 energy & metabolism tablets" },
+      { id: 110, name: "Centrum Adults Multivitamin (30 Tabs)", cat: "Vitamins & Blood Tonics", type: "OTC", price: "₦13,500", desc: "Complete A-to-Zinc daily micronutrient formula" },
+      { id: 111, name: "Jovita Multi-Action Capsules (30 Caps)", cat: "Vitamins & Blood Tonics", type: "OTC", price: "₦4,500", desc: "Ginseng, vitamins & minerals for stress & stamina" },
+      { id: 112, name: "Zinc + Vitamin C Lozenges (20s)", cat: "Vitamins & Blood Tonics", type: "OTC", price: "₦2,400", desc: "Soothing immune defense throat drops" },
+      { id: 113, name: "Abidec Multivitamin Drops (25ml)", cat: "Vitamins & Blood Tonics", type: "OTC", price: "₦5,900", desc: "Infant & baby daily essential vitamin drops" },
+
+      // 8. Mother, Baby & Sexual Health (15)
+      { id: 114, name: "Pregnacare Original (30 Tabs)", cat: "Mother, Baby & Sexual Health", type: "OTC", price: "₦11,800", desc: "400mcg Folic Acid, Vitamin D & 19 prenatal nutrients" },
+      { id: 115, name: "Pregnacare Plus Omega-3 (56 Tabs/Caps)", cat: "Mother, Baby & Sexual Health", type: "OTC", price: "₦17,500", desc: "Dual-pack prenatal vitamins + high-purity DHA capsules" },
+      { id: 116, name: "Pregnacare Breast-feeding (84 Tabs/Caps)", cat: "Mother, Baby & Sexual Health", type: "OTC", price: "₦18,200", desc: "Postnatal micronutrient & Calcium support for nursing mums" },
+      { id: 117, name: "Infacol Wind Drops (50ml)", cat: "Mother, Baby & Sexual Health", type: "OTC", price: "₦6,400", desc: "Simethicone relief for infant colic & trapped wind" },
+      { id: 118, name: "Bonnisan Infant Drops (30ml)", cat: "Mother, Baby & Sexual Health", type: "OTC", price: "₦2,800", desc: "Herbal digestive & appetite tonic for babies" },
+      { id: 119, name: "Sudocrem Antiseptic Healing Cream (125g)", cat: "Mother, Baby & Sexual Health", type: "OTC", price: "₦6,900", desc: "Soothing barrier cream for nappy rash & chafing" },
+      { id: 120, name: "Clearblue Rapid Detection Pregnancy Test", cat: "Mother, Baby & Sexual Health", type: "OTC", price: "₦4,200", desc: "Over 99% accurate early urine pregnancy test stick" },
+      { id: 121, name: "Standard Urine Pregnancy Test Strip", cat: "Mother, Baby & Sexual Health", type: "OTC", price: "₦500", desc: "Fast hCG dip-strip pregnancy test" },
+      { id: 122, name: "Postinor-2 (Levonorgestrel 0.75mg, 2 Tabs)", cat: "Mother, Baby & Sexual Health", type: "OTC", price: "₦2,500", desc: "Emergency contraceptive pill (within 72 hours)" },
+      { id: 123, name: "Microgynon ED (28 Tabs)", cat: "Mother, Baby & Sexual Health", type: "OTC", price: "₦1,200", desc: "Combined daily oral contraceptive cycle pack" },
+      { id: 124, name: "Durex Featherlite Condoms (3 Pack)", cat: "Mother, Baby & Sexual Health", type: "OTC", price: "₦2,400", desc: "Ultra-thin lubricated latex condoms" },
+      { id: 125, name: "K-Y Jelly Personal Lubricant (50g)", cat: "Mother, Baby & Sexual Health", type: "OTC", price: "₦4,600", desc: "Water-based sterile personal lubricating gel" },
+      { id: 126, name: "Ovulation Predictor Test Strips (5s)", cat: "Mother, Baby & Sexual Health", type: "OTC", price: "₦3,500", desc: "LH surge fertility tracking test kit" },
+      { id: 127, name: "Wellbaby Multi-vitamin Liquid (150ml)", cat: "Mother, Baby & Sexual Health", type: "OTC", price: "₦9,600", desc: "14 vitamins & minerals for infants 6 months–4 years" },
+      { id: 128, name: "Teething Gel (Bonjela Junior 15g)", cat: "Mother, Baby & Sexual Health", type: "OTC", price: "₦3,900", desc: "Sugar-free soothing gel for baby teething discomfort" },
+
+      // 9. Eye, Ear, Skin & First Aid (14)
+      { id: 129, name: "Chloramphenicol 0.5% Eye Drops (10ml)", cat: "Eye, Ear, Skin & First Aid", type: "RX", price: "₦1,200", desc: "Antibiotic eye drops for bacterial conjunctivitis" },
+      { id: 130, name: "Systane Ultra Lubricant Eye Drops (10ml)", cat: "Eye, Ear, Skin & First Aid", type: "OTC", price: "₦7,800", desc: "Extended relief for dry, irritated or screen-tired eyes" },
+      { id: 131, name: "Visine Original Redness Relief (15ml)", cat: "Eye, Ear, Skin & First Aid", type: "OTC", price: "₦4,500", desc: "Fast relief for minor eye redness & irritation" },
+      { id: 132, name: "Cerumol Ear Drops (11ml)", cat: "Eye, Ear, Skin & First Aid", type: "OTC", price: "₦4,900", desc: "Gentle earwax softening & removal drops" },
+      { id: 133, name: "Hydrocortisone 1% Cream (15g)", cat: "Eye, Ear, Skin & First Aid", type: "OTC", price: "₦1,600", desc: "Mild topical steroid for insect bites, eczema & rashes" },
+      { id: 134, name: "Calamine Lotion (100ml)", cat: "Eye, Ear, Skin & First Aid", type: "OTC", price: "₦1,100", desc: "Cooling antipruritic lotion for heat rash & chickenpox" },
+      { id: 135, name: "Nixoderm Ointment (17.7g)", cat: "Eye, Ear, Skin & First Aid", type: "OTC", price: "₦1,400", desc: "Antiseptic cream for pimples, ringworm & skin blemishes" },
+      { id: 136, name: "Savlon Antiseptic Liquid (250ml)", cat: "Eye, Ear, Skin & First Aid", type: "OTC", price: "₦2,800", desc: "Gentle antiseptic wash for cuts, grazes & first aid" },
+      { id: 137, name: "Dettol Antiseptic Liquid (250ml)", cat: "Eye, Ear, Skin & First Aid", type: "OTC", price: "₦2,900", desc: "Trusted disinfectant for first aid & personal hygiene" },
+      { id: 138, name: "Methylated Spirit (100ml)", cat: "Eye, Ear, Skin & First Aid", type: "OTC", price: "₦850", desc: "Skin disinfection & wound cleansing solution" },
+      { id: 139, name: "Hydrogen Peroxide 6% (100ml)", cat: "Eye, Ear, Skin & First Aid", type: "OTC", price: "₦800", desc: "Antiseptic wound wash & oral rinse" },
+      { id: 140, name: "Elastoplast Fabric Plasters (20 Strips)", cat: "Eye, Ear, Skin & First Aid", type: "OTC", price: "₦1,900", desc: "Flexible breathable adhesive wound dressings" },
+      { id: 141, name: "Sterile Gauze Swabs + Crepe Bandage Pack", cat: "Eye, Ear, Skin & First Aid", type: "OTC", price: "₦2,200", desc: "Essential home & car first-aid dressing bundle" },
+      { id: 142, name: "Dermazin (Silver Sulfadiazine 50g)", cat: "Eye, Ear, Skin & First Aid", type: "RX", price: "₦4,600", desc: "Antimicrobial cream for minor & moderate burns" },
+
+      // 10. Medical Devices & Diagnostics (13)
+      { id: 143, name: "Omron M2 Basic Automatic BP Monitor", cat: "Medical Devices & Diagnostics", type: "OTC", price: "₦42,000", desc: "Clinically validated upper-arm blood pressure monitor" },
+      { id: 144, name: "Omron M3 Comfort BP Monitor", cat: "Medical Devices & Diagnostics", type: "OTC", price: "₦58,000", desc: "Intelli Wrap cuff BP monitor with irregular heartbeat alert" },
+      { id: 145, name: "Accu-Chek Active Glucometer Kit", cat: "Medical Devices & Diagnostics", type: "OTC", price: "₦24,500", desc: "Blood glucose meter + 10 test strips + Softclix lancing device" },
+      { id: 146, name: "Accu-Chek Active Test Strips (50 Strips)", cat: "Medical Devices & Diagnostics", type: "OTC", price: "₦21,000", desc: "Replacement blood sugar test strips vial" },
+      { id: 147, name: "OneTouch Select Plus Simple Glucometer", cat: "Medical Devices & Diagnostics", type: "OTC", price: "₦23,000", desc: "No-coding blood glucose monitoring system" },
+      { id: 148, name: "OneTouch Select Plus Test Strips (50s)", cat: "Medical Devices & Diagnostics", type: "OTC", price: "₦22,500", desc: "Replacement glucose strips for Select Plus meters" },
+      { id: 149, name: "Digital Clinical Fever Thermometer", cat: "Medical Devices & Diagnostics", type: "OTC", price: "₦2,500", desc: "Fast 10-second waterproof oral/underarm thermometer" },
+      { id: 150, name: "Infrared Non-Contact Forehead Thermometer", cat: "Medical Devices & Diagnostics", type: "OTC", price: "₦16,500", desc: "Hygienic 1-second temperature scanner for families" },
+      { id: 151, name: "Fingertip Pulse Oximeter (SpO2 & Pulse)", cat: "Medical Devices & Diagnostics", type: "OTC", price: "₦11,500", desc: "LED blood oxygen saturation & heart rate monitor" },
+      { id: 152, name: "Omron Compressor Nebulizer Machine", cat: "Medical Devices & Diagnostics", type: "OTC", price: "₦48,000", desc: "Home aerosol therapy device for asthma & bronchitis" },
+      { id: 153, name: "Alcohol Prep Swabs (Box of 100)", cat: "Medical Devices & Diagnostics", type: "OTC", price: "₦2,400", desc: "70% isopropyl sterile injection & finger-prick wipes" },
+      { id: 154, name: "Universal Pill Organizer (7-Day AM/PM)", cat: "Medical Devices & Diagnostics", type: "OTC", price: "₦2,800", desc: "Weekly medication reminder box for chronic refills" },
+      { id: 155, name: "Typhoid IgG/IgM Rapid Test Cassette", cat: "Medical Devices & Diagnostics", type: "OTC", price: "₦1,500", desc: "Single-use rapid diagnostic test kit" }
+    ];
+
+    let activeCategory = "All";
+    let cart = [];
+
+    function init() {
+      renderSymptoms();
+      renderCategories();
+      filterCatalogue();
+    }
+
+    function renderSymptoms() {
+      const container = document.getElementById("symptom-cards");
+      container.innerHTML = SYMPTOMS.map(s => `
+        <button onclick="selectSymptom('${s.cat}')" class="text-left bg-white hover:bg-emerald-50/70 border border-slate-200 hover:border-emerald-500 rounded-2xl p-5 transition shadow-xs group">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full">${s.cat}</span>
+            <span class="text-slate-400 group-hover:text-emerald-600 font-bold">→</span>
+          </div>
+          <h3 class="font-bold text-slate-900 text-base">${s.title}</h3>
+          <p class="text-xs text-slate-600 mt-1 leading-relaxed">${s.desc}</p>
+        </button>
+      `).join("");
+    }
+
+    function selectSymptom(cat) {
+      activeCategory = cat;
+      document.getElementById("search-input").value = "";
+      renderCategories();
+      filterCatalogue();
+      document.getElementById("catalogue").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function renderCategories() {
+      const cats = ["All", ...new Set(PRODUCTS.map(p => p.cat))];
+      const container = document.getElementById("category-tabs");
+      container.innerHTML = cats.map(c => {
+        const active = c === activeCategory;
+        return `<button onclick="setCategory('${c}')" class="whitespace-nowrap px-3.5 py-2 rounded-xl text-xs font-semibold transition ${
+          active ? "bg-emerald-600 text-white shadow-xs" : "bg-slate-100 text-slate-700 hover:bg-slate-200"
+        }">${c}</button>`;
+      }).join("");
+    }
+
+    function setCategory(cat) {
+      activeCategory = cat;
+      renderCategories();
+      filterCatalogue();
+    }
+
+    function filterCatalogue() {
+      const q = document.getElementById("search-input").value.trim().toLowerCase();
+      const rx = document.getElementById("rx-filter").value;
+
+      const filtered = PRODUCTS.filter(p => {
+        const matchCat = activeCategory === "All" || p.cat === activeCategory;
+        const matchRx = rx === "ALL" || p.type === rx;
+        const matchQ = !q || p.name.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q) || p.cat.toLowerCase().includes(q);
+        return matchCat && matchRx && matchQ;
+      });
+
+      document.getElementById("visible-count").textContent = filtered.length;
+      const grid = document.getElementById("product-grid");
+      const empty = document.getElementById("empty-state");
+
+      if (filtered.length === 0) {
+        grid.innerHTML = "";
+        empty.classList.remove("hidden");
+        return;
+      }
+
+      empty.classList.add("hidden");
+      grid.innerHTML = filtered.map(p => {
+        const isRx = p.type === "RX";
+        const badge = isRx
+          ? `<span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-amber-100 text-amber-800 border border-amber-200">Rx Required</span>`
+          : `<span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200">OTC</span>`;
+        const waText = encodeURIComponent(`Hello MediLink Benin City, I want to order/enquire about: ${p.name} (${p.price}).`);
+
+        return `
+          <div class="bg-white border border-slate-200 rounded-2xl p-4 flex flex-col justify-between hover:border-emerald-400 transition shadow-2xs">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="text-[11px] font-medium text-slate-500 truncate">${p.cat}</span>
+                ${badge}
+              </div>
+              <h3 class="font-bold text-slate-900 text-sm leading-snug">${p.name}</h3>
+              <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">${p.desc}</p>
+            </div>
+
+            <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
+              <span class="font-extrabold text-slate-900 text-sm">${p.price}</span>
+              <div class="flex items-center gap-1.5">
+                <a href="https://wa.me/${WHATSAPP_NUMBER}?text=${waText}" target="_blank" rel="noopener" class="px-2.5 py-1.5 rounded-lg border border-slate-200 hover:border-emerald-600 text-xs font-semibold text-slate-700 hover:text-emerald-700 transition">
+                  Ask
+                </a>
+                <button onclick="addToCart(${p.id})" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition">
+                  + Add
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function addToCart(id) {
+      const item = PRODUCTS.find(p => p.id === id);
+      if (!item) return;
+      const existing = cart.find(c => c.id === id);
+      if (existing) existing.qty += 1;
+      else cart.push({ ...item, qty: 1 });
+      updateCartUI();
+    }
+
+    function removeFromCart(id) {
+      cart = cart.filter(c => c.id !== id);
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const count = cart.reduce((acc, item) => acc + item.qty, 0);
+      document.getElementById("cart-count").textContent = count;
+
+      const list = document.getElementById("cart-items");
+      if (cart.length === 0) {
+        list.innerHTML = `<p class="text-sm text-slate-500 text-center py-10">Your order list is empty. Add items from the catalogue to send to our pharmacist.</p>`;
+        return;
+      }
+
+      list.innerHTML = cart.map(item => `
+        <div class="flex items-center justify-between gap-3 p-3 rounded-xl border border-slate-200 bg-slate-50">
+          <div>
+            <p class="font-bold text-xs text-slate-900">${item.name}</p>
+            <p class="text-xs text-slate-600 mt-0.5">${item.price} × ${item.qty} ${item.type === "RX" ? "(Rx)" : ""}</p>
+          </div>
+          <button onclick="removeFromCart(${item.id})" class="text-xs font-semibold text-rose-600 hover:underline">Remove</button>
+        </div>
+      `).join("");
+    }
+
+    function openCart() {
+      updateCartUI();
+      document.getElementById("cart-modal").classList.remove("hidden");
+    }
+
+    function closeCart() {
+      document.getElementById("cart-modal").classList.add("hidden");
+    }
+
+    function checkoutWhatsApp() {
+      if (cart.length === 0) {
+        alert("Please add at least one item to your order list first.");
+        return;
+      }
+      const area = document.getElementById("delivery-area").value.trim() || "Benin City (Area not specified)";
+      const lines = cart.map((c, idx) => `${idx + 1}. ${c.name} (Qty: ${c.qty}) - ${c.price}${c.type === "RX" ? " [Rx]" : ""}`).join("
+");
+      const msg = `Hello MediLink Pharmacy (Benin City), I would like to place an order:
+
+${lines}
+
+Delivery Area: ${area}
+Please confirm availability, total cost, and rider dispatch.`;
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank");
+    }
+
+    function sendQuickInquiry() {
+      const val = document.getElementById("quick-symptom-input").value.trim();
+      const text = val
+        ? `Hello MediLink Pharmacist (Benin City), I need guidance regarding: ${val}`
+        : `Hello MediLink Pharmacist (Benin City), I would like a quick consultation.`;
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`, "_blank");
+    }
+
+    init();
+  </script>
 </body>
 </html>
