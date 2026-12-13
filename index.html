@@ -1,745 +1,1104 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MediLink Pharmacy | Benin City & Edo State</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <title>MedCare Benin — Online Pharmacy &amp; Pharmacist Care</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
-    body { font-family: 'Plus Jakarta Sans', sans-serif; }
-    .no-scrollbar::-webkit-scrollbar { display: none; }
-    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-    @keyframes floatSlow {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-6px); }
+    :root {
+      --primary: #0d9488;
+      --primary-hover: #0f766e;
+      --primary-soft: #f0fdfa;
+      --bg: #ffffff;
+      --surface: #f8fafc;
+      --text: #111827;
+      --text-muted: #6b7280;
+      --border: #e5e7eb;
+      --stock-green: #16a34a;
+      --stock-amber: #d97706;
+      --rx-bg: #fef3c7;
+      --rx-text: #92400e;
+      --radius: 12px;
     }
-    .animate-float { animation: floatSlow 4s ease-in-out infinite; }
-    .reveal { opacity: 0; transform: translateY(18px); transition: all 0.55s cubic-bezier(0.16, 1, 0.3, 1); }
-    .reveal.visible { opacity: 1; transform: translateY(0); }
-    .card-hover { transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease; }
-    .card-hover:hover { transform: translateY(-4px); box-shadow: 0 14px 28px -10px rgba(6, 78, 59, 0.14); }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Ultra-clean Top Utility Bar */
+    .utility-bar {
+      background: #f9fafb;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      padding: 6px 20px;
+    }
+    .utility-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .utility-links { display: flex; gap: 16px; align-items: center; }
+    .utility-links button, .utility-links a {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 0.76rem;
+      font-family: inherit;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .utility-links button:hover, .utility-links a:hover { color: var(--primary); }
+
+    /* Minimal Sticky Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: #ffffff;
+      border-bottom: 1px solid var(--border);
+    }
+    .header-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      text-decoration: none;
+      color: var(--text);
+      flex-shrink: 0;
+    }
+    .logo-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: var(--primary);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 1.15rem;
+    }
+    .logo-name {
+      font-weight: 700;
+      font-size: 1.08rem;
+      letter-spacing: -0.02em;
+    }
+
+    .search-box {
+      flex: 1;
+      max-width: 520px;
+      position: relative;
+    }
+    .search-box input {
+      width: 100%;
+      height: 40px;
+      padding: 0 16px 0 38px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #f9fafb;
+      font-family: inherit;
+      font-size: 0.875rem;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .search-box input:focus {
+      background: #fff;
+      border-color: var(--primary);
+    }
+    .search-box svg {
+      position: absolute;
+      left: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .btn {
+      height: 38px;
+      padding: 0 14px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid transparent;
+      transition: all 0.15s;
+      text-decoration: none;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-ghost { background: #fff; color: var(--text); border-color: var(--border); }
+    .btn-ghost:hover { border-color: #d1d5db; background: #f9fafb; }
+    .btn-tint { background: var(--primary-soft); color: var(--primary-hover); }
+    .btn-tint:hover { background: #ccfbf1; }
+
+    .cart-pill {
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 999px;
+    }
+
+    /* Compact Hero Banner (mymedicines-inspired airy banner) */
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    .hero-banner {
+      margin-top: 20px;
+      background: linear-gradient(105deg, #f0fdfa 0%, #e0f2fe 100%);
+      border: 1px solid #ccfbf1;
+      border-radius: 16px;
+      padding: 28px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .hero-copy { max-width: 560px; }
+    .hero-tag {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--primary-hover);
+      margin-bottom: 6px;
+      display: inline-block;
+    }
+    .hero-copy h1 {
+      font-size: clamp(1.45rem, 2.5vw, 1.95rem);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+    .hero-copy p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .hero-visual {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+    .mini-stat {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      min-width: 145px;
+      cursor: pointer;
+      transition: border-color 0.15s;
+    }
+    .mini-stat:hover { border-color: var(--primary); }
+    .mini-stat strong { display: block; font-size: 0.92rem; color: var(--text); }
+    .mini-stat span { font-size: 0.76rem; color: var(--text-muted); }
+
+    /* Section Headings */
+    .section { margin-top: 32px; }
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .section-head h2 {
+      font-size: 1.12rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+    }
+    .see-all {
+      background: none;
+      border: none;
+      color: var(--primary);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .see-all:hover { text-decoration: underline; }
+
+    /* Top Categories Icon Row */
+    .cat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(124px, 1fr));
+      gap: 10px;
+    }
+    .cat-tile {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 10px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .cat-tile:hover, .cat-tile.active {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+    }
+    .cat-icon {
+      font-size: 1.35rem;
+      margin-bottom: 6px;
+      display: block;
+    }
+    .cat-tile span {
+      font-size: 0.79rem;
+      font-weight: 600;
+      color: var(--text);
+      display: block;
+    }
+
+    /* Filter Strip */
+    .toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 18px;
+    }
+    .seg-control {
+      display: inline-flex;
+      background: #f3f4f6;
+      padding: 3px;
+      border-radius: 8px;
+    }
+    .seg-btn {
+      border: none;
+      background: transparent;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+    .seg-btn.active {
+      background: #fff;
+      color: var(--text);
+      box-shadow: 0 1px 2px rgba(0,0,0,0.06);
+    }
+
+    /* Clean E-Commerce Product Cards (Light, Compact, Uncluttered) */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(215px, 1fr));
+      gap: 16px;
+    }
+    .p-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      transition: box-shadow 0.18s, border-color 0.18s;
+    }
+    .p-card:hover {
+      border-color: #d1d5db;
+      box-shadow: 0 8px 20px -6px rgba(0, 0, 0, 0.08);
+    }
+    .p-thumb {
+      position: relative;
+      height: 140px;
+      background: #f9fafb;
+      border-radius: 9px;
+      overflow: hidden;
+      margin-bottom: 10px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+    .p-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .rx-chip {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      background: var(--rx-bg);
+      color: var(--rx-text);
+      font-size: 0.68rem;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 6px;
+    }
+    .p-title {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 3px;
+      cursor: pointer;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      min-height: 2.5em;
+    }
+    .p-title:hover { color: var(--primary); }
+    .p-sub {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .p-price-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+    .p-price {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .p-stock {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--stock-green);
+    }
+    .p-stock.low { color: var(--stock-amber); }
+
+    .add-btn {
+      width: 100%;
+      height: 35px;
+      border-radius: 8px;
+      border: 1px solid var(--primary);
+      background: #ffffff;
+      color: var(--primary);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+      margin-top: auto;
+    }
+    .add-btn:hover {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    /* Clean Light Footer */
+    footer {
+      margin-top: 56px;
+      background: #f9fafb;
+      border-top: 1px solid var(--border);
+      padding: 32px 20px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+    .footer-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    /* Modals */
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(17, 24, 39, 0.45);
+      backdrop-filter: blur(2px);
+      display: none;
+      place-items: center;
+      padding: 16px;
+      z-index: 100;
+    }
+    .modal-bg.open { display: grid; }
+    .modal-card {
+      background: #fff;
+      width: 100%;
+      max-width: 460px;
+      max-height: 88vh;
+      overflow-y: auto;
+      border-radius: 14px;
+      padding: 22px;
+      box-shadow: 0 20px 35px -10px rgba(0,0,0,0.18);
+    }
+    .modal-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .icon-x {
+      background: #f3f4f6;
+      border: none;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 0.95rem;
+    }
+    .field { margin-bottom: 12px; }
+    .field label { display: block; font-size: 0.8rem; font-weight: 600; margin-bottom: 4px; }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.86rem;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #111827;
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 9px;
+      font-size: 0.83rem;
+      font-weight: 500;
+      transform: translateY(130%);
+      transition: transform 0.2s ease;
+      z-index: 200;
+    }
+    .toast.show { transform: translateY(0); }
+
+    @media (max-width: 768px) {
+      .header-inner { flex-wrap: wrap; }
+      .search-box { order: 3; flex-basis: 100%; max-width: 100%; }
+      .hero-banner { padding: 20px; }
+      .product-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    }
   </style>
 </head>
-<body class="bg-slate-50 text-slate-900 antialiased selection:bg-emerald-600 selection:text-white">
+<body>
 
-  <!-- Top Live Status Bar -->
-  <div class="bg-emerald-950 text-emerald-100 text-xs py-2 px-4 border-b border-emerald-900">
-    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
-      <div class="flex items-center gap-2 font-medium">
-        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
-        <span>Benin City Dispatch Active • GRA, Ugbowo, Sapele Rd, Airport Rd &amp; Ring Road</span>
+  <!-- Minimal Utility Strip -->
+  <div class="utility-bar">
+    <div class="utility-inner">
+      <span>Benin City &amp; Edo State Delivery • NAFDAC-Verified Stock</span>
+      <div class="utility-links">
+        <button onclick="openModal('adminModal')">+ Add Photo / Product</button>
+        <button onclick="exportCatalogueJSON()">Export JSON</button>
+        <a href="https://wa.me/2349019569561" target="_blank">Support: +234 901 956 9561</a>
       </div>
-      <a href="https://wa.me/2349019569561" target="_blank" rel="noopener" class="font-bold text-emerald-300 hover:text-white transition">
-        24/7 Pharmacist Desk: +234 901 956 9561 →
-      </a>
     </div>
   </div>
 
-  <!-- Sticky Glass Navigation -->
-  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-lg border-b border-slate-200/80">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-      <a href="#" class="flex items-center gap-2.5 group">
-        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-600 to-teal-700 text-white flex items-center justify-center font-extrabold text-xl shadow-md group-hover:scale-105 transition">
-          +
-        </div>
-        <div>
-          <span class="font-extrabold text-lg tracking-tight text-slate-900 block leading-none">MediLink</span>
-          <span class="text-[11px] font-semibold text-emerald-700 tracking-wide">BENIN CITY PHARMACY</span>
-        </div>
+  <!-- Clean Single-Row Header -->
+  <header>
+    <div class="header-inner">
+      <a href="#" class="logo">
+        <div class="logo-mark">+</div>
+        <span class="logo-name">MedCare Benin</span>
       </a>
 
-      <nav class="hidden md:flex items-center gap-7 text-sm font-semibold text-slate-600">
-        <a href="#catalogue" class="hover:text-emerald-700 transition">Shop Catalogue</a>
-        <a href="#symptoms" class="hover:text-emerald-700 transition">Care Pathways</a>
-        <a href="#prescription" class="hover:text-emerald-700 transition">Rx Upload</a>
-        <a href="#delivery" class="hover:text-emerald-700 transition">Delivery Zones</a>
-      </nav>
+      <div class="search-box">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input type="text" id="searchInput" placeholder="Search medicines, brands, or active ingredients..." />
+      </div>
 
-      <div class="flex items-center gap-2.5">
-        <button onclick="openCart()" class="relative inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-slate-200 hover:border-emerald-600 text-sm font-bold text-slate-800 bg-white shadow-2xs transition">
-          <svg class="w-4 h-4 text-emerald-600" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
-          <span class="hidden sm:inline">Order List</span>
-          <span id="cart-count" class="bg-emerald-600 text-white text-xs font-extrabold px-2 py-0.5 rounded-full">0</span>
+      <div class="header-actions">
+        <button class="btn btn-ghost" onclick="openModal('rxModal')">Upload Prescription</button>
+        <button class="btn btn-tint" onclick="openModal('pharmModal')">Ask a Pharmacist</button>
+        <button class="btn btn-primary" onclick="openModal('cartModal')">
+          Cart <span class="cart-pill" id="cartCount">0</span>
         </button>
-        <a href="https://wa.me/2349019569561?text=Hello%20MediLink%20Pharmacist%2C%20I%20need%20help%20with%20an%20order." target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold shadow-sm transition">
-          <span>Chat Pharmacist</span>
-        </a>
       </div>
     </div>
   </header>
 
-  <!-- Visual Hero Section -->
-  <section class="relative overflow-hidden bg-gradient-to-br from-emerald-950 via-teal-950 to-slate-950 text-white">
-    <div class="absolute inset-0 opacity-20 bg-[radial-gradient(#10b981_1px,transparent_1px)] [background-size:20px_20px]"></div>
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-20 relative z-10 grid lg:grid-cols-12 gap-10 items-center">
-      
-      <!-- Left Copy & Instant Search -->
-      <div class="lg:col-span-6 space-y-6">
-        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-xs font-bold">
-          <span>PCN-Verified Community Care • Edo State</span>
-        </div>
-        <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-[1.12]">
-          Genuine Medicines, Delivered Fast in <span class="text-emerald-400">Benin City.</span>
-        </h1>
-        <p class="text-slate-300 text-sm sm:text-base max-w-xl leading-relaxed">
-          Search 155+ NAFDAC-approved medications, wellness packs, and home diagnostics—backed by instant WhatsApp guidance from a licensed pharmacist.
-        </p>
-
-        <!-- Hero Instant Search Bar -->
-        <div class="bg-white p-2 rounded-2xl shadow-xl flex flex-col sm:flex-row gap-2 max-w-xl">
-          <input id="hero-search" type="text" placeholder="Search Coartem, Omeprazole, BP Monitor, Vitamin C..." class="flex-1 px-4 py-2.5 text-slate-900 text-sm font-medium placeholder:text-slate-400 focus:outline-none" onkeydown="if(event.key==='Enter') triggerHeroSearch()" />
-          <button onclick="triggerHeroSearch()" class="px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm transition shrink-0">
-            Search Store
-          </button>
-        </div>
-
-        <div class="flex flex-wrap items-center gap-2 text-xs text-slate-300">
-          <span class="font-semibold text-slate-400">Popular:</span>
-          <button onclick="quickTag('Lonart')" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 transition">Lonart DS</button>
-          <button onclick="quickTag('Omeprazole')" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 transition">Ulcer Care</button>
-          <button onclick="quickTag('Pregnacare')" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 transition">Pregnacare</button>
-          <button onclick="quickTag('Omron')" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 transition">BP Monitors</button>
+  <main class="container">
+    <!-- Light, Airy Action-First Hero -->
+    <section class="hero-banner">
+      <div class="hero-copy">
+        <span class="hero-tag">Licensed Online Pharmacy • Benin City</span>
+        <h1>Health Essentials, just a tap away.</h1>
+        <p>Order verified OTC and prescription medicines with transparent Naira pricing, pharmacist review, and fast doorstep delivery across Benin City &amp; Edo State.</p>
+        <div class="hero-actions">
+          <button class="btn btn-primary" onclick="document.getElementById('catalogueAnchor').scrollIntoView({behavior:'smooth'})">Shop Meds</button>
+          <button class="btn btn-ghost" onclick="openModal('rxModal')">Add Your Prescription</button>
+          <button class="btn btn-ghost" onclick="openModal('pharmModal')">Ask a Pharmacist</button>
         </div>
       </div>
 
-      <!-- Right Visual Photography Collage -->
-      <div class="lg:col-span-6 relative">
-        <div class="relative rounded-3xl overflow-hidden border-2 border-emerald-500/30 shadow-2xl aspect-[4/3] bg-slate-800">
-          <img src="https://images.unsplash.com/photo-1587854692152-cbe660dbde88?auto=format&fit=crop&w=1000&q=80" alt="Modern licensed pharmacy shelves and pharmacist care" class="w-full h-full object-cover" />
-          <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent"></div>
-          <div class="absolute bottom-4 left-4 right-4 flex items-center justify-between gap-3">
-            <div class="bg-white/95 backdrop-blur text-slate-900 px-4 py-2.5 rounded-2xl shadow-lg">
-              <p class="text-[11px] font-bold uppercase text-emerald-700">Same-Day Rider Dispatch</p>
-              <p class="text-xs font-extrabold">Under 60 mins in Benin Metro</p>
-            </div>
-            <a href="https://wa.me/2349019569561?text=Hello%20MediLink%2C%20I%20want%20to%20upload%20my%20prescription." target="_blank" rel="noopener" class="px-4 py-3 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-emerald-950 font-extrabold text-xs shadow-lg transition">
-              Send Rx Photo →
-            </a>
-          </div>
+      <div class="hero-visual">
+        <div class="mini-stat" onclick="setTypeFilter('OTC')">
+          <strong>28 OTC Items</strong>
+          <span>Instant dispatch</span>
         </div>
-
-        <!-- Floating Pharmacist Card -->
-        <div class="hidden sm:flex items-center gap-3 bg-white text-slate-900 p-3.5 rounded-2xl shadow-xl border border-slate-100 absolute -top-5 -left-5 animate-float">
-          <img src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&w=150&q=80" alt="Licensed Pharmacist" class="w-11 h-11 rounded-xl object-cover" />
-          <div>
-            <p class="text-xs font-extrabold text-slate-900">Pharmacist On Duty</p>
-            <p class="text-[11px] text-emerald-600 font-semibold flex items-center gap-1">
-              <span class="w-2 h-2 rounded-full bg-emerald-500"></span> Online • Ready to verify Rx
-            </p>
-          </div>
+        <div class="mini-stat" onclick="setTypeFilter('POM')">
+          <strong>22 Rx Meds</strong>
+          <span>Pharmacist verified</span>
         </div>
       </div>
+    </section>
 
-    </div>
-  </section>
-
-  <!-- Visual Symptom & Care Pathways -->
-  <section id="symptoms" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 reveal">
-    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-7">
-      <div>
-        <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-700">Shop by Health Need</span>
-        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Guided Care Pathways</h2>
+    <!-- Top Categories Grid -->
+    <section class="section">
+      <div class="section-head">
+        <h2>Top Categories</h2>
+        <button class="see-all" onclick="setCategory('All')">See all</button>
       </div>
-      <p class="text-xs sm:text-sm text-slate-500">Tap any card to filter medicines instantly.</p>
-    </div>
+      <div class="cat-grid" id="categoryGrid"></div>
+    </section>
 
-    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4" id="symptom-cards"></div>
-  </section>
-
-  <!-- Interactive Catalogue Section -->
-  <section id="catalogue" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20 reveal">
-    <div class="bg-white rounded-3xl border border-slate-200/90 p-5 sm:p-7 shadow-sm mb-7">
-      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-5">
-        <div>
-          <h2 class="text-2xl font-extrabold text-slate-900">Pharmacy Storefront</h2>
-          <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
-            Displaying <span id="visible-count" class="font-extrabold text-emerald-700">155</span> verified items • Ready for Benin City delivery
-          </p>
+    <!-- Catalogue Grid -->
+    <section class="section" id="catalogueAnchor">
+      <div class="toolbar">
+        <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+          <h2 style="font-size:1.12rem; font-weight:700;" id="sectionTitle">All Medicines</h2>
+          <div class="seg-control">
+            <button class="seg-btn active" data-type="ALL" onclick="setTypeFilter('ALL')">All (50)</button>
+            <button class="seg-btn" data-type="OTC" onclick="setTypeFilter('OTC')">OTC</button>
+            <button class="seg-btn" data-type="POM" onclick="setTypeFilter('POM')">Requires Rx</button>
+          </div>
         </div>
 
-        <div class="flex flex-col sm:flex-row gap-2.5 w-full lg:w-auto">
-          <div class="relative flex-1 sm:w-80">
-            <input id="search-input" type="search" oninput="filterCatalogue()" placeholder="Type drug name, symptom, or category..." class="w-full pl-4 pr-9 py-2.5 rounded-xl border border-slate-300 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-emerald-600" />
-            <button id="clear-search-btn" onclick="resetFilters()" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-400 hover:text-slate-700">✕</button>
-          </div>
-          <select id="rx-filter" onchange="filterCatalogue()" class="px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold bg-slate-50 focus:outline-none focus:ring-2 focus:ring-emerald-600">
-            <option value="ALL">All Products (155)</option>
-            <option value="OTC">OTC (No Rx Needed)</option>
-            <option value="RX">Prescription (Rx)</option>
+        <div style="display:flex; align-items:center; gap:10px;">
+          <span id="resultsCount" style="font-size:0.8rem; color:var(--text-muted);">50 items</span>
+          <select id="sortSelect" onchange="renderProducts()" style="height:34px; padding:0 10px; border-radius:8px; border:1px solid var(--border); font-family:inherit; font-size:0.8rem; background:#fff;">
+            <option value="default">Featured</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+            <option value="name">Name: A–Z</option>
           </select>
         </div>
       </div>
 
-      <!-- Category Filter Pills -->
-      <div id="category-tabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
-    </div>
+      <div class="product-grid" id="productGrid"></div>
+    </section>
+  </main>
 
-    <!-- Product Grid with Visual Cards -->
-    <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"></div>
-
-    <!-- Pagination / Load More Controls -->
-    <div id="load-more-wrap" class="mt-10 text-center hidden">
-      <button onclick="loadMoreItems()" class="px-6 py-3 rounded-xl bg-white border border-slate-300 hover:border-emerald-600 text-slate-800 font-bold text-sm shadow-xs transition">
-        Load More Products (<span id="remaining-count">0</span> remaining)
-      </button>
-    </div>
-
-    <!-- Empty State -->
-    <div id="empty-state" class="hidden text-center py-16 bg-white rounded-3xl border border-slate-200 px-4">
-      <p class="text-lg font-extrabold text-slate-900">No exact match in our online list</p>
-      <p class="text-xs sm:text-sm text-slate-500 mt-1 mb-5 max-w-md mx-auto">We stock specialized hospital &amp; rare prescriptions in our Benin City dispensary. Ask our pharmacist directly.</p>
-      <div class="flex justify-center gap-3">
-        <button onclick="resetFilters()" class="px-4 py-2.5 rounded-xl border border-slate-300 text-xs font-bold text-slate-700 hover:bg-slate-50">Reset Filters</button>
-        <a id="empty-wa-link" href="https://wa.me/2349019569561" target="_blank" rel="noopener" class="px-5 py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-bold hover:bg-emerald-700">Ask Pharmacist on WhatsApp</a>
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <strong style="color:var(--text);">MedCare Benin Online Pharmacy</strong> • Benin City, Edo State • +234 901 956 9561
       </div>
-    </div>
-  </section>
-
-  <!-- Visual Prescription & Benin Delivery Split Section -->
-  <section id="prescription" class="bg-slate-900 text-white py-16 reveal">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-8 items-center">
-      <div class="lg:col-span-5">
-        <div class="relative rounded-3xl overflow-hidden border border-slate-700 shadow-2xl aspect-[4/3]">
-          <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=900&q=80" alt="Pharmacist verifying medical prescription" class="w-full h-full object-cover" />
-          <div class="absolute bottom-3 left-3 bg-emerald-600 text-white text-xs font-bold px-3 py-1.5 rounded-xl shadow">
-            PCN Licensed Verification
-          </div>
-        </div>
+      <div style="display:flex; gap:12px;">
+        <button class="btn btn-ghost" onclick="openModal('adminModal')">+ Test Upload Real Photo</button>
+        <button class="btn btn-primary" onclick="exportCatalogueJSON()">Download products.json</button>
       </div>
-
-      <div class="lg:col-span-7 space-y-5" id="delivery">
-        <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-400">Fast &amp; Compliant Dispensing</span>
-        <h2 class="text-2xl sm:text-4xl font-extrabold leading-tight">Snap Your Prescription. Get Doorstep Delivery Across Edo State.</h2>
-        <p class="text-slate-300 text-sm leading-relaxed">
-          Items tagged <span class="text-amber-300 font-bold">Rx</span> require a doctor's note before dispatch. Send a clear photo via WhatsApp—our pharmacist confirms dosage, price, and rider ETA in minutes.
-        </p>
-
-        <div class="grid sm:grid-cols-3 gap-3 pt-1">
-          <div class="bg-slate-800/90 border border-slate-700 rounded-2xl p-4">
-            <span class="text-xs font-extrabold text-emerald-400 block">ZONE A • EXPRESS</span>
-            <p class="text-xs text-slate-200 font-semibold mt-1">GRA, Airport Rd, Sapele Rd, Ugbowo, Ring Rd, Uselu</p>
-          </div>
-          <div class="bg-slate-800/90 border border-slate-700 rounded-2xl p-4">
-            <span class="text-xs font-extrabold text-emerald-400 block">ZONE B • METRO</span>
-            <p class="text-xs text-slate-200 font-semibold mt-1">Aduwawa, Ikpoba Hill, Ekehuan, Siluko, Oluku</p>
-          </div>
-          <div class="bg-slate-800/90 border border-slate-700 rounded-2xl p-4">
-            <span class="text-xs font-extrabold text-emerald-400 block">ZONE C • EDO STATE</span>
-            <p class="text-xs text-slate-200 font-semibold mt-1">Ekpoma, Auchi, Uromi, Irrua (Next-Day Dispatch)</p>
-          </div>
-        </div>
-
-        <div class="pt-2">
-          <a href="https://wa.me/2349019569561?text=Hello%20MediLink%20Pharmacist%2C%20I%20want%20to%20send%20my%20prescription%20for%20Benin%20City%20delivery." target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-emerald-950 font-extrabold text-sm shadow-lg transition">
-            Send Prescription on WhatsApp (+234 901 956 9561)
-          </a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Footer -->
-  <footer class="bg-slate-950 text-slate-400 text-xs py-8 border-t border-slate-800">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4">
-      <div class="flex items-center gap-2.5">
-        <div class="w-7 h-7 rounded-lg bg-emerald-600 text-white flex items-center justify-center font-extrabold">+</div>
-        <span class="font-bold text-slate-200 text-sm">MediLink Pharmacy • Benin City, Edo State</span>
-      </div>
-      <p>© 2026 MediLink Pharmacy. Licensed Clinical Dispensing • WhatsApp: +234 901 956 9561</p>
     </div>
   </footer>
 
-  <!-- Floating WhatsApp Action Button -->
-  <a href="https://wa.me/2349019569561?text=Hello%20MediLink%20Pharmacist%2C%20I%20would%20like%20to%20make%20an%20enquiry." target="_blank" rel="noopener" aria-label="Chat with Pharmacist on WhatsApp" class="fixed bottom-5 right-5 z-40 flex items-center gap-2 px-4 py-3 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs shadow-2xl border-2 border-white transition hover:scale-105">
-    <span class="w-2.5 h-2.5 rounded-full bg-emerald-200 animate-ping"></span>
-    <span>Ask Pharmacist</span>
-  </a>
-
-  <!-- Toast Notification -->
-  <div id="toast" class="fixed bottom-20 right-5 z-50 hidden bg-slate-900 text-white text-xs font-bold px-4 py-3 rounded-xl shadow-xl border border-slate-700">
-    Added to your order list
+  <!-- Product Quick View & Photo Swap Modal -->
+  <div class="modal-bg" id="detailModal" onclick="bgClose(event, 'detailModal')">
+    <div class="modal-card" id="detailBody"></div>
   </div>
 
-  <!-- Cart Slide-Over Drawer -->
-  <div id="cart-modal" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-xs flex justify-end">
-    <div class="bg-white w-full max-w-md h-full flex flex-col shadow-2xl">
-      <div class="p-5 border-b border-slate-200 flex items-center justify-between">
-        <div>
-          <h3 class="font-extrabold text-lg text-slate-900">Your Order List</h3>
-          <p class="text-xs text-slate-500">Sent directly to our Benin City pharmacist</p>
-        </div>
-        <button onclick="closeCart()" class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold">✕</button>
+  <!-- Cart Modal -->
+  <div class="modal-bg" id="cartModal" onclick="bgClose(event, 'cartModal')">
+    <div class="modal-card">
+      <div class="modal-top">
+        <strong>Your Cart</strong>
+        <button class="icon-x" onclick="closeModal('cartModal')">✕</button>
       </div>
-
-      <div id="cart-items" class="flex-1 overflow-y-auto p-5 space-y-3"></div>
-
-      <div class="p-5 border-t border-slate-200 bg-slate-50 space-y-3">
-        <div class="flex justify-between text-sm font-extrabold text-slate-900">
-          <span>Estimated Subtotal</span>
-          <span id="cart-subtotal">₦0</span>
-        </div>
-        <input id="delivery-area" type="text" placeholder="Benin City delivery area (e.g., GRA, Ugbowo, Sapele Rd)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-emerald-600" />
-        <button onclick="checkoutWhatsApp()" class="w-full py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm shadow transition">
-          Confirm Order via WhatsApp
-        </button>
-      </div>
+      <div id="cartList"></div>
+      <div id="cartFooter" style="margin-top:14px;"></div>
     </div>
   </div>
 
-  <script>
-    const WHATSAPP_NUMBER = "2349019569561";
+  <!-- Upload Prescription Modal -->
+  <div class="modal-bg" id="rxModal" onclick="bgClose(event, 'rxModal')">
+    <div class="modal-card">
+      <div class="modal-top">
+        <strong>Upload Prescription</strong>
+        <button class="icon-x" onclick="closeModal('rxModal')">✕</button>
+      </div>
+      <form onsubmit="submitRx(event)">
+        <div class="field">
+          <label>Patient Name</label>
+          <input type="text" required placeholder="Full name" />
+        </div>
+        <div class="field">
+          <label>WhatsApp / Phone Number</label>
+          <input type="tel" required placeholder="e.g. 0901 956 9561" />
+        </div>
+        <div class="field">
+          <label>Prescription Photo or PDF</label>
+          <input type="file" accept="image/*,.pdf" required />
+        </div>
+        <div class="field">
+          <label>Delivery Address (Benin City / Edo State)</label>
+          <textarea rows="2" placeholder="Street, area (e.g. GRA, Ugbowo, Sapele Road, Ekenwan)..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center;">Send Prescription to Pharmacist</button>
+      </form>
+    </div>
+  </div>
 
-    // Curated high-resolution category photography (verified Unsplash medical/pharmacy assets)
-    const CAT_IMAGES = {
-      "Antimalarials & Fever": "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?auto=format&fit=crop&w=600&q=80",
-      "Pain & Inflammation": "https://images.unsplash.com/photo-1550572017-edd951aa8f72?auto=format&fit=crop&w=600&q=80",
-      "Cough, Cold & Allergy": "https://images.unsplash.com/photo-1607619056574-7b8d3ee536b2?auto=format&fit=crop&w=600&q=80",
-      "Digestive & Ulcer Care": "https://images.unsplash.com/photo-1585435557343-3b092031a831?auto=format&fit=crop&w=600&q=80",
-      "Antibiotics & Antifungals": "https://images.unsplash.com/photo-1471864190281-a93a3070b6de?auto=format&fit=crop&w=600&q=80",
-      "Chronic Care (BP & Diabetes)": "https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=600&q=80",
-      "Vitamins & Blood Tonics": "https://images.unsplash.com/photo-1577401239170-897942555fb3?auto=format&fit=crop&w=600&q=80",
-      "Mother, Baby & Sexual Health": "https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?auto=format&fit=crop&w=600&q=80",
-      "Eye, Ear, Skin & First Aid": "https://images.unsplash.com/photo-1603398938378-e54eab446dde?auto=format&fit=crop&w=600&q=80",
-      "Medical Devices & Diagnostics": "https://images.unsplash.com/photo-1631549916768-4119b2e5f926?auto=format&fit=crop&w=600&q=80"
+  <!-- Ask a Pharmacist Modal -->
+  <div class="modal-bg" id="pharmModal" onclick="bgClose(event, 'pharmModal')">
+    <div class="modal-card">
+      <div class="modal-top">
+        <strong>Ask a Pharmacist</strong>
+        <button class="icon-x" onclick="closeModal('pharmModal')">✕</button>
+      </div>
+      <form onsubmit="submitPharm(event)">
+        <div class="field">
+          <label>Your Name</label>
+          <input type="text" id="pharmName" required placeholder="Enter your name" />
+        </div>
+        <div class="field">
+          <label>How can our Superintendent Pharmacist help?</label>
+          <textarea rows="3" id="pharmMsg" required placeholder="Ask about dosage, drug interactions, or medicine availability..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center;">Chat on WhatsApp (+234 901 956 9561)</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Add Product / Real Photo Test Modal -->
+  <div class="modal-bg" id="adminModal" onclick="bgClose(event, 'adminModal')">
+    <div class="modal-card">
+      <div class="modal-top">
+        <strong>Upload Real Product Photo &amp; Price</strong>
+        <button class="icon-x" onclick="closeModal('adminModal')">✕</button>
+      </div>
+      <form onsubmit="addNewProduct(event)">
+        <div class="field">
+          <label>Product Name &amp; Pack Size</label>
+          <input type="text" id="newName" required placeholder="e.g. Coartem 80/480mg (6 Tabs)" />
+        </div>
+        <div class="field">
+          <label>Active Ingredient</label>
+          <input type="text" id="newGeneric" required placeholder="e.g. Artemether 80mg / Lumefantrine 480mg" />
+        </div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+          <div class="field">
+            <label>Category</label>
+            <select id="newCat">
+              <option>Pain Relief</option>
+              <option>Antimalarials</option>
+              <option>Antibiotics</option>
+              <option>Antihypertensive</option>
+              <option>Antidiabetics</option>
+              <option>Cough &amp; Cold</option>
+              <option>Digestive &amp; Ulcer</option>
+              <option>Supplements</option>
+              <option>Inhalers &amp; Care</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Dispensing Type</label>
+            <select id="newType">
+              <option value="OTC">OTC</option>
+              <option value="POM">Requires Prescription</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label>Price (₦)</label>
+          <input type="number" id="newPrice" required min="50" placeholder="4800" />
+        </div>
+        <div class="field">
+          <label>Product Photo (JPG / PNG / WebP)</label>
+          <input type="file" id="newPhoto" accept="image/*" />
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center;">Save to Storefront</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const CAT_META = {
+      "Pain Relief": { icon: "💊", bg: "#f0fdfa", fg: "#0f766e" },
+      "Antimalarials": { icon: "🦟", bg: "#fffbeb", fg: "#b45309" },
+      "Antibiotics": { icon: "🧬", bg: "#eff6ff", fg: "#1d4ed8" },
+      "Antihypertensive": { icon: "❤️", bg: "#fff1f2", fg: "#be123c" },
+      "Antidiabetics": { icon: "🩸", bg: "#eef2ff", fg: "#4338ca" },
+      "Cough & Cold": { icon: "🤧", bg: "#f0f9ff", fg: "#0369a1" },
+      "Digestive & Ulcer": { icon: "🌿", bg: "#ecfdf5", fg: "#047857" },
+      "Supplements": { icon: "✨", bg: "#f5f3ff", fg: "#6d28d9" },
+      "Inhalers & Care": { icon: "🫁", bg: "#ecfeff", fg: "#0e7490" }
     };
 
-    const SYMPTOMS = [
-      { title: "Malaria & Fever", tag: "15 Items", cat: "Antimalarials & Fever", img: CAT_IMAGES["Antimalarials & Fever"] },
-      { title: "Cough, Cold & Flu", tag: "16 Items", cat: "Cough, Cold & Allergy", img: CAT_IMAGES["Cough, Cold & Allergy"] },
-      { title: "Ulcer & Stomach", tag: "16 Items", cat: "Digestive & Ulcer Care", img: CAT_IMAGES["Digestive & Ulcer Care"] },
-      { title: "BP, Sugar & Devices", tag: "31 Items", cat: "Chronic Care (BP & Diabetes)", img: CAT_IMAGES["Medical Devices & Diagnostics"] }
-    ];
+    // Clean, minimal studio-style pack thumbnail until real photos are uploaded
+    function makeCleanPack(name, sub, cat) {
+      const m = CAT_META[cat] || { bg: "#f3f4f6", fg: "#0d9488" };
+      const title = name.split("(")[0].trim().slice(0, 22);
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="360" height="240" viewBox="0 0 360 240">
+        <rect width="360" height="240" fill="${m.bg}"/>
+        <rect x="75" y="34" width="210" height="172" rx="14" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.5"/>
+        <rect x="75" y="34" width="210" height="8" rx="4" fill="${m.fg}"/>
+        <text x="180" y="96" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="700" fill="#111827" text-anchor="middle">${title.replace(/&/g,'&amp;')}</text>
+        <text x="180" y="120" font-family="Inter, Arial, sans-serif" font-size="11" fill="#6b7280" text-anchor="middle">${sub.slice(0, 30).replace(/&/g,'&amp;')}</text>
+        <rect x="132" y="148" width="96" height="22" rx="11" fill="${m.bg}"/>
+        <text x="180" y="163" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="600" fill="${m.fg}" text-anchor="middle">${cat.replace(/&/g,'&amp;')}</text>
+      </svg>`;
+      return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+    }
 
     const PRODUCTS = [
-      // 1. Antimalarials & Fever (15)
-      { id: 1, name: "Coartem 80/480mg (6 Tabs)", cat: "Antimalarials & Fever", type: "OTC", price: 4800, desc: "Adult 3-day Artemether/Lumefantrine course" },
-      { id: 2, name: "Lonart DS 80/480mg (6 Tabs)", cat: "Antimalarials & Fever", type: "OTC", price: 4200, desc: "Double-strength antimalarial tablets" },
-      { id: 3, name: "Lonart Suspension (60ml)", cat: "Antimalarials & Fever", type: "OTC", price: 3100, desc: "Pediatric antimalarial oral suspension" },
-      { id: 4, name: "Amatem Softgel (6 Caps)", cat: "Antimalarials & Fever", type: "OTC", price: 4500, desc: "Fast-absorbing softgel malaria therapy" },
-      { id: 5, name: "P-Alaxin Tablets (9 Tabs)", cat: "Antimalarials & Fever", type: "OTC", price: 4600, desc: "Dihydroartemisinin/Piperaquine 3-day pack" },
-      { id: 6, name: "Camosunate Adult (6 Tabs)", cat: "Antimalarials & Fever", type: "OTC", price: 3800, desc: "Artesunate + Amodiaquine combination" },
-      { id: 7, name: "Artesunate Injection 60mg", cat: "Antimalarials & Fever", type: "RX", price: 3500, desc: "Parenteral severe malaria treatment" },
-      { id: 8, name: "Malaria Rapid Test Kit (RDT)", cat: "Antimalarials & Fever", type: "OTC", price: 1200, desc: "Single-use P. falciparum cassette test" },
-      { id: 9, name: "Emzor Paracetamol 500mg (100s)", cat: "Antimalarials & Fever", type: "OTC", price: 1800, desc: "Family fever & mild pain relief pack" },
-      { id: 10, name: "Panadol Extra (10 Tabs)", cat: "Antimalarials & Fever", type: "OTC", price: 1400, desc: "Paracetamol + Caffeine fast headache relief" },
-      { id: 11, name: "Emzor Paracetamol Syrup (60ml)", cat: "Antimalarials & Fever", type: "OTC", price: 1100, desc: "Children's fever & pain suspension" },
-      { id: 12, name: "Calpol Infant Suspension (100ml)", cat: "Antimalarials & Fever", type: "OTC", price: 4900, desc: "Gentle pediatric paracetamol suspension" },
-      { id: 13, name: "Fansidar (3 Tabs)", cat: "Antimalarials & Fever", type: "RX", price: 1500, desc: "Sulfadoxine/Pyrimethamine prophylaxis" },
-      { id: 14, name: "Lokmal QS Tablets (6 Tabs)", cat: "Antimalarials & Fever", type: "OTC", price: 3600, desc: "Artemether-Lumefantrine blister pack" },
-      { id: 15, name: "Lumapil Forte (6 Tabs)", cat: "Antimalarials & Fever", type: "OTC", price: 3900, desc: "Uncomplicated malaria 3-day regimen" },
-
-      // 2. Pain & Inflammation (15)
-      { id: 16, name: "Ibuprofen 400mg (10 Tabs)", cat: "Pain & Inflammation", type: "OTC", price: 900, desc: "NSAID for body aches, dental & period pain" },
-      { id: 17, name: "Brustan-N Tablets (10 Tabs)", cat: "Pain & Inflammation", type: "OTC", price: 1600, desc: "Ibuprofen + Paracetamol dual pain relief" },
-      { id: 18, name: "Diclofenac Sodium 50mg (10s)", cat: "Pain & Inflammation", type: "OTC", price: 1100, desc: "Anti-inflammatory for joint & back pain" },
-      { id: 19, name: "Cataflam 50mg (10 Tabs)", cat: "Pain & Inflammation", type: "OTC", price: 3800, desc: "Diclofenac potassium fast-acting relief" },
-      { id: 20, name: "Voltaren Emulgel (50g)", cat: "Pain & Inflammation", type: "OTC", price: 5200, desc: "Topical gel for sprains & joint pain" },
-      { id: 21, name: "Deep Heat Rub (35g)", cat: "Pain & Inflammation", type: "OTC", price: 3400, desc: "Warming cream for muscle stiffness" },
-      { id: 22, name: "Neurobion Tablets (30 Tabs)", cat: "Pain & Inflammation", type: "OTC", price: 6500, desc: "Vitamins B1, B6 & B12 for nerve health" },
-      { id: 23, name: "Celebrex 200mg (10 Caps)", cat: "Pain & Inflammation", type: "RX", price: 8500, desc: "COX-2 selective anti-inflammatory" },
-      { id: 24, name: "Meloxicam 15mg (10 Tabs)", cat: "Pain & Inflammation", type: "RX", price: 2400, desc: "Once-daily osteoarthritis joint relief" },
-      { id: 25, name: "Tramadol 50mg (10 Caps)", cat: "Pain & Inflammation", type: "RX", price: 2200, desc: "Moderate-to-severe pain (Strict Rx)" },
-      { id: 26, name: "Buscopan 10mg (20 Tabs)", cat: "Pain & Inflammation", type: "OTC", price: 4300, desc: "Abdominal & menstrual cramp antispasmodic" },
-      { id: 27, name: "Felvin 20mg (10 Caps)", cat: "Pain & Inflammation", type: "OTC", price: 2600, desc: "Piroxicam capsules for acute joint pain" },
-      { id: 28, name: "Naproxen 500mg (10 Tabs)", cat: "Pain & Inflammation", type: "OTC", price: 2500, desc: "Long-acting anti-inflammatory tablets" },
-      { id: 29, name: "Robaxin 500mg (10 Tabs)", cat: "Pain & Inflammation", type: "RX", price: 3900, desc: "Methocarbamol muscle spasm relaxant" },
-      { id: 30, name: "Kool Relief Cooling Patch (2s)", cat: "Pain & Inflammation", type: "OTC", price: 1500, desc: "Hydrogel forehead strip for fever & migraine" },
-
-      // 3. Cough, Cold & Allergy (16)
-      { id: 31, name: "Benylin Dry Cough (100ml)", cat: "Cough, Cold & Allergy", type: "OTC", price: 4200, desc: "Soothing relief for dry, tickly coughs" },
-      { id: 32, name: "Benylin Chesty Cough (100ml)", cat: "Cough, Cold & Allergy", type: "OTC", price: 4400, desc: "Expectorant to clear chest congestion" },
-      { id: 33, name: "Emzolyn Children's Cough (100ml)", cat: "Cough, Cold & Allergy", type: "OTC", price: 1600, desc: "Pediatric cough & catarrh syrup" },
-      { id: 34, name: "Tutolin Expectorant (100ml)", cat: "Cough, Cold & Allergy", type: "OTC", price: 2300, desc: "Bronchodilator & mucus-clearing syrup" },
-      { id: 35, name: "Strepsils Honey & Lemon (24s)", cat: "Cough, Cold & Allergy", type: "OTC", price: 3900, desc: "Soothing antiseptic sore-throat lozenges" },
-      { id: 36, name: "Loratadine 10mg (10 Tabs)", cat: "Cough, Cold & Allergy", type: "OTC", price: 1200, desc: "24-hour non-drowsy allergy relief" },
-      { id: 37, name: "Cetirizine 10mg (10 Tabs)", cat: "Cough, Cold & Allergy", type: "OTC", price: 1100, desc: "Fast relief for sneezing, itching & hives" },
-      { id: 38, name: "Piriton 4mg (30 Tabs)", cat: "Cough, Cold & Allergy", type: "OTC", price: 1400, desc: "Chlorphenamine allergy control tablets" },
-      { id: 39, name: "Procold Tablets (4 Tabs)", cat: "Cough, Cold & Allergy", type: "OTC", price: 600, desc: "Multi-symptom cold & sinus relief" },
-      { id: 40, name: "Mixagrip Cold & Flu (4 Tabs)", cat: "Cough, Cold & Allergy", type: "OTC", price: 650, desc: "Nasal decongestant & fever relief" },
-      { id: 41, name: "Otrivin Adult Nasal Drops (10ml)", cat: "Cough, Cold & Allergy", type: "OTC", price: 3700, desc: "Fast relief for blocked nose & sinus" },
-      { id: 42, name: "Sterimar Sea Water Spray (50ml)", cat: "Cough, Cold & Allergy", type: "OTC", price: 6200, desc: "Isotonic saline nasal hygiene spray" },
-      { id: 43, name: "Ventolin Inhaler 100mcg", cat: "Cough, Cold & Allergy", type: "RX", price: 6800, desc: "Salbutamol asthma reliever inhaler" },
-      { id: 44, name: "Seretide Evohaler 25/125mcg", cat: "Cough, Cold & Allergy", type: "RX", price: 18500, desc: "Asthma maintenance preventer inhaler" },
-      { id: 45, name: "Montelukast 10mg (14 Tabs)", cat: "Cough, Cold & Allergy", type: "RX", price: 4800, desc: "Allergic rhinitis & asthma controller" },
-      { id: 46, name: "Robb Ointment Jar (25g)", cat: "Cough, Cold & Allergy", type: "OTC", price: 950, desc: "Menthol vapour rub for chest & congestion" },
-
-      // 4. Digestive & Ulcer Care (16)
-      { id: 47, name: "Omeprazole 20mg (14 Caps)", cat: "Digestive & Ulcer Care", type: "OTC", price: 1800, desc: "Acid reflux & peptic ulcer PPI relief" },
-      { id: 48, name: "Nexium 40mg (14 Tabs)", cat: "Digestive & Ulcer Care", type: "RX", price: 14500, desc: "Esomeprazole for GERD & severe reflux" },
-      { id: 49, name: "Rabeprazole 20mg (14 Tabs)", cat: "Digestive & Ulcer Care", type: "OTC", price: 3600, desc: "Rapid acid suppression for heartburn" },
-      { id: 50, name: "Gaviscon Peppermint (200ml)", cat: "Digestive & Ulcer Care", type: "OTC", price: 5800, desc: "Soothing barrier against acid heartburn" },
-      { id: 51, name: "Gestid Suspension (200ml)", cat: "Digestive & Ulcer Care", type: "OTC", price: 2400, desc: "Antacid & antiflatulent for gas & acidity" },
-      { id: 52, name: "Mist Mag Antacid (200ml)", cat: "Digestive & Ulcer Care", type: "OTC", price: 1300, desc: "Magnesium trisilicate indigestion liquid" },
-      { id: 53, name: "ORS Rehydration Salts (5s)", cat: "Digestive & Ulcer Care", type: "OTC", price: 1250, desc: "WHO electrolyte hydration sachets" },
-      { id: 54, name: "Zinc Sulphate 20mg (10 Tabs)", cat: "Digestive & Ulcer Care", type: "OTC", price: 950, desc: "Pediatric acute diarrhea recovery adjunct" },
-      { id: 55, name: "Loperamide 2mg (6 Caps)", cat: "Digestive & Ulcer Care", type: "OTC", price: 850, desc: "Fast control of acute diarrhea" },
-      { id: 56, name: "Flagyl 400mg (10 Tabs)", cat: "Digestive & Ulcer Care", type: "RX", price: 1200, desc: "Metronidazole for amoebic GI infections" },
-      { id: 57, name: "Albendazole 400mg (1 Tab)", cat: "Digestive & Ulcer Care", type: "OTC", price: 900, desc: "Single-dose broad-spectrum dewormer" },
-      { id: 58, name: "Combantrin Suspension (10ml)", cat: "Digestive & Ulcer Care", type: "OTC", price: 1850, desc: "Family deworming oral suspension" },
-      { id: 59, name: "Dulcolax 5mg (10 Tabs)", cat: "Digestive & Ulcer Care", type: "OTC", price: 2200, desc: "Overnight relief for occasional constipation" },
-      { id: 60, name: "Lactulose Solution (200ml)", cat: "Digestive & Ulcer Care", type: "OTC", price: 4100, desc: "Gentle osmotic stool softener" },
-      { id: 61, name: "Enterogermina Probiotic (10s)", cat: "Digestive & Ulcer Care", type: "OTC", price: 9200, desc: "Restores healthy gut flora after antibiotics" },
-      { id: 62, name: "Anusol Cream (23g)", cat: "Digestive & Ulcer Care", type: "OTC", price: 5400, desc: "Soothing relief for hemorrhoids (piles)" },
-
-      // 5. Antibiotics & Antifungals (15)
-      { id: 63, name: "Augmentin 625mg (14 Tabs)", cat: "Antibiotics & Antifungals", type: "RX", price: 16800, desc: "Co-amoxiclav broad-spectrum antibiotic" },
-      { id: 64, name: "Augmentin Suspension (70ml)", cat: "Antibiotics & Antifungals", type: "RX", price: 11200, desc: "Pediatric 457mg/5ml oral suspension" },
-      { id: 65, name: "Amoxicillin 500mg (10 Caps)", cat: "Antibiotics & Antifungals", type: "RX", price: 1800, desc: "Penicillin respiratory & ENT antibiotic" },
-      { id: 66, name: "Azithromycin 500mg (3 Tabs)", cat: "Antibiotics & Antifungals", type: "RX", price: 3900, desc: "3-day macrolide antibiotic course" },
-      { id: 67, name: "Cefuroxime 500mg (10 Tabs)", cat: "Antibiotics & Antifungals", type: "RX", price: 7800, desc: "2nd-generation cephalosporin antibiotic" },
-      { id: 68, name: "Ciprofloxacin 500mg (10 Tabs)", cat: "Antibiotics & Antifungals", type: "RX", price: 2600, desc: "UTI & enteric bacterial infection therapy" },
-      { id: 69, name: "Levofloxacin 500mg (5 Tabs)", cat: "Antibiotics & Antifungals", type: "RX", price: 3500, desc: "Once-daily respiratory & urinary antibiotic" },
-      { id: 70, name: "Doxycycline 100mg (10 Caps)", cat: "Antibiotics & Antifungals", type: "RX", price: 1900, desc: "Tetracycline antibiotic capsules" },
-      { id: 71, name: "Fluconazole 150mg (1 Cap)", cat: "Antibiotics & Antifungals", type: "OTC", price: 1600, desc: "Single-dose oral candidiasis treatment" },
-      { id: 72, name: "Canesten V6 Vaginal Tabs", cat: "Antibiotics & Antifungals", type: "OTC", price: 4500, desc: "Clotrimazole 6-day yeast infection pack" },
-      { id: 73, name: "Canesten Cream 1% (20g)", cat: "Antibiotics & Antifungals", type: "OTC", price: 3200, desc: "Topical antifungal for ringworm & skin" },
-      { id: 74, name: "Funbact-A Cream (30g)", cat: "Antibiotics & Antifungals", type: "RX", price: 1800, desc: "Triple-action topical cream (Short-term Rx)" },
-      { id: 75, name: "Nystatin Oral Drops (30ml)", cat: "Antibiotics & Antifungals", type: "RX", price: 2400, desc: "Oral thrush suspension for infants & adults" },
-      { id: 76, name: "Cefixime 400mg (5 Caps)", cat: "Antibiotics & Antifungals", type: "RX", price: 5600, desc: "3rd-generation oral cephalosporin" },
-      { id: 77, name: "Nitrofurantoin 100mg (14 Caps)", cat: "Antibiotics & Antifungals", type: "RX", price: 3100, desc: "Targeted urinary tract antibiotic" },
-
-      // 6. Chronic Care: BP & Diabetes (18)
-      { id: 78, name: "Amlodipine 5mg (30 Tabs)", cat: "Chronic Care (BP & Diabetes)", type: "RX", price: 2400, desc: "Calcium channel blocker BP refill" },
-      { id: 79, name: "Amlodipine 10mg (30 Tabs)", cat: "Chronic Care (BP & Diabetes)", type: "RX", price: 3200, desc: "Once-daily hypertension maintenance" },
-      { id: 80, name: "Lisinopril 10mg (28 Tabs)", cat: "Chronic Care (BP & Diabetes)", type: "RX", price: 3500, desc: "ACE inhibitor for BP & renal protection" },
-      { id: 81, name: "Losartan 50mg (28 Tabs)", cat: "Chronic Care (BP & Diabetes)", type: "RX", price: 4600, desc: "ARB blood pressure control tablets" },
-      { id: 82, name: "Exforge 5/160mg (28 Tabs)", cat: "Chronic Care (BP & Diabetes)", type: "RX", price: 24500, desc: "Amlodipine + Valsartan dual BP therapy" },
-      { id: 83, name: "Moduretic Tablets (30 Tabs)", cat: "Chronic Care (BP & Diabetes)", type: "RX", price: 3800, desc: "Potassium-sparing diuretic refill" },
-      { id: 84, name: "Nifedipine Retard 20mg (30s)", cat: "Chronic Care (BP & Diabetes)", type: "RX", price: 2900, desc: "Sustained-release antihypertensive" },
-      { id: 85, name: "Vasoprin 75mg (30 Tabs)", cat: "Chronic Care (BP & Diabetes)", type: "OTC", price: 1100, desc: "Low-dose aspirin heart protection" },
-      { id: 86, name: "Atorvastatin 20mg (30 Tabs)", cat: "Chronic Care (BP & Diabetes)", type: "RX", price: 5400, desc: "Cholesterol-lowering statin tablets" },
-      { id: 87, name: "Rosuvastatin 10mg (28 Tabs)", cat: "Chronic Care (BP & Diabetes)", type: "RX", price: 7200, desc: "Potent LDL cholesterol management" },
-      { id: 88, name: "Glucophage 500mg (30 Tabs)", cat: "Chronic Care (BP & Diabetes)", type: "RX", price: 4200, desc: "Metformin Type 2 diabetes control" },
-      { id: 89, name: "Glucophage XR 500mg (30s)", cat: "Chronic Care (BP & Diabetes)", type: "RX", price: 6800, desc: "Extended-release gentle Metformin" },
-      { id: 90, name: "Daonil 5mg (30 Tabs)", cat: "Chronic Care (BP & Diabetes)", type: "RX", price: 2800, desc: "Glibenclamide blood sugar tablets" },
-      { id: 91, name: "Amaryl 2mg (30 Tabs)", cat: "Chronic Care (BP & Diabetes)", type: "RX", price: 8900, desc: "Glimepiride once-daily diabetes refill" },
-      { id: 92, name: "Galvus Met 50/850mg (30s)", cat: "Chronic Care (BP & Diabetes)", type: "RX", price: 22000, desc: "Vildagliptin + Metformin combination" },
-      { id: 93, name: "Mixtard 30 Insulin (10ml)", cat: "Chronic Care (BP & Diabetes)", type: "RX", price: 14800, desc: "Cold-chain insulin (Ice-pack delivery)" },
-      { id: 94, name: "Lantus SoloStar Insulin Pen", cat: "Chronic Care (BP & Diabetes)", type: "RX", price: 19500, desc: "24-hour basal insulin pen (Cold-chain)" },
-      { id: 95, name: "Clopidogrel 75mg (28 Tabs)", cat: "Chronic Care (BP & Diabetes)", type: "RX", price: 6400, desc: "Cardiovascular antiplatelet protection" },
-
-      // 7. Vitamins & Blood Tonics (18)
-      { id: 96, name: "Immunace Original (30 Tabs)", cat: "Vitamins & Blood Tonics", type: "OTC", price: 11500, desc: "Vitabiotics antioxidant immune support" },
-      { id: 97, name: "Wellman Original (30 Tabs)", cat: "Vitamins & Blood Tonics", type: "OTC", price: 12200, desc: "Daily multivitamin & vitality for men" },
-      { id: 98, name: "Wellwoman Original (30 Caps)", cat: "Vitamins & Blood Tonics", type: "OTC", price: 12200, desc: "Daily multivitamin & balance for women" },
-      { id: 99, name: "Wellkid Immune Chewable (30s)", cat: "Vitamins & Blood Tonics", type: "OTC", price: 10800, desc: "Kids ages 4–12 multivitamin tablets" },
-      { id: 100, name: "Astymin Liquid Tonic (200ml)", cat: "Vitamins & Blood Tonics", type: "OTC", price: 3900, desc: "Amino acids & multivitamin recovery tonic" },
-      { id: 101, name: "Chemiron Blood Tonic (200ml)", cat: "Vitamins & Blood Tonics", type: "OTC", price: 2200, desc: "Iron, folic acid & B-complex blood builder" },
-      { id: 102, name: "Fesolate Iron 200mg (30 Tabs)", cat: "Vitamins & Blood Tonics", type: "OTC", price: 950, desc: "Ferrous sulphate for iron deficiency" },
-      { id: 103, name: "Folic Acid 5mg (30 Tabs)", cat: "Vitamins & Blood Tonics", type: "OTC", price: 650, desc: "Essential red blood cell & prenatal folate" },
-      { id: 104, name: "Emzor Vitamin C 100mg (100s)", cat: "Vitamins & Blood Tonics", type: "OTC", price: 1100, desc: "Daily chewable ascorbic acid tablets" },
-      { id: 105, name: "Redoxon Vit C + Zinc (10s)", cat: "Vitamins & Blood Tonics", type: "OTC", price: 5600, desc: "Effervescent fizzy immune booster" },
-      { id: 106, name: "Osteocare Original (30 Tabs)", cat: "Vitamins & Blood Tonics", type: "OTC", price: 9800, desc: "Calcium, Magnesium, Vit D3 & Zinc" },
-      { id: 107, name: "Seven Seas Cod Liver Oil (60s)", cat: "Vitamins & Blood Tonics", type: "OTC", price: 6900, desc: "Omega-3 fatty acids + Vitamins A & D" },
-      { id: 108, name: "Vitamin D3 2000 IU (30 Caps)", cat: "Vitamins & Blood Tonics", type: "OTC", price: 4800, desc: "Cholecalciferol bone & immune softgels" },
-      { id: 109, name: "Vitamin B-Complex (100 Tabs)", cat: "Vitamins & Blood Tonics", type: "OTC", price: 1200, desc: "B1, B2, B3, B6 energy metabolism pack" },
-      { id: 110, name: "Centrum Adults (30 Tabs)", cat: "Vitamins & Blood Tonics", type: "OTC", price: 13500, desc: "Complete A-to-Zinc daily multivitamin" },
-      { id: 111, name: "Jovita Multi-Action (30 Caps)", cat: "Vitamins & Blood Tonics", type: "OTC", price: 4500, desc: "Ginseng & multivitamins for daily stamina" },
-      { id: 112, name: "Zinc + Vit C Lozenges (20s)", cat: "Vitamins & Blood Tonics", type: "OTC", price: 2400, desc: "Immune defense soothing throat drops" },
-      { id: 113, name: "Abidec Infant Drops (25ml)", cat: "Vitamins & Blood Tonics", type: "OTC", price: 5900, desc: "Daily essential vitamins for babies" },
-
-      // 8. Mother, Baby & Sexual Health (15)
-      { id: 114, name: "Pregnacare Original (30 Tabs)", cat: "Mother, Baby & Sexual Health", type: "OTC", price: 11800, desc: "400mcg Folic Acid & 19 prenatal nutrients" },
-      { id: 115, name: "Pregnacare Plus Omega-3 (56s)", cat: "Mother, Baby & Sexual Health", type: "OTC", price: 17500, desc: "Prenatal tablets + high-purity DHA capsules" },
-      { id: 116, name: "Pregnacare Breast-feeding (84s)", cat: "Mother, Baby & Sexual Health", type: "OTC", price: 18200, desc: "Postnatal Calcium & Omega-3 support" },
-      { id: 117, name: "Infacol Wind Drops (50ml)", cat: "Mother, Baby & Sexual Health", type: "OTC", price: 6400, desc: "Fast relief for infant colic & trapped wind" },
-      { id: 118, name: "Bonnisan Infant Drops (30ml)", cat: "Mother, Baby & Sexual Health", type: "OTC", price: 2800, desc: "Gentle digestive & appetite baby drops" },
-      { id: 119, name: "Sudocrem Healing Cream (125g)", cat: "Mother, Baby & Sexual Health", type: "OTC", price: 6900, desc: "Antiseptic barrier cream for nappy rash" },
-      { id: 120, name: "Clearblue Pregnancy Test", cat: "Mother, Baby & Sexual Health", type: "OTC", price: 4200, desc: "Over 99% accurate rapid test stick" },
-      { id: 121, name: "Standard Pregnancy Test Strip", cat: "Mother, Baby & Sexual Health", type: "OTC", price: 500, desc: "Fast hCG urine dip-strip test" },
-      { id: 122, name: "Postinor-2 (2 Tabs)", cat: "Mother, Baby & Sexual Health", type: "OTC", price: 2500, desc: "Emergency contraceptive (within 72 hrs)" },
-      { id: 123, name: "Microgynon ED (28 Tabs)", cat: "Mother, Baby & Sexual Health", type: "OTC", price: 1200, desc: "Combined daily oral contraceptive pack" },
-      { id: 124, name: "Durex Featherlite Condoms (3s)", cat: "Mother, Baby & Sexual Health", type: "OTC", price: 2400, desc: "Ultra-thin lubricated latex condoms" },
-      { id: 125, name: "K-Y Jelly Lubricant (50g)", cat: "Mother, Baby & Sexual Health", type: "OTC", price: 4600, desc: "Water-based sterile personal lubricant" },
-      { id: 126, name: "Ovulation Test Strips (5s)", cat: "Mother, Baby & Sexual Health", type: "OTC", price: 3500, desc: "LH surge fertility tracking kit" },
-      { id: 127, name: "Wellbaby Multi-vitamin (150ml)", cat: "Mother, Baby & Sexual Health", type: "OTC", price: 9600, desc: "14 vitamins & minerals for 6m–4yrs" },
-      { id: 128, name: "Bonjela Junior Teething Gel (15g)", cat: "Mother, Baby & Sexual Health", type: "OTC", price: 3900, desc: "Sugar-free soothing baby teething gel" },
-
-      // 9. Eye, Ear, Skin & First Aid (14)
-      { id: 129, name: "Chloramphenicol Eye Drops (10ml)", cat: "Eye, Ear, Skin & First Aid", type: "RX", price: 1200, desc: "Antibiotic drops for bacterial eye infection" },
-      { id: 130, name: "Systane Ultra Eye Drops (10ml)", cat: "Eye, Ear, Skin & First Aid", type: "OTC", price: 7800, desc: "Lubricant drops for dry, tired eyes" },
-      { id: 131, name: "Visine Redness Relief (15ml)", cat: "Eye, Ear, Skin & First Aid", type: "OTC", price: 4500, desc: "Fast relief for minor eye irritation" },
-      { id: 132, name: "Cerumol Ear Drops (11ml)", cat: "Eye, Ear, Skin & First Aid", type: "OTC", price: 4900, desc: "Gentle earwax softening & removal drops" },
-      { id: 133, name: "Hydrocortisone 1% Cream (15g)", cat: "Eye, Ear, Skin & First Aid", type: "OTC", price: 1600, desc: "Soothing cream for bites, eczema & rashes" },
-      { id: 134, name: "Calamine Lotion (100ml)", cat: "Eye, Ear, Skin & First Aid", type: "OTC", price: 1100, desc: "Cooling lotion for heat rash & itching" },
-      { id: 135, name: "Nixoderm Ointment (17.7g)", cat: "Eye, Ear, Skin & First Aid", type: "OTC", price: 1400, desc: "Antiseptic ointment for blemishes & ringworm" },
-      { id: 136, name: "Savlon Antiseptic Liquid (250ml)", cat: "Eye, Ear, Skin & First Aid", type: "OTC", price: 2800, desc: "Gentle antiseptic wash for cuts & grazes" },
-      { id: 137, name: "Dettol Antiseptic Liquid (250ml)", cat: "Eye, Ear, Skin & First Aid", type: "OTC", price: 2900, desc: "Trusted disinfectant for hygiene & first aid" },
-      { id: 138, name: "Methylated Spirit (100ml)", cat: "Eye, Ear, Skin & First Aid", type: "OTC", price: 850, desc: "Skin disinfection & wound cleansing" },
-      { id: 139, name: "Hydrogen Peroxide 6% (100ml)", cat: "Eye, Ear, Skin & First Aid", type: "OTC", price: 800, desc: "Antiseptic wound wash & oral rinse" },
-      { id: 140, name: "Elastoplast Plasters (20 Strips)", cat: "Eye, Ear, Skin & First Aid", type: "OTC", price: 1900, desc: "Breathable fabric adhesive bandages" },
-      { id: 141, name: "Sterile Gauze + Bandage Bundle", cat: "Eye, Ear, Skin & First Aid", type: "OTC", price: 2200, desc: "Home & car first-aid dressing pack" },
-      { id: 142, name: "Dermazin Burn Cream (50g)", cat: "Eye, Ear, Skin & First Aid", type: "RX", price: 4600, desc: "Silver sulfadiazine antimicrobial burn cream" },
-
-      // 10. Medical Devices & Diagnostics (13)
-      { id: 143, name: "Omron M2 Automatic BP Monitor", cat: "Medical Devices & Diagnostics", type: "OTC", price: 42000, desc: "Clinically validated upper-arm BP monitor" },
-      { id: 144, name: "Omron M3 Comfort BP Monitor", cat: "Medical Devices & Diagnostics", type: "OTC", price: 58000, desc: "Intelli Wrap cuff + irregular heartbeat alert" },
-      { id: 145, name: "Accu-Chek Active Glucometer Kit", cat: "Medical Devices & Diagnostics", type: "OTC", price: 24500, desc: "Blood sugar meter + 10 strips + lancets" },
-      { id: 146, name: "Accu-Chek Active Strips (50s)", cat: "Medical Devices & Diagnostics", type: "OTC", price: 21000, desc: "Replacement blood glucose test strips" },
-      { id: 147, name: "OneTouch Select Plus Glucometer", cat: "Medical Devices & Diagnostics", type: "OTC", price: 23000, desc: "No-coding blood glucose monitor kit" },
-      { id: 148, name: "OneTouch Select Plus Strips (50s)", cat: "Medical Devices & Diagnostics", type: "OTC", price: 22500, desc: "Replacement test strips vial" },
-      { id: 149, name: "Digital Clinical Thermometer", cat: "Medical Devices & Diagnostics", type: "OTC", price: 2500, desc: "Fast 10-second waterproof fever thermometer" },
-      { id: 150, name: "Infrared Forehead Thermometer", cat: "Medical Devices & Diagnostics", type: "OTC", price: 16500, desc: "Non-contact 1-second temperature scanner" },
-      { id: 151, name: "Fingertip Pulse Oximeter", cat: "Medical Devices & Diagnostics", type: "OTC", price: 11500, desc: "LED SpO2 oxygen & pulse rate monitor" },
-      { id: 152, name: "Omron Compressor Nebulizer", cat: "Medical Devices & Diagnostics", type: "OTC", price: 48000, desc: "Home aerosol therapy for asthma & cough" },
-      { id: 153, name: "Alcohol Prep Swabs (Box of 100)", cat: "Medical Devices & Diagnostics", type: "OTC", price: 2400, desc: "70% isopropyl sterile skin wipes" },
-      { id: 154, name: "7-Day AM/PM Pill Organizer", cat: "Medical Devices & Diagnostics", type: "OTC", price: 2800, desc: "Weekly chronic medication reminder box" },
-      { id: 155, name: "Typhoid IgG/IgM Rapid Test Kit", cat: "Medical Devices & Diagnostics", type: "OTC", price: 1500, desc: "Single-use rapid diagnostic cassette" }
+      { id: 1, name: "Emzor Paracetamol 500mg (100 Tabs)", generic: "Paracetamol 500mg", cat: "Pain Relief", type: "OTC", price: 1400, stock: "In Stock", desc: "Analgesic and antipyretic for headache, body aches, and fever." },
+      { id: 2, name: "Panadol Extra (10 Tabs)", generic: "Paracetamol 500mg / Caffeine 65mg", cat: "Pain Relief", type: "OTC", price: 1200, stock: "In Stock", desc: "Fast pain relief boosted with caffeine for tension headaches." },
+      { id: 3, name: "Brustan-N 400mg (10 Tabs)", generic: "Ibuprofen 400mg", cat: "Pain Relief", type: "OTC", price: 1100, stock: "In Stock", desc: "Anti-inflammatory pain reliever for muscular pain and cramps." },
+      { id: 4, name: "Piroxicam 20mg (10 Caps)", generic: "Piroxicam 20mg", cat: "Pain Relief", type: "OTC", price: 950, stock: "In Stock", desc: "NSAID capsule for joint stiffness and musculoskeletal pain." },
+      { id: 5, name: "Deep Heat Rub 35g", generic: "Methyl Salicylate / Menthol", cat: "Pain Relief", type: "OTC", price: 3200, stock: "In Stock", desc: "Topical warming analgesic cream for backache and strains." },
+      { id: 6, name: "Coartem 80/480mg (6 Tabs)", generic: "Artemether 80mg / Lumefantrine 480mg", cat: "Antimalarials", type: "OTC", price: 4900, stock: "In Stock", desc: "Complete 3-day adult first-line ACT malaria treatment." },
+      { id: 7, name: "Lonart DS 80/480mg (6 Tabs)", generic: "Artemether / Lumefantrine", cat: "Antimalarials", type: "OTC", price: 4500, stock: "In Stock", desc: "Double-strength 6-tablet antimalarial course for adults." },
+      { id: 8, name: "Amatem Softgel 80/480mg (6 Caps)", generic: "Artemether / Lumefantrine", cat: "Antimalarials", type: "OTC", price: 4300, stock: "In Stock", desc: "Easy-to-swallow softgel antimalarial capsules." },
+      { id: 9, name: "P-Alaxin Tablets (9 Tabs)", generic: "Dihydroartemisinin 40mg / Piperaquine 320mg", cat: "Antimalarials", type: "OTC", price: 4600, stock: "In Stock", desc: "Once-daily 3-day antimalarial regimen." },
+      { id: 10, name: "Lokmal 80/480mg (6 Tabs)", generic: "Artemether / Lumefantrine", cat: "Antimalarials", type: "OTC", price: 3800, stock: "In Stock", desc: "6-tablet adult antimalarial pack." },
+      { id: 11, name: "Coartem Dispersible 20/120mg (12 Tabs)", generic: "Artemether / Lumefantrine Paediatric", cat: "Antimalarials", type: "OTC", price: 3600, stock: "In Stock", desc: "Dispersible antimalarial tablets for children." },
+      { id: 12, name: "Emzolyn Cough Syrup 100ml", generic: "Diphenhydramine / Ammonium Chloride", cat: "Cough & Cold", type: "OTC", price: 1650, stock: "In Stock", desc: "Soothing expectorant syrup for productive cough." },
+      { id: 13, name: "Benylin Dry Cough 100ml", generic: "Dextromethorphan HBr", cat: "Cough & Cold", type: "OTC", price: 4200, stock: "Low Stock", desc: "Cough suppressant for dry, tickly coughs." },
+      { id: 14, name: "Loratadine 10mg (10 Tabs)", generic: "Loratadine 10mg", cat: "Cough & Cold", type: "OTC", price: 900, stock: "In Stock", desc: "24-hour non-drowsy antihistamine for sneezing and allergies." },
+      { id: 15, name: "Piriton 4mg (100 Tabs)", generic: "Chlorpheniramine Maleate 4mg", cat: "Cough & Cold", type: "OTC", price: 1100, stock: "In Stock", desc: "Fast-acting antihistamine for catarrh and itching." },
+      { id: 16, name: "Procold Tablets (4 Tabs)", generic: "Paracetamol / Phenylephrine / Chlorpheniramine", cat: "Cough & Cold", type: "OTC", price: 550, stock: "In Stock", desc: "Multi-symptom relief for nasal congestion and cold." },
+      { id: 17, name: "Strepsils Honey & Lemon (24 Lozenges)", generic: "Amylmetacresol / Dichlorobenzyl Alcohol", cat: "Cough & Cold", type: "OTC", price: 3900, stock: "In Stock", desc: "Antiseptic throat lozenges for sore throat relief." },
+      { id: 18, name: "Gestid Suspension 200ml", generic: "Aluminium / Magnesium / Simethicone", cat: "Digestive & Ulcer", type: "OTC", price: 2400, stock: "In Stock", desc: "Antacid and anti-gas relief for heartburn and bloating." },
+      { id: 19, name: "Gaviscon Peppermint Liquid 200ml", generic: "Sodium Alginate / Sodium Bicarbonate", cat: "Digestive & Ulcer", type: "OTC", price: 6800, stock: "In Stock", desc: "Fast soothing barrier against acid reflux and heartburn." },
+      { id: 20, name: "Emzor ORS Sachet (Pack of 10)", generic: "Oral Rehydration Salts (WHO Formula)", cat: "Digestive & Ulcer", type: "OTC", price: 1500, stock: "In Stock", desc: "Restores fluids and electrolytes during diarrhoea." },
+      { id: 21, name: "Imodium 2mg (6 Caps)", generic: "Loperamide Hydrochloride 2mg", cat: "Digestive & Ulcer", type: "OTC", price: 1300, stock: "In Stock", desc: "Controls acute non-infectious diarrhoea symptoms." },
+      { id: 22, name: "Andrews Liver Salt (10 Sachets)", generic: "Sodium Bicarbonate / Magnesium Sulphate", cat: "Digestive & Ulcer", type: "OTC", price: 2200, stock: "In Stock", desc: "Effervescent antacid and gentle laxative." },
+      { id: 23, name: "Emvite Vitamin C 100mg (100 Tabs)", generic: "Ascorbic Acid 100mg", cat: "Supplements", type: "OTC", price: 1200, stock: "In Stock", desc: "Daily immune support chewable tablets." },
+      { id: 24, name: "Wellman Original (30 Tabs)", generic: "Multivitamins + Minerals + Ginseng", cat: "Supplements", type: "OTC", price: 11500, stock: "In Stock", desc: "Daily nutritional support formulated for men." },
+      { id: 25, name: "Wellwoman Original (30 Caps)", generic: "Evening Primrose + Starflower + Vitamins", cat: "Supplements", type: "OTC", price: 11800, stock: "In Stock", desc: "Daily micronutrient support formulated for women." },
+      { id: 26, name: "Pregnacare Original (30 Tabs)", generic: "Folic Acid 400mcg + Iron + 19 Nutrients", cat: "Supplements", type: "OTC", price: 10900, stock: "In Stock", desc: "Prenatal vitamin and mineral care." },
+      { id: 27, name: "Astyfer Blood Tonic 200ml", generic: "Ferrous Glycine Sulphate + B-Complex", cat: "Supplements", type: "OTC", price: 3700, stock: "In Stock", desc: "Haematinic tonic for iron deficiency and recovery." },
+      { id: 28, name: "Mycoten Cream 20g", generic: "Clotrimazole 1% w/w", cat: "Digestive & Ulcer", type: "OTC", price: 1850, stock: "In Stock", desc: "Topical antifungal cream for skin fungal infections." },
+      { id: 29, name: "Augmentin 625mg (14 Tabs)", generic: "Amoxicillin 500mg / Clavulanic Acid 125mg", cat: "Antibiotics", type: "POM", price: 16500, stock: "In Stock", desc: "Broad-spectrum antibiotic. Valid Rx required." },
+      { id: 30, name: "Fleming 625mg (14 Tabs)", generic: "Amoxicillin / Clavulanate Potassium", cat: "Antibiotics", type: "POM", price: 7400, stock: "In Stock", desc: "Co-amoxiclav tablets for bacterial infections." },
+      { id: 31, name: "Zithromax 500mg (3 Tabs)", generic: "Azithromycin Dihydrate 500mg", cat: "Antibiotics", type: "POM", price: 13800, stock: "In Stock", desc: "3-day macrolide antibiotic course." },
+      { id: 32, name: "Zetro Azithromycin 500mg (3 Tabs)", generic: "Azithromycin 500mg", cat: "Antibiotics", type: "POM", price: 3100, stock: "In Stock", desc: "Once-daily 3-tablet macrolide antibiotic pack." },
+      { id: 33, name: "Ciprotab 500mg (10 Tabs)", generic: "Ciprofloxacin 500mg", cat: "Antibiotics", type: "POM", price: 6500, stock: "In Stock", desc: "Fluoroquinolone antibacterial for UTI and enteric infections." },
+      { id: 34, name: "Zinnat 500mg (10 Tabs)", generic: "Cefuroxime Axetil 500mg", cat: "Antibiotics", type: "POM", price: 11200, stock: "In Stock", desc: "Second-generation cephalosporin antibiotic." },
+      { id: 35, name: "Amoxil 500mg (10 Caps)", generic: "Amoxicillin Trihydrate 500mg", cat: "Antibiotics", type: "POM", price: 2900, stock: "In Stock", desc: "Penicillin-class antibiotic capsules." },
+      { id: 36, name: "Flagyl 400mg (20 Tabs)", generic: "Metronidazole 400mg", cat: "Antibiotics", type: "POM", price: 1400, stock: "In Stock", desc: "Antiprotozoal and anaerobic antibacterial agent." },
+      { id: 37, name: "L-Flox 500mg (10 Tabs)", generic: "Levofloxacin 500mg", cat: "Antibiotics", type: "POM", price: 3000, stock: "Low Stock", desc: "Once-daily respiratory and urinary tract antibiotic." },
+      { id: 38, name: "Norvasc 5mg (30 Tabs)", generic: "Amlodipine Besylate 5mg", cat: "Antihypertensive", type: "POM", price: 12400, stock: "In Stock", desc: "Once-daily calcium channel blocker for blood pressure." },
+      { id: 39, name: "Amlodipine 10mg (30 Tabs)", generic: "Amlodipine 10mg", cat: "Antihypertensive", type: "POM", price: 2600, stock: "In Stock", desc: "Once-daily antihypertensive tablet." },
+      { id: 40, name: "Exforge 5mg/160mg (28 Tabs)", generic: "Amlodipine 5mg / Valsartan 160mg", cat: "Antihypertensive", type: "POM", price: 26500, stock: "In Stock", desc: "Dual-combination antihypertensive therapy." },
+      { id: 41, name: "Losartan Potassium 50mg (30 Tabs)", generic: "Losartan 50mg", cat: "Antihypertensive", type: "POM", price: 3400, stock: "In Stock", desc: "Angiotensin II receptor blocker (ARB) for hypertension." },
+      { id: 42, name: "Zestril 10mg (28 Tabs)", generic: "Lisinopril 10mg", cat: "Antihypertensive", type: "POM", price: 5800, stock: "In Stock", desc: "ACE inhibitor for hypertension management." },
+      { id: 43, name: "Moduretic Tablets (30 Tabs)", generic: "Amiloride 5mg / Hydrochlorothiazide 50mg", cat: "Antihypertensive", type: "POM", price: 4200, stock: "In Stock", desc: "Potassium-sparing diuretic combination." },
+      { id: 44, name: "Glucophage 500mg (100 Tabs)", generic: "Metformin Hydrochloride 500mg", cat: "Antidiabetics", type: "POM", price: 8900, stock: "In Stock", desc: "First-line oral therapy for Type 2 diabetes." },
+      { id: 45, name: "Glucophage XR 1000mg (30 Tabs)", generic: "Metformin Extended Release 1000mg", cat: "Antidiabetics", type: "POM", price: 11400, stock: "In Stock", desc: "Prolonged-release metformin tablets." },
+      { id: 46, name: "Galvus Met 50mg/1000mg (60 Tabs)", generic: "Vildagliptin 50mg / Metformin 1000mg", cat: "Antidiabetics", type: "POM", price: 29800, stock: "In Stock", desc: "DPP-4 inhibitor + Metformin combination." },
+      { id: 47, name: "Daonil 5mg (100 Tabs)", generic: "Glibenclamide 5mg", cat: "Antidiabetics", type: "POM", price: 3600, stock: "In Stock", desc: "Sulfonylurea oral hypoglycaemic agent." },
+      { id: 48, name: "Ventolin Evohaler 100mcg", generic: "Salbutamol Sulphate 100mcg", cat: "Inhalers & Care", type: "POM", price: 7900, stock: "In Stock", desc: "Fast-acting reliever inhaler for asthma." },
+      { id: 49, name: "Seretide Diskus 50/250mcg", generic: "Salmeterol / Fluticasone", cat: "Inhalers & Care", type: "POM", price: 24500, stock: "Low Stock", desc: "Maintenance controller inhaler for asthma and COPD." },
+      { id: 50, name: "Omeprazole 20mg (14 Caps)", generic: "Omeprazole 20mg", cat: "Digestive & Ulcer", type: "POM", price: 1600, stock: "In Stock", desc: "Proton pump inhibitor (PPI) for ulcer and GERD." }
     ];
 
+    PRODUCTS.forEach(p => {
+      p.img = makeCleanPack(p.name, p.generic, p.cat);
+    });
+
+    let activeType = "ALL";
     let activeCategory = "All";
-    let visibleLimit = 24;
     let cart = [];
 
-    function formatNaira(num) {
-      return "₦" + Number(num).toLocaleString("en-NG");
+    function formatNaira(n) {
+      return "₦" + Number(n).toLocaleString("en-NG");
     }
 
-    function init() {
-      renderSymptoms();
-      renderCategories();
-      filterCatalogue(true);
-      setupScrollReveal();
+    function toast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      setTimeout(() => el.classList.remove("show"), 2400);
     }
 
-    function setupScrollReveal() {
-      const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) entry.target.classList.add("visible");
-        });
-      }, { threshold: 0.08 });
-      document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
-    }
-
-    function renderSymptoms() {
-      const container = document.getElementById("symptom-cards");
-      container.innerHTML = SYMPTOMS.map(s => `
-        <button onclick="selectSymptom('${s.cat}')" class="group relative rounded-3xl overflow-hidden aspect-[4/3] sm:aspect-[16/11] text-left shadow-sm card-hover border border-slate-200 bg-slate-900">
-          <img src="${s.img}" alt="${s.title}" loading="lazy" class="w-full h-full object-cover opacity-80 group-hover:scale-105 transition duration-500" />
-          <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/35 to-transparent"></div>
-          <div class="absolute top-3 left-3">
-            <span class="text-[11px] font-extrabold px-2.5 py-1 rounded-full bg-white/90 text-emerald-900">${s.tag}</span>
-          </div>
-          <div class="absolute bottom-3.5 left-4 right-4 text-white">
-            <h3 class="font-extrabold text-sm sm:text-base leading-snug">${s.title}</h3>
-            <span class="text-[11px] text-emerald-300 font-bold inline-flex items-center gap-1 mt-0.5">Browse Category →</span>
-          </div>
-        </button>
-      `).join("");
-    }
-
-    function selectSymptom(cat) {
-      activeCategory = cat;
-      document.getElementById("search-input").value = "";
-      renderCategories();
-      filterCatalogue(true);
-      document.getElementById("catalogue").scrollIntoView({ behavior: "smooth" });
-    }
-
-    function triggerHeroSearch() {
-      const val = document.getElementById("hero-search").value;
-      document.getElementById("search-input").value = val;
-      activeCategory = "All";
-      renderCategories();
-      filterCatalogue(true);
-      document.getElementById("catalogue").scrollIntoView({ behavior: "smooth" });
-    }
-
-    function quickTag(term) {
-      document.getElementById("hero-search").value = term;
-      triggerHeroSearch();
-    }
-
-    function resetFilters() {
-      activeCategory = "All";
-      document.getElementById("search-input").value = "";
-      document.getElementById("hero-search").value = "";
-      document.getElementById("rx-filter").value = "ALL";
-      renderCategories();
-      filterCatalogue(true);
-    }
-
-    function renderCategories() {
-      const cats = ["All", ...new Set(PRODUCTS.map(p => p.cat))];
-      const container = document.getElementById("category-tabs");
-      container.innerHTML = cats.map(c => {
-        const active = c === activeCategory;
-        return `<button onclick="setCategory('${c}')" class="whitespace-nowrap px-4 py-2 rounded-xl text-xs font-bold transition ${
-          active ? "bg-emerald-600 text-white shadow-sm" : "bg-slate-100 text-slate-700 hover:bg-slate-200"
-        }">${c}</button>`;
-      }).join("");
-    }
-
-    function setCategory(cat) {
-      activeCategory = cat;
-      renderCategories();
-      filterCatalogue(true);
-    }
-
-    function loadMoreItems() {
-      visibleLimit += 24;
-      filterCatalogue(false);
-    }
-
-    function filterCatalogue(resetPagination = true) {
-      if (resetPagination) visibleLimit = 24;
-
-      const rawQ = document.getElementById("search-input").value;
-      const q = rawQ.trim().toLowerCase();
-      const rx = document.getElementById("rx-filter").value;
-
-      const clearBtn = document.getElementById("clear-search-btn");
-      if (q.length > 0) clearBtn.classList.remove("hidden");
-      else clearBtn.classList.add("hidden");
-
-      const filtered = PRODUCTS.filter(p => {
-        const matchCat = activeCategory === "All" || p.cat === activeCategory;
-        const matchRx = rx === "ALL" || p.type === rx;
-        const matchQ = !q || p.name.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q) || p.cat.toLowerCase().includes(q);
-        return matchCat && matchRx && matchQ;
-      });
-
-      document.getElementById("visible-count").textContent = filtered.length;
-      const grid = document.getElementById("product-grid");
-      const empty = document.getElementById("empty-state");
-      const loadWrap = document.getElementById("load-more-wrap");
-
-      if (filtered.length === 0) {
-        grid.innerHTML = "";
-        empty.classList.remove("hidden");
-        loadWrap.classList.add("hidden");
-        document.getElementById("empty-wa-link").href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent("Hello MediLink Benin City, do you have: " + rawQ)}`;
-        return;
-      }
-
-      empty.classList.add("hidden");
-      const slice = filtered.slice(0, visibleLimit);
-
-      if (filtered.length > visibleLimit) {
-        loadWrap.classList.remove("hidden");
-        document.getElementById("remaining-count").textContent = filtered.length - visibleLimit;
-      } else {
-        loadWrap.classList.add("hidden");
-      }
-
-      grid.innerHTML = slice.map(p => {
-        const isRx = p.type === "RX";
-        const imgUrl = CAT_IMAGES[p.cat];
-        const badge = isRx
-          ? `<span class="text-[10px] font-extrabold px-2.5 py-1 rounded-lg bg-amber-500 text-slate-950 shadow-xs">Rx Required</span>`
-          : `<span class="text-[10px] font-extrabold px-2.5 py-1 rounded-lg bg-emerald-600 text-white shadow-xs">OTC</span>`;
-        const waText = encodeURIComponent(`Hello MediLink Benin City, I want to order/enquire about: ${p.name} (${formatNaira(p.price)}).`);
-
-        return `
-          <div class="bg-white border border-slate-200/90 rounded-2xl overflow-hidden flex flex-col justify-between card-hover">
-            <div>
-              <div class="relative h-36 bg-slate-100 overflow-hidden">
-                <img src="${imgUrl}" alt="${p.name}" loading="lazy" class="w-full h-full object-cover" />
-                <div class="absolute inset-0 bg-gradient-to-t from-slate-950/45 via-transparent to-transparent"></div>
-                <div class="absolute top-2.5 right-2.5">${badge}</div>
-                <span class="absolute bottom-2 left-2.5 text-[10px] font-bold text-white/95 bg-slate-950/65 backdrop-blur-xs px-2 py-0.5 rounded-md">${p.cat}</span>
-              </div>
-
-              <div class="p-4 pb-2">
-                <h3 class="font-extrabold text-slate-900 text-sm leading-snug">${p.name}</h3>
-                <p class="text-xs text-slate-500 mt-1 line-clamp-2 leading-relaxed">${p.desc}</p>
-              </div>
-            </div>
-
-            <div class="px-4 pb-4 pt-2 flex items-center justify-between gap-2">
-              <span class="font-extrabold text-slate-950 text-base">${formatNaira(p.price)}</span>
-              <div class="flex items-center gap-1.5">
-                <a href="https://wa.me/${WHATSAPP_NUMBER}?text=${waText}" target="_blank" rel="noopener" class="px-2.5 py-1.5 rounded-xl border border-slate-200 hover:border-emerald-600 text-xs font-bold text-slate-700 hover:text-emerald-700 transition">
-                  Ask
-                </a>
-                <button onclick="addToCart(${p.id})" class="px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-2xs transition">
-                  + Add
-                </button>
-              </div>
-            </div>
-          </div>
-        `;
-      }).join("");
-    }
-
-    function showToast(text) {
-      const t = document.getElementById("toast");
-      t.textContent = text;
-      t.classList.remove("hidden");
-      clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => t.classList.add("hidden"), 2200);
-    }
-
-    function addToCart(id) {
-      const item = PRODUCTS.find(p => p.id === id);
-      if (!item) return;
-      const existing = cart.find(c => c.id === id);
-      if (existing) existing.qty += 1;
-      else cart.push({ ...item, qty: 1 });
-      updateCartUI();
-      showToast(`Added: ${item.name}`);
-    }
-
-    function changeQty(id, delta) {
-      const idx = cart.findIndex(c => c.id === id);
-      if (idx === -1) return;
-      cart[idx].qty += delta;
-      if (cart[idx].qty <= 0) cart.splice(idx, 1);
-      updateCartUI();
-    }
-
-    function updateCartUI() {
-      const count = cart.reduce((acc, item) => acc + item.qty, 0);
-      const subtotal = cart.reduce((acc, item) => acc + (item.price * item.qty), 0);
-      document.getElementById("cart-count").textContent = count;
-      document.getElementById("cart-subtotal").textContent = formatNaira(subtotal);
-
-      const list = document.getElementById("cart-items");
-      if (cart.length === 0) {
-        list.innerHTML = `<div class="text-center py-12"><p class="text-sm font-bold text-slate-700">Your order list is empty</p><p class="text-xs text-slate-500 mt-1">Tap "+ Add" on any item to build your WhatsApp order.</p></div>`;
-        return;
-      }
-
-      list.innerHTML = cart.map(item => `
-        <div class="flex items-center justify-between gap-3 p-3.5 rounded-2xl border border-slate-200 bg-slate-50">
-          <div class="min-w-0">
-            <p class="font-extrabold text-xs text-slate-900 truncate">${item.name}</p>
-            <p class="text-xs text-emerald-700 font-bold mt-0.5">${formatNaira(item.price * item.qty)} ${item.type === "RX" ? "• Rx" : ""}</p>
-          </div>
-          <div class="flex items-center gap-1.5 shrink-0">
-            <button onclick="changeQty(${item.id}, -1)" class="w-7 h-7 rounded-lg bg-white border border-slate-300 font-bold text-xs hover:bg-slate-100">−</button>
-            <span class="w-6 text-center text-xs font-extrabold">${item.qty}</span>
-            <button onclick="changeQty(${item.id}, 1)" class="w-7 h-7 rounded-lg bg-white border border-slate-300 font-bold text-xs hover:bg-slate-100">+</button>
-          </div>
+    function renderCategoryGrid() {
+      const cats = Object.keys(CAT_META);
+      document.getElementById("categoryGrid").innerHTML = cats.map(cat => `
+        <div class="cat-tile ${activeCategory === cat ? 'active' : ''}" onclick="setCategory('${cat}')">
+          <span class="cat-icon">${CAT_META[cat].icon}</span>
+          <span>${cat}</span>
         </div>
       `).join("");
     }
 
-    function openCart() {
-      updateCartUI();
-      document.getElementById("cart-modal").classList.remove("hidden");
+    function setCategory(cat) {
+      activeCategory = (activeCategory === cat && cat !== "All") ? "All" : cat;
+      document.getElementById("sectionTitle").textContent = activeCategory === "All" ? "All Medicines" : activeCategory;
+      renderCategoryGrid();
+      renderProducts();
     }
 
-    function closeCart() {
-      document.getElementById("cart-modal").classList.add("hidden");
+    function setTypeFilter(type) {
+      activeType = type;
+      document.querySelectorAll(".seg-btn").forEach(b => b.classList.toggle("active", b.dataset.type === type));
+      renderProducts();
     }
 
-    function checkoutWhatsApp() {
-      if (cart.length === 0) {
-        showToast("Add at least one item first");
+    function renderProducts() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const sort = document.getElementById("sortSelect").value;
+
+      let list = PRODUCTS.filter(p => {
+        const okType = activeType === "ALL" || p.type === activeType;
+        const okCat = activeCategory === "All" || p.cat === activeCategory;
+        const okQ = !q || p.name.toLowerCase().includes(q) || p.generic.toLowerCase().includes(q) || p.cat.toLowerCase().includes(q);
+        return okType && okCat && okQ;
+      });
+
+      if (sort === "price-asc") list.sort((a, b) => a.price - b.price);
+      if (sort === "price-desc") list.sort((a, b) => b.price - a.price);
+      if (sort === "name") list.sort((a, b) => a.name.localeCompare(b.name));
+
+      document.getElementById("resultsCount").textContent = `${list.length} items`;
+
+      const grid = document.getElementById("productGrid");
+      if (!list.length) {
+        grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:40px; border:1px solid var(--border); border-radius:12px;">
+          <strong>No products match your search.</strong>
+          <p style="color:var(--text-muted); font-size:0.86rem; margin-top:4px;">Try another keyword or upload your prescription directly.</p>
+        </div>`;
         return;
       }
-      const area = document.getElementById("delivery-area").value.trim() || "Benin City (Area not specified)";
-      const subtotal = cart.reduce((acc, item) => acc + (item.price * item.qty), 0);
-      const lines = cart.map((c, idx) => `${idx + 1}. ${c.name} × ${c.qty} — ${formatNaira(c.price * c.qty)}${c.type === "RX" ? " [Rx]" : ""}`).join("\n");
-      const msg = `Hello MediLink Pharmacy (Benin City), I would like to place an order:\n\n${lines}\n\nEstimated Total: ${formatNaira(subtotal)}\nDelivery Area: ${area}\nPlease confirm availability and dispatch.`;
-      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank");
+
+      grid.innerHTML = list.map(p => `
+        <article class="p-card">
+          <div class="p-thumb" onclick="openDetail(${p.id})">
+            <img src="${p.img}" alt="${p.name}" loading="lazy" />
+            ${p.type === 'POM' ? `<span class="rx-chip">Requires Prescription</span>` : ''}
+          </div>
+          <h3 class="p-title" onclick="openDetail(${p.id})">${p.name}</h3>
+          <div class="p-sub">${p.generic}</div>
+          <div class="p-price-row">
+            <span class="p-price">${formatNaira(p.price)}</span>
+            <span class="p-stock ${p.stock === 'Low Stock' ? 'low' : ''}">${p.stock}</span>
+          </div>
+          <button class="add-btn" onclick="addToCart(${p.id})">Add to cart</button>
+        </article>
+      `).join("");
     }
 
-    init();
+    function openDetail(id) {
+      const p = PRODUCTS.find(x => x.id === id);
+      if (!p) return;
+      document.getElementById("detailBody").innerHTML = `
+        <div class="modal-top">
+          <span style="font-size:0.78rem; font-weight:600; color:var(--primary);">${p.cat} • ${p.type === 'POM' ? 'Requires Prescription' : 'OTC'}</span>
+          <button class="icon-x" onclick="closeModal('detailModal')">✕</button>
+        </div>
+        <img src="${p.img}" alt="${p.name}" style="width:100%; height:175px; object-fit:cover; border-radius:10px; margin-bottom:12px; border:1px solid var(--border);" />
+        <h3 style="font-size:1.1rem; margin-bottom:4px;">${p.name}</h3>
+        <p style="font-size:0.82rem; color:var(--text-muted); margin-bottom:10px;">${p.generic}</p>
+        <p style="font-size:0.86rem; margin-bottom:14px;">${p.desc}</p>
+        <div style="background:#f9fafb; border:1px dashed var(--border); padding:10px; border-radius:8px; margin-bottom:14px;">
+          <label style="font-size:0.76rem; font-weight:600; display:block; margin-bottom:4px;">Swap Real Product Photo:</label>
+          <input type="file" accept="image/*" onchange="swapPhoto(event, ${p.id})" style="font-size:0.78rem;" />
+        </div>
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <strong style="font-size:1.2rem;">${formatNaira(p.price)}</strong>
+          <button class="btn btn-primary" onclick="addToCart(${p.id}); closeModal('detailModal');">Add to cart</button>
+        </div>
+      `;
+      openModal("detailModal");
+    }
+
+    function swapPhoto(e, id) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const p = PRODUCTS.find(x => x.id === id);
+        if (p) {
+          p.img = reader.result;
+          renderProducts();
+          openDetail(id);
+          toast("Product photo updated");
+        }
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function addToCart(id) {
+      const found = cart.find(c => c.id === id);
+      if (found) found.qty += 1;
+      else cart.push({ id, qty: 1 });
+      updateCartBadge();
+      const p = PRODUCTS.find(x => x.id === id);
+      toast(`Added ${p.name}`);
+    }
+
+    function changeQty(id, d) {
+      const i = cart.findIndex(c => c.id === id);
+      if (i === -1) return;
+      cart[i].qty += d;
+      if (cart[i].qty <= 0) cart.splice(i, 1);
+      updateCartBadge();
+      renderCart();
+    }
+
+    function updateCartBadge() {
+      document.getElementById("cartCount").textContent = cart.reduce((s, x) => s + x.qty, 0);
+    }
+
+    function renderCart() {
+      const list = document.getElementById("cartList");
+      const foot = document.getElementById("cartFooter");
+      if (!cart.length) {
+        list.innerHTML = `<p style="text-align:center; color:var(--text-muted); padding:20px 0;">Your cart is empty.</p>`;
+        foot.innerHTML = "";
+        return;
+      }
+      let total = 0;
+      let hasRx = false;
+      list.innerHTML = cart.map(c => {
+        const p = PRODUCTS.find(x => x.id === c.id);
+        total += p.price * c.qty;
+        if (p.type === "POM") hasRx = true;
+        return `<div style="display:flex; justify-content:space-between; align-items:center; padding:9px 0; border-bottom:1px solid var(--border); gap:8px;">
+          <div>
+            <div style="font-size:0.84rem; font-weight:600;">${p.name}</div>
+            <div style="font-size:0.75rem; color:var(--text-muted);">${formatNaira(p.price)}</div>
+          </div>
+          <div style="display:flex; align-items:center; gap:6px;">
+            <button class="btn-ghost" style="width:26px; height:26px; border-radius:6px; cursor:pointer;" onclick="changeQty(${p.id}, -1)">−</button>
+            <span style="font-size:0.84rem; font-weight:600;">${c.qty}</span>
+            <button class="btn-ghost" style="width:26px; height:26px; border-radius:6px; cursor:pointer;" onclick="changeQty(${p.id}, 1)">+</button>
+          </div>
+        </div>`;
+      }).join("");
+
+      foot.innerHTML = `
+        ${hasRx ? `<p style="font-size:0.76rem; color:var(--rx-text); background:var(--rx-bg); padding:8px 10px; border-radius:8px; margin-bottom:10px;">Includes Rx items — pharmacist verification required before dispatch.</p>` : ''}
+        <div style="display:flex; justify-content:space-between; font-weight:700; margin-bottom:12px;">
+          <span>Subtotal</span>
+          <span>${formatNaira(total)}</span>
+        </div>
+        <button class="btn btn-primary" style="width:100%; justify-content:center;" onclick="sendOrderWhatsApp()">Order via WhatsApp</button>
+      `;
+    }
+
+    function sendOrderWhatsApp() {
+      const lines = cart.map(c => {
+        const p = PRODUCTS.find(x => x.id === c.id);
+        return `• ${p.name} x${c.qty} (${formatNaira(p.price * c.qty)})`;
+      });
+      const total = cart.reduce((s, c) => s + PRODUCTS.find(x => x.id === c.id).price * c.qty, 0);
+      const text = encodeURIComponent(`Hello MedCare Benin, I would like to order:
+
+${lines.join('
+')}
+
+Total: ${formatNaira(total)}`);
+      window.open(`https://wa.me/2349019569561?text=${text}`, "_blank");
+    }
+
+    function submitRx(e) {
+      e.preventDefault();
+      e.target.reset();
+      closeModal("rxModal");
+      toast("Prescription received for pharmacist review");
+    }
+
+    function submitPharm(e) {
+      e.preventDefault();
+      const name = document.getElementById("pharmName").value.trim();
+      const msg = document.getElementById("pharmMsg").value.trim();
+      const text = encodeURIComponent(`Hello Pharmacist, my name is ${name}.
+
+Question: ${msg}`);
+      window.open(`https://wa.me/2349019569561?text=${text}`, "_blank");
+      e.target.reset();
+      closeModal("pharmModal");
+    }
+
+    function addNewProduct(e) {
+      e.preventDefault();
+      const name = document.getElementById("newName").value.trim();
+      const generic = document.getElementById("newGeneric").value.trim();
+      const cat = document.getElementById("newCat").value;
+      const type = document.getElementById("newType").value;
+      const price = Number(document.getElementById("newPrice").value);
+      const file = document.getElementById("newPhoto").files[0];
+
+      const save = (img) => {
+        PRODUCTS.unshift({ id: Date.now(), name, generic, cat, type, price, stock: "In Stock", desc: "Added product.", img });
+        document.querySelector('[data-type="ALL"]').textContent = `All (${PRODUCTS.length})`;
+        renderProducts();
+        e.target.reset();
+        closeModal("adminModal");
+        toast(`Added ${name}`);
+      };
+
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = () => save(reader.result);
+        reader.readAsDataURL(file);
+      } else {
+        save(makeCleanPack(name, generic, cat));
+      }
+    }
+
+    function exportCatalogueJSON() {
+      const clean = PRODUCTS.map(({ img, ...rest }) => rest);
+      const blob = new Blob([JSON.stringify(clean, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "medcare-benin-products.json";
+      a.click();
+      URL.revokeObjectURL(url);
+      toast("Exported medcare-benin-products.json");
+    }
+
+    function openModal(id) {
+      if (id === "cartModal") renderCart();
+      document.getElementById(id).classList.add("open");
+    }
+    function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+    function bgClose(e, id) { if (e.target.id === id) closeModal(id); }
+
+    document.getElementById("searchInput").addEventListener("input", renderProducts);
+
+    renderCategoryGrid();
+    renderProducts();
   </script>
 </body>
 </html>
