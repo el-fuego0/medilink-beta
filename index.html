@@ -3,746 +3,769 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MedCare Benin — Online Pharmacy &amp; Pharmacist Care</title>
+  <title>MedCare Nigeria — Online Pharmacy &amp; Pharmacist Care</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --primary: #0d9488;
-      --primary-hover: #0f766e;
-      --primary-soft: #f0fdfa;
-      --bg: #ffffff;
-      --surface: #f8fafc;
-      --text: #111827;
-      --text-muted: #6b7280;
-      --border: #e5e7eb;
-      --stock-green: #16a34a;
-      --stock-amber: #d97706;
-      --rx-bg: #fef3c7;
-      --rx-text: #92400e;
-      --radius: 12px;
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --primary-light: #f0fdfa;
+      --accent: #0284c7;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --otc-bg: #dcfce7;
+      --otc-text: #166534;
+      --pom-bg: #fef3c7;
+      --pom-text: #92400e;
+      --danger: #dc2626;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 20px 35px -10px rgba(15, 23, 42, 0.18);
+      --radius: 14px;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.45;
+      line-height: 1.5;
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Ultra-clean Top Utility Bar */
-    .utility-bar {
-      background: #f9fafb;
-      border-bottom: 1px solid var(--border);
-      font-size: 0.76rem;
-      color: var(--text-muted);
-      padding: 6px 20px;
-    }
-    .utility-inner {
-      max-width: 1240px;
-      margin: 0 auto;
+    /* Top Regulatory / Promo Strip */
+    .top-bar {
+      background: #0f172a;
+      color: #f8fafc;
+      font-size: 0.78rem;
+      padding: 8px 16px;
+      text-align: center;
       display: flex;
-      justify-content: space-between;
+      justify-content: center;
       align-items: center;
-      gap: 12px;
+      gap: 16px;
+      flex-wrap: wrap;
     }
-    .utility-links { display: flex; gap: 16px; align-items: center; }
-    .utility-links button, .utility-links a {
-      background: none;
-      border: none;
-      color: var(--text-muted);
-      font-size: 0.76rem;
-      font-family: inherit;
-      cursor: pointer;
-      text-decoration: none;
+    .top-bar span.badge {
+      background: rgba(20, 184, 166, 0.2);
+      color: #5eead4;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 600;
     }
-    .utility-links button:hover, .utility-links a:hover { color: var(--primary); }
 
-    /* Minimal Sticky Header */
+    /* Sticky Header */
     header {
       position: sticky;
       top: 0;
       z-index: 40;
-      background: #ffffff;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
     }
-    .header-inner {
-      max-width: 1240px;
+    .nav-container {
+      max-width: 1280px;
       margin: 0 auto;
       padding: 12px 20px;
       display: flex;
       align-items: center;
+      gap: 16px;
       justify-content: space-between;
-      gap: 20px;
     }
-    .logo {
+    .brand {
       display: flex;
       align-items: center;
-      gap: 9px;
+      gap: 10px;
       text-decoration: none;
       color: var(--text);
       flex-shrink: 0;
     }
-    .logo-mark {
-      width: 34px;
-      height: 34px;
-      border-radius: 9px;
-      background: var(--primary);
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--primary), #14b8a6);
       color: #fff;
       display: grid;
       place-items: center;
-      font-weight: 700;
-      font-size: 1.15rem;
+      font-weight: 800;
+      font-size: 1.2rem;
     }
-    .logo-name {
-      font-weight: 700;
-      font-size: 1.08rem;
-      letter-spacing: -0.02em;
-    }
+    .brand-text strong { font-size: 1.15rem; display: block; line-height: 1.1; }
+    .brand-text small { font-size: 0.72rem; color: var(--muted); font-weight: 500; }
 
-    .search-box {
+    .search-wrap {
       flex: 1;
-      max-width: 520px;
+      max-width: 540px;
       position: relative;
     }
-    .search-box input {
+    .search-wrap input {
       width: 100%;
-      height: 40px;
-      padding: 0 16px 0 38px;
+      padding: 11px 16px 11px 42px;
       border-radius: 999px;
-      border: 1px solid var(--border);
-      background: #f9fafb;
+      border: 1.5px solid var(--border);
+      background: #f1f5f9;
       font-family: inherit;
-      font-size: 0.875rem;
-      color: var(--text);
+      font-size: 0.9rem;
       outline: none;
-      transition: border-color 0.15s, background 0.15s;
+      transition: all 0.2s;
     }
-    .search-box input:focus {
+    .search-wrap input:focus {
       background: #fff;
       border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.12);
     }
-    .search-box svg {
+    .search-icon {
       position: absolute;
-      left: 13px;
+      left: 15px;
       top: 50%;
       transform: translateY(-50%);
-      color: var(--text-muted);
+      color: var(--muted);
       pointer-events: none;
     }
 
-    .header-actions {
+    .nav-actions {
       display: flex;
       align-items: center;
       gap: 10px;
       flex-shrink: 0;
     }
     .btn {
-      height: 38px;
-      padding: 0 14px;
-      border-radius: 8px;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 16px;
       font-family: inherit;
-      font-size: 0.84rem;
       font-weight: 600;
+      font-size: 0.86rem;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      border: 1px solid transparent;
-      transition: all 0.15s;
-      text-decoration: none;
+      gap: 7px;
+      transition: all 0.18s;
     }
     .btn-primary { background: var(--primary); color: #fff; }
-    .btn-primary:hover { background: var(--primary-hover); }
-    .btn-ghost { background: #fff; color: var(--text); border-color: var(--border); }
-    .btn-ghost:hover { border-color: #d1d5db; background: #f9fafb; }
-    .btn-tint { background: var(--primary-soft); color: var(--primary-hover); }
-    .btn-tint:hover { background: #ccfbf1; }
+    .btn-primary:hover { background: var(--primary-dark); transform: translateY(-1px); }
+    .btn-outline { background: #fff; color: var(--text); border: 1.5px solid var(--border); }
+    .btn-outline:hover { border-color: var(--primary); color: var(--primary); background: var(--primary-light); }
+    .btn-soft { background: var(--primary-light); color: var(--primary-dark); }
+    .btn-soft:hover { background: #ccfbf1; }
 
-    .cart-pill {
-      background: var(--primary);
+    .cart-badge {
+      background: #ef4444;
       color: #fff;
       font-size: 0.72rem;
       font-weight: 700;
-      padding: 1px 6px;
+      padding: 1px 7px;
       border-radius: 999px;
     }
 
-    /* Compact Hero Banner (mymedicines-inspired airy banner) */
-    .container {
-      max-width: 1240px;
-      margin: 0 auto;
+    /* Hero Banner */
+    .hero {
+      max-width: 1280px;
+      margin: 22px auto 0;
       padding: 0 20px;
     }
-    .hero-banner {
-      margin-top: 20px;
-      background: linear-gradient(105deg, #f0fdfa 0%, #e0f2fe 100%);
-      border: 1px solid #ccfbf1;
-      border-radius: 16px;
-      padding: 28px 32px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
+    .hero-card {
+      background: linear-gradient(125deg, #0f766e 0%, #115e59 55%, #0f172a 100%);
+      border-radius: 20px;
+      padding: 34px 36px;
+      color: #fff;
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
       gap: 24px;
-      flex-wrap: wrap;
-    }
-    .hero-copy { max-width: 560px; }
-    .hero-tag {
-      font-size: 0.75rem;
-      font-weight: 600;
-      color: var(--primary-hover);
-      margin-bottom: 6px;
-      display: inline-block;
-    }
-    .hero-copy h1 {
-      font-size: clamp(1.45rem, 2.5vw, 1.95rem);
-      font-weight: 700;
-      letter-spacing: -0.025em;
-      color: var(--text);
-      margin-bottom: 8px;
-    }
-    .hero-copy p {
-      font-size: 0.9rem;
-      color: var(--text-muted);
-      margin-bottom: 18px;
-    }
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-    .hero-visual {
-      display: flex;
-      gap: 12px;
       align-items: center;
+      box-shadow: var(--shadow-md);
+      position: relative;
+      overflow: hidden;
     }
-    .mini-stat {
-      background: #ffffff;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px 16px;
-      min-width: 145px;
-      cursor: pointer;
-      transition: border-color 0.15s;
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.14);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      margin-bottom: 12px;
     }
-    .mini-stat:hover { border-color: var(--primary); }
-    .mini-stat strong { display: block; font-size: 0.92rem; color: var(--text); }
-    .mini-stat span { font-size: 0.76rem; color: var(--text-muted); }
+    .hero h1 {
+      font-size: clamp(1.6rem, 3vw, 2.3rem);
+      font-weight: 800;
+      line-height: 1.18;
+      margin-bottom: 10px;
+      letter-spacing: -0.02em;
+    }
+    .hero p {
+      color: #cbd5e1;
+      font-size: 0.95rem;
+      max-width: 540px;
+      margin-bottom: 20px;
+    }
+    .hero-ctas { display: flex; flex-wrap: wrap; gap: 10px; }
+    .hero-ctas .btn-white { background: #fff; color: var(--primary-dark); }
+    .hero-ctas .btn-white:hover { background: #f0fdfa; }
+    .hero-ctas .btn-glass {
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+    .hero-ctas .btn-glass:hover { background: rgba(255, 255, 255, 0.22); }
 
-    /* Section Headings */
-    .section { margin-top: 32px; }
-    .section-head {
+    .hero-quick-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .quick-tile {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 14px;
+      padding: 15px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .quick-tile:hover { background: rgba(255, 255, 255, 0.18); transform: translateY(-2px); }
+    .quick-tile strong { display: block; font-size: 0.92rem; margin-bottom: 3px; }
+    .quick-tile span { font-size: 0.78rem; color: #cbd5e1; }
+
+    /* Main Layout */
+    main {
+      max-width: 1280px;
+      margin: 24px auto 60px;
+      padding: 0 20px;
+    }
+
+    /* Filter Bar */
+    .filter-section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow-sm);
+    }
+    .filter-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .type-tabs {
+      display: inline-flex;
+      background: #f1f5f9;
+      padding: 4px;
+      border-radius: 10px;
+      gap: 4px;
+    }
+    .type-tab {
+      border: none;
+      background: transparent;
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .type-tab.active {
+      background: #fff;
+      color: var(--text);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .cat-pills {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: thin;
+    }
+    .cat-pill {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .cat-pill:hover { border-color: var(--primary); color: var(--primary); }
+    .cat-pill.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    /* Product Grid */
+    .results-meta {
       display: flex;
       justify-content: space-between;
       align-items: center;
       margin-bottom: 14px;
+      font-size: 0.88rem;
+      color: var(--muted);
     }
-    .section-head h2 {
-      font-size: 1.12rem;
-      font-weight: 700;
-      letter-spacing: -0.015em;
-    }
-    .see-all {
-      background: none;
-      border: none;
-      color: var(--primary);
-      font-size: 0.84rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .see-all:hover { text-decoration: underline; }
-
-    /* Top Categories Icon Row */
-    .cat-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(124px, 1fr));
-      gap: 10px;
-    }
-    .cat-tile {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px 10px;
-      text-align: center;
-      cursor: pointer;
-      transition: all 0.15s;
-    }
-    .cat-tile:hover, .cat-tile.active {
-      background: var(--primary-soft);
-      border-color: var(--primary);
-    }
-    .cat-icon {
-      font-size: 1.35rem;
-      margin-bottom: 6px;
-      display: block;
-    }
-    .cat-tile span {
-      font-size: 0.79rem;
-      font-weight: 600;
-      color: var(--text);
-      display: block;
-    }
-
-    /* Filter Strip */
-    .toolbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      padding: 12px 0;
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 18px;
-    }
-    .seg-control {
-      display: inline-flex;
-      background: #f3f4f6;
-      padding: 3px;
-      border-radius: 8px;
-    }
-    .seg-btn {
-      border: none;
-      background: transparent;
-      padding: 6px 12px;
-      border-radius: 6px;
-      font-family: inherit;
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: var(--text-muted);
-      cursor: pointer;
-    }
-    .seg-btn.active {
-      background: #fff;
-      color: var(--text);
-      box-shadow: 0 1px 2px rgba(0,0,0,0.06);
-    }
-
-    /* Clean E-Commerce Product Cards (Light, Compact, Uncluttered) */
     .product-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(215px, 1fr));
-      gap: 16px;
+      grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
+      gap: 18px;
     }
-    .p-card {
-      background: #ffffff;
+    .product-card {
+      background: var(--card);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 12px;
+      overflow: hidden;
       display: flex;
       flex-direction: column;
-      transition: box-shadow 0.18s, border-color 0.18s;
+      transition: all 0.2s;
+      box-shadow: var(--shadow-sm);
     }
-    .p-card:hover {
-      border-color: #d1d5db;
-      box-shadow: 0 8px 20px -6px rgba(0, 0, 0, 0.08);
+    .product-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+      border-color: #cbd5e1;
     }
-    .p-thumb {
+    .card-img-box {
       position: relative;
-      height: 140px;
-      background: #f9fafb;
-      border-radius: 9px;
+      height: 168px;
+      background: #f1f5f9;
       overflow: hidden;
-      margin-bottom: 10px;
       cursor: pointer;
-      display: grid;
-      place-items: center;
     }
-    .p-thumb img {
+    .card-img-box img {
       width: 100%;
       height: 100%;
       object-fit: cover;
+      transition: transform 0.3s;
     }
-    .rx-chip {
+    .product-card:hover .card-img-box img { transform: scale(1.04); }
+
+    .badge-row {
       position: absolute;
-      top: 8px;
-      left: 8px;
-      background: var(--rx-bg);
-      color: var(--rx-text);
-      font-size: 0.68rem;
-      font-weight: 600;
-      padding: 2px 7px;
-      border-radius: 6px;
-    }
-    .p-title {
-      font-size: 0.88rem;
-      font-weight: 600;
-      color: var(--text);
-      margin-bottom: 3px;
-      cursor: pointer;
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-      min-height: 2.5em;
-    }
-    .p-title:hover { color: var(--primary); }
-    .p-sub {
-      font-size: 0.75rem;
-      color: var(--text-muted);
-      margin-bottom: 8px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .p-price-row {
+      top: 10px;
+      left: 10px;
+      right: 10px;
       display: flex;
-      align-items: center;
       justify-content: space-between;
-      margin-bottom: 10px;
+      gap: 6px;
+      pointer-events: none;
     }
-    .p-price {
-      font-size: 1rem;
+    .pill-badge {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      letter-spacing: 0.02em;
+    }
+    .badge-otc { background: var(--otc-bg); color: var(--otc-text); }
+    .badge-pom { background: var(--pom-bg); color: var(--pom-text); }
+    .badge-stock { background: rgba(15, 23, 42, 0.78); color: #fff; }
+    .badge-low { background: #fee2e2; color: #b91c1c; }
+
+    .card-body {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .card-cat {
+      font-size: 0.73rem;
+      font-weight: 600;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      margin-bottom: 4px;
+    }
+    .card-title {
+      font-size: 0.96rem;
       font-weight: 700;
       color: var(--text);
-    }
-    .p-stock {
-      font-size: 0.72rem;
-      font-weight: 600;
-      color: var(--stock-green);
-    }
-    .p-stock.low { color: var(--stock-amber); }
-
-    .add-btn {
-      width: 100%;
-      height: 35px;
-      border-radius: 8px;
-      border: 1px solid var(--primary);
-      background: #ffffff;
-      color: var(--primary);
-      font-family: inherit;
-      font-size: 0.82rem;
-      font-weight: 600;
+      margin-bottom: 4px;
       cursor: pointer;
-      transition: all 0.15s;
-      margin-top: auto;
     }
-    .add-btn:hover {
-      background: var(--primary);
-      color: #ffffff;
+    .card-title:hover { color: var(--primary); }
+    .card-generic {
+      font-size: 0.79rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+      flex: 1;
     }
-
-    /* Clean Light Footer */
-    footer {
-      margin-top: 56px;
-      background: #f9fafb;
-      border-top: 1px solid var(--border);
-      padding: 32px 20px;
-      font-size: 0.82rem;
-      color: var(--text-muted);
-    }
-    .footer-inner {
-      max-width: 1240px;
-      margin: 0 auto;
+    .card-footer {
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      flex-wrap: wrap;
-      gap: 16px;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px solid #f1f5f9;
+    }
+    .price {
+      font-size: 1.06rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .price small {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 500;
+      color: var(--muted);
     }
 
-    /* Modals */
-    .modal-bg {
+    /* Centered Modals */
+    .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(17, 24, 39, 0.45);
-      backdrop-filter: blur(2px);
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(4px);
       display: none;
       place-items: center;
       padding: 16px;
       z-index: 100;
     }
-    .modal-bg.open { display: grid; }
-    .modal-card {
+    .modal-backdrop.open { display: grid; }
+    .modal-box {
       background: #fff;
       width: 100%;
-      max-width: 460px;
-      max-height: 88vh;
+      max-width: 520px;
+      max-height: 90vh;
       overflow-y: auto;
-      border-radius: 14px;
-      padding: 22px;
-      box-shadow: 0 20px 35px -10px rgba(0,0,0,0.18);
+      border-radius: 18px;
+      padding: 24px;
+      box-shadow: var(--shadow-lg);
+      animation: popIn 0.18s ease-out;
     }
-    .modal-top {
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    .modal-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 14px;
-      padding-bottom: 10px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
       border-bottom: 1px solid var(--border);
     }
-    .icon-x {
-      background: #f3f4f6;
+    .close-btn {
+      background: #f1f5f9;
       border: none;
-      width: 28px;
-      height: 28px;
+      width: 32px;
+      height: 32px;
       border-radius: 50%;
+      font-size: 1.1rem;
       cursor: pointer;
-      font-size: 0.95rem;
     }
-    .field { margin-bottom: 12px; }
-    .field label { display: block; font-size: 0.8rem; font-weight: 600; margin-bottom: 4px; }
-    .field input, .field select, .field textarea {
+    .form-group { margin-bottom: 14px; }
+    .form-group label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 5px;
+    }
+    .form-group input, .form-group select, .form-group textarea {
       width: 100%;
-      padding: 9px 11px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
+      padding: 10px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
       font-family: inherit;
-      font-size: 0.86rem;
+      font-size: 0.88rem;
+    }
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .qty-ctrl {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #f1f5f9;
+      padding: 4px 8px;
+      border-radius: 8px;
+    }
+    .qty-ctrl button {
+      border: none;
+      background: #fff;
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      font-weight: 700;
+      cursor: pointer;
     }
 
+    /* Footer */
+    footer {
+      background: #0f172a;
+      color: #cbd5e1;
+      padding: 36px 20px;
+      font-size: 0.84rem;
+    }
+    .footer-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
     .toast {
       position: fixed;
-      bottom: 20px;
-      right: 20px;
-      background: #111827;
+      bottom: 22px;
+      right: 22px;
+      background: #0f172a;
       color: #fff;
-      padding: 10px 16px;
-      border-radius: 9px;
-      font-size: 0.83rem;
-      font-weight: 500;
-      transform: translateY(130%);
-      transition: transform 0.2s ease;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-lg);
+      transform: translateY(120%);
+      transition: transform 0.25s ease;
       z-index: 200;
     }
     .toast.show { transform: translateY(0); }
 
-    @media (max-width: 768px) {
-      .header-inner { flex-wrap: wrap; }
-      .search-box { order: 3; flex-basis: 100%; max-width: 100%; }
-      .hero-banner { padding: 20px; }
-      .product-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    @media (max-width: 820px) {
+      .hero-card { grid-template-columns: 1fr; padding: 24px; }
+      .nav-container { flex-wrap: wrap; }
+      .search-wrap { order: 3; max-width: 100%; flex-basis: 100%; }
     }
   </style>
 </head>
 <body>
 
-  <!-- Minimal Utility Strip -->
-  <div class="utility-bar">
-    <div class="utility-inner">
-      <span>Benin City &amp; Edo State Delivery • NAFDAC-Verified Stock</span>
-      <div class="utility-links">
-        <button onclick="openModal('adminModal')">+ Add Photo / Product</button>
-        <button onclick="exportCatalogueJSON()">Export JSON</button>
-        <a href="https://wa.me/2349019569561" target="_blank">Support: +234 901 956 9561</a>
-      </div>
-    </div>
+  <div class="top-bar">
+    <span class="badge">PCN-Compliant Care Model</span>
+    <span>NAFDAC-Registered Medicines • Valid Prescription Required for POM Items • Nationwide Cold-Chain &amp; Express Delivery</span>
   </div>
 
-  <!-- Clean Single-Row Header -->
   <header>
-    <div class="header-inner">
-      <a href="#" class="logo">
-        <div class="logo-mark">+</div>
-        <span class="logo-name">MedCare Benin</span>
+    <div class="nav-container">
+      <a href="#" class="brand">
+        <div class="brand-icon">+</div>
+        <div class="brand-text">
+          <strong>MedCare NG</strong>
+          <small>Licensed Online Pharmacy</small>
+        </div>
       </a>
 
-      <div class="search-box">
-        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-        <input type="text" id="searchInput" placeholder="Search medicines, brands, or active ingredients..." />
+      <div class="search-wrap">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="Search brand, generic name (e.g. Coartem, Augmentin, Amlodipine)..." />
       </div>
 
-      <div class="header-actions">
-        <button class="btn btn-ghost" onclick="openModal('rxModal')">Upload Prescription</button>
-        <button class="btn btn-tint" onclick="openModal('pharmModal')">Ask a Pharmacist</button>
+      <div class="nav-actions">
+        <button class="btn btn-outline" onclick="openModal('rxModal')">📄 Upload Rx</button>
+        <button class="btn btn-soft" onclick="openModal('pharmModal')">🩺 Ask Pharmacist</button>
         <button class="btn btn-primary" onclick="openModal('cartModal')">
-          Cart <span class="cart-pill" id="cartCount">0</span>
+          🛒 Cart <span class="cart-badge" id="cartCount">0</span>
         </button>
       </div>
     </div>
   </header>
 
-  <main class="container">
-    <!-- Light, Airy Action-First Hero -->
-    <section class="hero-banner">
-      <div class="hero-copy">
-        <span class="hero-tag">Licensed Online Pharmacy • Benin City</span>
-        <h1>Health Essentials, just a tap away.</h1>
-        <p>Order verified OTC and prescription medicines with transparent Naira pricing, pharmacist review, and fast doorstep delivery across Benin City &amp; Edo State.</p>
-        <div class="hero-actions">
-          <button class="btn btn-primary" onclick="document.getElementById('catalogueAnchor').scrollIntoView({behavior:'smooth'})">Shop Meds</button>
-          <button class="btn btn-ghost" onclick="openModal('rxModal')">Add Your Prescription</button>
-          <button class="btn btn-ghost" onclick="openModal('pharmModal')">Ask a Pharmacist</button>
+  <section class="hero">
+    <div class="hero-card">
+      <div>
+        <div class="hero-pill">🇳🇬 50-Item Nigerian OTC &amp; POM Test Catalogue</div>
+        <h1>Genuine Medicines &amp; Pharmacist Care, Delivered Fast.</h1>
+        <p>Browse verified Over-The-Counter essentials and Prescription-Only Medicines with transparent Naira pricing, pharmacist verification, and instant photo/catalogue testing.</p>
+        <div class="hero-ctas">
+          <button class="btn btn-white" onclick="document.getElementById('catalogueSection').scrollIntoView({behavior:'smooth'})">Shop 50 Medicines</button>
+          <button class="btn btn-glass" onclick="openModal('rxModal')">Upload Prescription</button>
+          <button class="btn btn-glass" onclick="openModal('adminModal')">+ Test Upload Photo / Price</button>
         </div>
       </div>
 
-      <div class="hero-visual">
-        <div class="mini-stat" onclick="setTypeFilter('OTC')">
-          <strong>28 OTC Items</strong>
-          <span>Instant dispatch</span>
+      <div class="hero-quick-grid">
+        <div class="quick-tile" onclick="setTypeFilter('OTC')">
+          <strong>🟢 28 OTC Essentials</strong>
+          <span>Pain relief, antimalarials, vitamins, cough &amp; first aid</span>
         </div>
-        <div class="mini-stat" onclick="setTypeFilter('POM')">
-          <strong>22 Rx Meds</strong>
-          <span>Pharmacist verified</span>
+        <div class="quick-tile" onclick="setTypeFilter('POM')">
+          <strong>🟡 22 Prescription (POM)</strong>
+          <span>Antibiotics, antihypertensives, antidiabetics &amp; inhalers</span>
+        </div>
+        <div class="quick-tile" onclick="openModal('pharmModal')">
+          <strong>👨‍⚕️ Superintendent Review</strong>
+          <span>Every POM order verified by a licensed pharmacist</span>
+        </div>
+        <div class="quick-tile" onclick="exportCatalogueJSON()">
+          <strong>📦 Export JSON Feed</strong>
+          <span>Download updated product list &amp; prices anytime</span>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- Top Categories Grid -->
-    <section class="section">
-      <div class="section-head">
-        <h2>Top Categories</h2>
-        <button class="see-all" onclick="setCategory('All')">See all</button>
-      </div>
-      <div class="cat-grid" id="categoryGrid"></div>
-    </section>
-
-    <!-- Catalogue Grid -->
-    <section class="section" id="catalogueAnchor">
-      <div class="toolbar">
-        <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
-          <h2 style="font-size:1.12rem; font-weight:700;" id="sectionTitle">All Medicines</h2>
-          <div class="seg-control">
-            <button class="seg-btn active" data-type="ALL" onclick="setTypeFilter('ALL')">All (50)</button>
-            <button class="seg-btn" data-type="OTC" onclick="setTypeFilter('OTC')">OTC</button>
-            <button class="seg-btn" data-type="POM" onclick="setTypeFilter('POM')">Requires Rx</button>
-          </div>
+  <main id="catalogueSection">
+    <div class="filter-section">
+      <div class="filter-top">
+        <div class="type-tabs" id="typeTabs">
+          <button class="type-tab active" data-type="ALL" onclick="setTypeFilter('ALL')">All Items (50)</button>
+          <button class="type-tab" data-type="OTC" onclick="setTypeFilter('OTC')">OTC Only</button>
+          <button class="type-tab" data-type="POM" onclick="setTypeFilter('POM')">Prescription (POM)</button>
         </div>
 
-        <div style="display:flex; align-items:center; gap:10px;">
-          <span id="resultsCount" style="font-size:0.8rem; color:var(--text-muted);">50 items</span>
-          <select id="sortSelect" onchange="renderProducts()" style="height:34px; padding:0 10px; border-radius:8px; border:1px solid var(--border); font-family:inherit; font-size:0.8rem; background:#fff;">
-            <option value="default">Featured</option>
+        <div style="display:flex; gap:8px; align-items:center;">
+          <select id="sortSelect" onchange="renderProducts()" style="padding:8px 12px; border-radius:9px; border:1px solid var(--border); font-family:inherit; font-size:0.83rem;">
+            <option value="default">Sort: Featured</option>
             <option value="price-asc">Price: Low to High</option>
             <option value="price-desc">Price: High to Low</option>
-            <option value="name">Name: A–Z</option>
+            <option value="name">Name: A – Z</option>
           </select>
         </div>
       </div>
 
-      <div class="product-grid" id="productGrid"></div>
-    </section>
+      <div class="cat-pills" id="categoryPills"></div>
+    </div>
+
+    <div class="results-meta">
+      <span id="resultsCount">Showing 50 medicines</span>
+      <span>Click any product card for dosage info &amp; quick photo test</span>
+    </div>
+
+    <div class="product-grid" id="productGrid"></div>
   </main>
 
   <footer>
     <div class="footer-inner">
       <div>
-        <strong style="color:var(--text);">MedCare Benin Online Pharmacy</strong> • Benin City, Edo State • +234 901 956 9561
+        <strong style="color:#fff; font-size:1rem;">MedCare Nigeria E-Pharmacy</strong>
+        <p style="margin-top:6px; max-width:520px;">Structured for PCN Electronic Pharmacy standards: Superintendent Pharmacist oversight, NAFDAC-verified stock, NDPC data privacy, and mandatory prescription verification for POM items.</p>
       </div>
-      <div style="display:flex; gap:12px;">
-        <button class="btn btn-ghost" onclick="openModal('adminModal')">+ Test Upload Real Photo</button>
+      <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+        <button class="btn btn-outline" onclick="openModal('adminModal')">+ Add Product / Real Photo</button>
         <button class="btn btn-primary" onclick="exportCatalogueJSON()">Download products.json</button>
       </div>
     </div>
   </footer>
 
-  <!-- Product Quick View & Photo Swap Modal -->
-  <div class="modal-bg" id="detailModal" onclick="bgClose(event, 'detailModal')">
-    <div class="modal-card" id="detailBody"></div>
+  <!-- Product Detail Modal -->
+  <div class="modal-backdrop" id="detailModal" onclick="closeOnBackdrop(event, 'detailModal')">
+    <div class="modal-box" id="detailContent"></div>
   </div>
 
   <!-- Cart Modal -->
-  <div class="modal-bg" id="cartModal" onclick="bgClose(event, 'cartModal')">
-    <div class="modal-card">
-      <div class="modal-top">
-        <strong>Your Cart</strong>
-        <button class="icon-x" onclick="closeModal('cartModal')">✕</button>
+  <div class="modal-backdrop" id="cartModal" onclick="closeOnBackdrop(event, 'cartModal')">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>Your Pharmacy Cart</h3>
+        <button class="close-btn" onclick="closeModal('cartModal')">✕</button>
       </div>
-      <div id="cartList"></div>
-      <div id="cartFooter" style="margin-top:14px;"></div>
+      <div id="cartItemsContainer"></div>
+      <div id="cartSummary" style="margin-top:16px;"></div>
     </div>
   </div>
 
   <!-- Upload Prescription Modal -->
-  <div class="modal-bg" id="rxModal" onclick="bgClose(event, 'rxModal')">
-    <div class="modal-card">
-      <div class="modal-top">
-        <strong>Upload Prescription</strong>
-        <button class="icon-x" onclick="closeModal('rxModal')">✕</button>
+  <div class="modal-backdrop" id="rxModal" onclick="closeOnBackdrop(event, 'rxModal')">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>Upload Doctor's Prescription</h3>
+        <button class="close-btn" onclick="closeModal('rxModal')">✕</button>
       </div>
-      <form onsubmit="submitRx(event)">
-        <div class="field">
-          <label>Patient Name</label>
-          <input type="text" required placeholder="Full name" />
+      <form onsubmit="handleRxSubmit(event)">
+        <div class="form-group">
+          <label>Patient Full Name</label>
+          <input type="text" required placeholder="e.g. Chinedu Okafor" />
         </div>
-        <div class="field">
-          <label>WhatsApp / Phone Number</label>
-          <input type="tel" required placeholder="e.g. 0901 956 9561" />
+        <div class="form-group">
+          <label>Phone / WhatsApp Number</label>
+          <input type="tel" required placeholder="e.g. 0803 123 4567" />
         </div>
-        <div class="field">
-          <label>Prescription Photo or PDF</label>
+        <div class="form-group">
+          <label>Upload Prescription Image or PDF</label>
           <input type="file" accept="image/*,.pdf" required />
         </div>
-        <div class="field">
-          <label>Delivery Address (Benin City / Edo State)</label>
-          <textarea rows="2" placeholder="Street, area (e.g. GRA, Ugbowo, Sapele Road, Ekenwan)..."></textarea>
+        <div class="form-group">
+          <label>Notes for Superintendent Pharmacist</label>
+          <textarea rows="3" placeholder="Allergies, delivery city (e.g. Benin City, Lagos, Abuja), or specific brand preference..."></textarea>
         </div>
-        <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center;">Send Prescription to Pharmacist</button>
+        <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center;">Submit for Pharmacist Verification</button>
       </form>
     </div>
   </div>
 
   <!-- Ask a Pharmacist Modal -->
-  <div class="modal-bg" id="pharmModal" onclick="bgClose(event, 'pharmModal')">
-    <div class="modal-card">
-      <div class="modal-top">
-        <strong>Ask a Pharmacist</strong>
-        <button class="icon-x" onclick="closeModal('pharmModal')">✕</button>
+  <div class="modal-backdrop" id="pharmModal" onclick="closeOnBackdrop(event, 'pharmModal')">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>Ask a Licensed Pharmacist</h3>
+        <button class="close-btn" onclick="closeModal('pharmModal')">✕</button>
       </div>
-      <form onsubmit="submitPharm(event)">
-        <div class="field">
+      <form onsubmit="handlePharmSubmit(event)">
+        <div class="form-group">
           <label>Your Name</label>
-          <input type="text" id="pharmName" required placeholder="Enter your name" />
+          <input type="text" required placeholder="Enter your name" />
         </div>
-        <div class="field">
-          <label>How can our Superintendent Pharmacist help?</label>
-          <textarea rows="3" id="pharmMsg" required placeholder="Ask about dosage, drug interactions, or medicine availability..."></textarea>
+        <div class="form-group">
+          <label>Medication or Symptom Question</label>
+          <textarea rows="4" required placeholder="Ask about drug interactions, dosage timing, side effects, or OTC options..."></textarea>
         </div>
-        <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center;">Chat on WhatsApp (+234 901 956 9561)</button>
+        <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center;">Send Consultation Request</button>
       </form>
     </div>
   </div>
 
-  <!-- Add Product / Real Photo Test Modal -->
-  <div class="modal-bg" id="adminModal" onclick="bgClose(event, 'adminModal')">
-    <div class="modal-card">
-      <div class="modal-top">
-        <strong>Upload Real Product Photo &amp; Price</strong>
-        <button class="icon-x" onclick="closeModal('adminModal')">✕</button>
+  <!-- Test Product / Real Photo Uploader Modal -->
+  <div class="modal-backdrop" id="adminModal" onclick="closeOnBackdrop(event, 'adminModal')">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>Test Real Photo &amp; Product Upload</h3>
+        <button class="close-btn" onclick="closeModal('adminModal')">✕</button>
       </div>
-      <form onsubmit="addNewProduct(event)">
-        <div class="field">
+      <form onsubmit="handleAddProduct(event)">
+        <div class="form-group">
           <label>Product Name &amp; Pack Size</label>
           <input type="text" id="newName" required placeholder="e.g. Coartem 80/480mg (6 Tabs)" />
         </div>
-        <div class="field">
-          <label>Active Ingredient</label>
+        <div class="form-group">
+          <label>Active Ingredient / Generic</label>
           <input type="text" id="newGeneric" required placeholder="e.g. Artemether 80mg / Lumefantrine 480mg" />
         </div>
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
-          <div class="field">
+          <div class="form-group">
             <label>Category</label>
             <select id="newCat">
-              <option>Pain Relief</option>
+              <option>Pain &amp; Fever</option>
               <option>Antimalarials</option>
               <option>Antibiotics</option>
-              <option>Antihypertensive</option>
+              <option>Antihypertensives</option>
               <option>Antidiabetics</option>
-              <option>Cough &amp; Cold</option>
+              <option>Cough, Cold &amp; Allergy</option>
               <option>Digestive &amp; Ulcer</option>
-              <option>Supplements</option>
-              <option>Inhalers &amp; Care</option>
+              <option>Vitamins &amp; Supplements</option>
+              <option>Respiratory &amp; Inhalers</option>
             </select>
           </div>
-          <div class="field">
-            <label>Dispensing Type</label>
+          <div class="form-group">
+            <label>Dispensing Class</label>
             <select id="newType">
-              <option value="OTC">OTC</option>
-              <option value="POM">Requires Prescription</option>
+              <option value="OTC">OTC (Over-The-Counter)</option>
+              <option value="POM">POM (Prescription Only)</option>
             </select>
           </div>
         </div>
-        <div class="field">
-          <label>Price (₦)</label>
-          <input type="number" id="newPrice" required min="50" placeholder="4800" />
+        <div class="form-group">
+          <label>Price (₦ Naira)</label>
+          <input type="number" id="newPrice" required min="50" placeholder="e.g. 4800" />
         </div>
-        <div class="field">
-          <label>Product Photo (JPG / PNG / WebP)</label>
-          <input type="file" id="newPhoto" accept="image/*" />
+        <div class="form-group">
+          <label>Upload Real Product Photo (JPG/PNG/WebP)</label>
+          <input type="file" id="newPhotoFile" accept="image/*" />
         </div>
-        <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center;">Save to Storefront</button>
+        <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center;">Add to Live Test Catalogue</button>
       </form>
     </div>
   </div>
@@ -750,126 +773,140 @@
   <div class="toast" id="toast"></div>
 
   <script>
-    const CAT_META = {
-      "Pain Relief": { icon: "💊", bg: "#f0fdfa", fg: "#0f766e" },
-      "Antimalarials": { icon: "🦟", bg: "#fffbeb", fg: "#b45309" },
-      "Antibiotics": { icon: "🧬", bg: "#eff6ff", fg: "#1d4ed8" },
-      "Antihypertensive": { icon: "❤️", bg: "#fff1f2", fg: "#be123c" },
-      "Antidiabetics": { icon: "🩸", bg: "#eef2ff", fg: "#4338ca" },
-      "Cough & Cold": { icon: "🤧", bg: "#f0f9ff", fg: "#0369a1" },
-      "Digestive & Ulcer": { icon: "🌿", bg: "#ecfdf5", fg: "#047857" },
-      "Supplements": { icon: "✨", bg: "#f5f3ff", fg: "#6d28d9" },
-      "Inhalers & Care": { icon: "🫁", bg: "#ecfeff", fg: "#0e7490" }
-    };
-
-    // Clean, minimal studio-style pack thumbnail until real photos are uploaded
-    function makeCleanPack(name, sub, cat) {
-      const m = CAT_META[cat] || { bg: "#f3f4f6", fg: "#0d9488" };
-      const title = name.split("(")[0].trim().slice(0, 22);
-      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="360" height="240" viewBox="0 0 360 240">
-        <rect width="360" height="240" fill="${m.bg}"/>
-        <rect x="75" y="34" width="210" height="172" rx="14" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.5"/>
-        <rect x="75" y="34" width="210" height="8" rx="4" fill="${m.fg}"/>
-        <text x="180" y="96" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="700" fill="#111827" text-anchor="middle">${title.replace(/&/g,'&amp;')}</text>
-        <text x="180" y="120" font-family="Inter, Arial, sans-serif" font-size="11" fill="#6b7280" text-anchor="middle">${sub.slice(0, 30).replace(/&/g,'&amp;')}</text>
-        <rect x="132" y="148" width="96" height="22" rx="11" fill="${m.bg}"/>
-        <text x="180" y="163" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="600" fill="${m.fg}" text-anchor="middle">${cat.replace(/&/g,'&amp;')}</text>
+    // Crisp SVG Pack Visual Generator (works offline & gives every product distinct visual packaging)
+    function makePackVisual(label, sub, bg1, bg2, badgeText) {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="480" height="320" viewBox="0 0 480 320">
+        <defs>
+          <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="${bg1}"/>
+            <stop offset="100%" stop-color="${bg2}"/>
+          </linearGradient>
+        </defs>
+        <rect width="480" height="320" fill="url(#g)"/>
+        <circle cx="410" cy="60" r="95" fill="rgba(255,255,255,0.09)"/>
+        <circle cx="70" cy="275" r="80" fill="rgba(255,255,255,0.07)"/>
+        <rect x="44" y="44" width="392" height="232" rx="18" fill="rgba(255,255,255,0.14)" stroke="rgba(255,255,255,0.28)" stroke-width="1.5"/>
+        <rect x="68" y="68" width="96" height="26" rx="13" fill="rgba(255,255,255,0.92)"/>
+        <text x="116" y="85" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="${bg1}" text-anchor="middle">${badgeText}</text>
+        <rect x="372" y="66" width="38" height="38" rx="10" fill="rgba(255,255,255,0.2)"/>
+        <path d="M391 75v20M381 85h20" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+        <text x="68" y="155" font-family="Arial, sans-serif" font-size="25" font-weight="800" fill="#ffffff">${label.replace(/&/g,'&amp;')}</text>
+        <text x="68" y="186" font-family="Arial, sans-serif" font-size="15" font-weight="500" fill="rgba(255,255,255,0.88)">${sub.replace(/&/g,'&amp;')}</text>
+        <text x="68" y="246" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="rgba(255,255,255,0.75)">NAFDAC REG. TEST PACK • MEDCARE NG</text>
       </svg>`;
       return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
     }
 
+    const CAT_PALETTE = {
+      "Pain & Fever": ["#0f766e", "#115e59"],
+      "Antimalarials": ["#b45309", "#78350f"],
+      "Antibiotics": ["#1d4ed8", "#1e3a8a"],
+      "Antihypertensives": ["#be123c", "#881337"],
+      "Antidiabetics": ["#4338ca", "#312e81"],
+      "Cough, Cold & Allergy": ["#0369a1", "#0c4a6e"],
+      "Digestive & Ulcer": ["#047857", "#064e3b"],
+      "Vitamins & Supplements": ["#6d28d9", "#4c1d95"],
+      "Respiratory & Inhalers": ["#0e7490", "#164e63"]
+    };
+
+    // Top 50 Common Nigerian OTC (28) & Prescription-Only POM (22) Test Catalogue
     const PRODUCTS = [
-      { id: 1, name: "Emzor Paracetamol 500mg (100 Tabs)", generic: "Paracetamol 500mg", cat: "Pain Relief", type: "OTC", price: 1400, stock: "In Stock", desc: "Analgesic and antipyretic for headache, body aches, and fever." },
-      { id: 2, name: "Panadol Extra (10 Tabs)", generic: "Paracetamol 500mg / Caffeine 65mg", cat: "Pain Relief", type: "OTC", price: 1200, stock: "In Stock", desc: "Fast pain relief boosted with caffeine for tension headaches." },
-      { id: 3, name: "Brustan-N 400mg (10 Tabs)", generic: "Ibuprofen 400mg", cat: "Pain Relief", type: "OTC", price: 1100, stock: "In Stock", desc: "Anti-inflammatory pain reliever for muscular pain and cramps." },
-      { id: 4, name: "Piroxicam 20mg (10 Caps)", generic: "Piroxicam 20mg", cat: "Pain Relief", type: "OTC", price: 950, stock: "In Stock", desc: "NSAID capsule for joint stiffness and musculoskeletal pain." },
-      { id: 5, name: "Deep Heat Rub 35g", generic: "Methyl Salicylate / Menthol", cat: "Pain Relief", type: "OTC", price: 3200, stock: "In Stock", desc: "Topical warming analgesic cream for backache and strains." },
-      { id: 6, name: "Coartem 80/480mg (6 Tabs)", generic: "Artemether 80mg / Lumefantrine 480mg", cat: "Antimalarials", type: "OTC", price: 4900, stock: "In Stock", desc: "Complete 3-day adult first-line ACT malaria treatment." },
+      // OTC ITEMS (1 - 28)
+      { id: 1, name: "Emzor Paracetamol 500mg (100 Tabs)", generic: "Paracetamol 500mg", cat: "Pain & Fever", type: "OTC", price: 1400, stock: "In Stock", desc: "Trusted analgesic and antipyretic for headache, body aches, and fever relief." },
+      { id: 2, name: "Panadol Extra (10 Tabs)", generic: "Paracetamol 500mg / Caffeine 65mg", cat: "Pain & Fever", type: "OTC", price: 1200, stock: "In Stock", desc: "Fast-acting pain relief boosted with caffeine for tension headaches and toothache." },
+      { id: 3, name: "Brustan-N 400mg (10 Tabs)", generic: "Ibuprofen 400mg", cat: "Pain & Fever", type: "OTC", price: 1100, stock: "In Stock", desc: "Anti-inflammatory pain reliever for muscular pain, sprains, and menstrual cramps." },
+      { id: 4, name: "Feldene / Piroxicam 20mg (10 Caps)", generic: "Piroxicam 20mg", cat: "Pain & Fever", type: "OTC", price: 950, stock: "In Stock", desc: "NSAID capsule for joint stiffness and musculoskeletal inflammation." },
+      { id: 5, name: "Deep Heat Rub 35g", generic: "Methyl Salicylate / Menthol", cat: "Pain & Fever", type: "OTC", price: 3200, stock: "In Stock", desc: "Topical warming analgesic cream for backache, stiff neck, and sports strains." },
+      { id: 6, name: "Coartem 80/480mg (6 Tabs)", generic: "Artemether 80mg / Lumefantrine 480mg", cat: "Antimalarials", type: "OTC", price: 4900, stock: "In Stock", desc: "Complete 3-day adult first-line ACT treatment for uncomplicated P. falciparum malaria." },
       { id: 7, name: "Lonart DS 80/480mg (6 Tabs)", generic: "Artemether / Lumefantrine", cat: "Antimalarials", type: "OTC", price: 4500, stock: "In Stock", desc: "Double-strength 6-tablet antimalarial course for adults." },
-      { id: 8, name: "Amatem Softgel 80/480mg (6 Caps)", generic: "Artemether / Lumefantrine", cat: "Antimalarials", type: "OTC", price: 4300, stock: "In Stock", desc: "Easy-to-swallow softgel antimalarial capsules." },
-      { id: 9, name: "P-Alaxin Tablets (9 Tabs)", generic: "Dihydroartemisinin 40mg / Piperaquine 320mg", cat: "Antimalarials", type: "OTC", price: 4600, stock: "In Stock", desc: "Once-daily 3-day antimalarial regimen." },
-      { id: 10, name: "Lokmal 80/480mg (6 Tabs)", generic: "Artemether / Lumefantrine", cat: "Antimalarials", type: "OTC", price: 3800, stock: "In Stock", desc: "6-tablet adult antimalarial pack." },
-      { id: 11, name: "Coartem Dispersible 20/120mg (12 Tabs)", generic: "Artemether / Lumefantrine Paediatric", cat: "Antimalarials", type: "OTC", price: 3600, stock: "In Stock", desc: "Dispersible antimalarial tablets for children." },
-      { id: 12, name: "Emzolyn Cough Syrup 100ml", generic: "Diphenhydramine / Ammonium Chloride", cat: "Cough & Cold", type: "OTC", price: 1650, stock: "In Stock", desc: "Soothing expectorant syrup for productive cough." },
-      { id: 13, name: "Benylin Dry Cough 100ml", generic: "Dextromethorphan HBr", cat: "Cough & Cold", type: "OTC", price: 4200, stock: "Low Stock", desc: "Cough suppressant for dry, tickly coughs." },
-      { id: 14, name: "Loratadine 10mg (10 Tabs)", generic: "Loratadine 10mg", cat: "Cough & Cold", type: "OTC", price: 900, stock: "In Stock", desc: "24-hour non-drowsy antihistamine for sneezing and allergies." },
-      { id: 15, name: "Piriton 4mg (100 Tabs)", generic: "Chlorpheniramine Maleate 4mg", cat: "Cough & Cold", type: "OTC", price: 1100, stock: "In Stock", desc: "Fast-acting antihistamine for catarrh and itching." },
-      { id: 16, name: "Procold Tablets (4 Tabs)", generic: "Paracetamol / Phenylephrine / Chlorpheniramine", cat: "Cough & Cold", type: "OTC", price: 550, stock: "In Stock", desc: "Multi-symptom relief for nasal congestion and cold." },
-      { id: 17, name: "Strepsils Honey & Lemon (24 Lozenges)", generic: "Amylmetacresol / Dichlorobenzyl Alcohol", cat: "Cough & Cold", type: "OTC", price: 3900, stock: "In Stock", desc: "Antiseptic throat lozenges for sore throat relief." },
-      { id: 18, name: "Gestid Suspension 200ml", generic: "Aluminium / Magnesium / Simethicone", cat: "Digestive & Ulcer", type: "OTC", price: 2400, stock: "In Stock", desc: "Antacid and anti-gas relief for heartburn and bloating." },
-      { id: 19, name: "Gaviscon Peppermint Liquid 200ml", generic: "Sodium Alginate / Sodium Bicarbonate", cat: "Digestive & Ulcer", type: "OTC", price: 6800, stock: "In Stock", desc: "Fast soothing barrier against acid reflux and heartburn." },
-      { id: 20, name: "Emzor ORS Sachet (Pack of 10)", generic: "Oral Rehydration Salts (WHO Formula)", cat: "Digestive & Ulcer", type: "OTC", price: 1500, stock: "In Stock", desc: "Restores fluids and electrolytes during diarrhoea." },
-      { id: 21, name: "Imodium 2mg (6 Caps)", generic: "Loperamide Hydrochloride 2mg", cat: "Digestive & Ulcer", type: "OTC", price: 1300, stock: "In Stock", desc: "Controls acute non-infectious diarrhoea symptoms." },
-      { id: 22, name: "Andrews Liver Salt (10 Sachets)", generic: "Sodium Bicarbonate / Magnesium Sulphate", cat: "Digestive & Ulcer", type: "OTC", price: 2200, stock: "In Stock", desc: "Effervescent antacid and gentle laxative." },
-      { id: 23, name: "Emvite Vitamin C 100mg (100 Tabs)", generic: "Ascorbic Acid 100mg", cat: "Supplements", type: "OTC", price: 1200, stock: "In Stock", desc: "Daily immune support chewable tablets." },
-      { id: 24, name: "Wellman Original (30 Tabs)", generic: "Multivitamins + Minerals + Ginseng", cat: "Supplements", type: "OTC", price: 11500, stock: "In Stock", desc: "Daily nutritional support formulated for men." },
-      { id: 25, name: "Wellwoman Original (30 Caps)", generic: "Evening Primrose + Starflower + Vitamins", cat: "Supplements", type: "OTC", price: 11800, stock: "In Stock", desc: "Daily micronutrient support formulated for women." },
-      { id: 26, name: "Pregnacare Original (30 Tabs)", generic: "Folic Acid 400mcg + Iron + 19 Nutrients", cat: "Supplements", type: "OTC", price: 10900, stock: "In Stock", desc: "Prenatal vitamin and mineral care." },
-      { id: 27, name: "Astyfer Blood Tonic 200ml", generic: "Ferrous Glycine Sulphate + B-Complex", cat: "Supplements", type: "OTC", price: 3700, stock: "In Stock", desc: "Haematinic tonic for iron deficiency and recovery." },
-      { id: 28, name: "Mycoten Cream 20g", generic: "Clotrimazole 1% w/w", cat: "Digestive & Ulcer", type: "OTC", price: 1850, stock: "In Stock", desc: "Topical antifungal cream for skin fungal infections." },
-      { id: 29, name: "Augmentin 625mg (14 Tabs)", generic: "Amoxicillin 500mg / Clavulanic Acid 125mg", cat: "Antibiotics", type: "POM", price: 16500, stock: "In Stock", desc: "Broad-spectrum antibiotic. Valid Rx required." },
-      { id: 30, name: "Fleming 625mg (14 Tabs)", generic: "Amoxicillin / Clavulanate Potassium", cat: "Antibiotics", type: "POM", price: 7400, stock: "In Stock", desc: "Co-amoxiclav tablets for bacterial infections." },
-      { id: 31, name: "Zithromax 500mg (3 Tabs)", generic: "Azithromycin Dihydrate 500mg", cat: "Antibiotics", type: "POM", price: 13800, stock: "In Stock", desc: "3-day macrolide antibiotic course." },
-      { id: 32, name: "Zetro Azithromycin 500mg (3 Tabs)", generic: "Azithromycin 500mg", cat: "Antibiotics", type: "POM", price: 3100, stock: "In Stock", desc: "Once-daily 3-tablet macrolide antibiotic pack." },
-      { id: 33, name: "Ciprotab 500mg (10 Tabs)", generic: "Ciprofloxacin 500mg", cat: "Antibiotics", type: "POM", price: 6500, stock: "In Stock", desc: "Fluoroquinolone antibacterial for UTI and enteric infections." },
-      { id: 34, name: "Zinnat 500mg (10 Tabs)", generic: "Cefuroxime Axetil 500mg", cat: "Antibiotics", type: "POM", price: 11200, stock: "In Stock", desc: "Second-generation cephalosporin antibiotic." },
-      { id: 35, name: "Amoxil 500mg (10 Caps)", generic: "Amoxicillin Trihydrate 500mg", cat: "Antibiotics", type: "POM", price: 2900, stock: "In Stock", desc: "Penicillin-class antibiotic capsules." },
-      { id: 36, name: "Flagyl 400mg (20 Tabs)", generic: "Metronidazole 400mg", cat: "Antibiotics", type: "POM", price: 1400, stock: "In Stock", desc: "Antiprotozoal and anaerobic antibacterial agent." },
-      { id: 37, name: "L-Flox 500mg (10 Tabs)", generic: "Levofloxacin 500mg", cat: "Antibiotics", type: "POM", price: 3000, stock: "Low Stock", desc: "Once-daily respiratory and urinary tract antibiotic." },
-      { id: 38, name: "Norvasc 5mg (30 Tabs)", generic: "Amlodipine Besylate 5mg", cat: "Antihypertensive", type: "POM", price: 12400, stock: "In Stock", desc: "Once-daily calcium channel blocker for blood pressure." },
-      { id: 39, name: "Amlodipine 10mg (30 Tabs)", generic: "Amlodipine 10mg", cat: "Antihypertensive", type: "POM", price: 2600, stock: "In Stock", desc: "Once-daily antihypertensive tablet." },
-      { id: 40, name: "Exforge 5mg/160mg (28 Tabs)", generic: "Amlodipine 5mg / Valsartan 160mg", cat: "Antihypertensive", type: "POM", price: 26500, stock: "In Stock", desc: "Dual-combination antihypertensive therapy." },
-      { id: 41, name: "Losartan Potassium 50mg (30 Tabs)", generic: "Losartan 50mg", cat: "Antihypertensive", type: "POM", price: 3400, stock: "In Stock", desc: "Angiotensin II receptor blocker (ARB) for hypertension." },
-      { id: 42, name: "Zestril 10mg (28 Tabs)", generic: "Lisinopril 10mg", cat: "Antihypertensive", type: "POM", price: 5800, stock: "In Stock", desc: "ACE inhibitor for hypertension management." },
-      { id: 43, name: "Moduretic Tablets (30 Tabs)", generic: "Amiloride 5mg / Hydrochlorothiazide 50mg", cat: "Antihypertensive", type: "POM", price: 4200, stock: "In Stock", desc: "Potassium-sparing diuretic combination." },
-      { id: 44, name: "Glucophage 500mg (100 Tabs)", generic: "Metformin Hydrochloride 500mg", cat: "Antidiabetics", type: "POM", price: 8900, stock: "In Stock", desc: "First-line oral therapy for Type 2 diabetes." },
-      { id: 45, name: "Glucophage XR 1000mg (30 Tabs)", generic: "Metformin Extended Release 1000mg", cat: "Antidiabetics", type: "POM", price: 11400, stock: "In Stock", desc: "Prolonged-release metformin tablets." },
-      { id: 46, name: "Galvus Met 50mg/1000mg (60 Tabs)", generic: "Vildagliptin 50mg / Metformin 1000mg", cat: "Antidiabetics", type: "POM", price: 29800, stock: "In Stock", desc: "DPP-4 inhibitor + Metformin combination." },
-      { id: 47, name: "Daonil 5mg (100 Tabs)", generic: "Glibenclamide 5mg", cat: "Antidiabetics", type: "POM", price: 3600, stock: "In Stock", desc: "Sulfonylurea oral hypoglycaemic agent." },
-      { id: 48, name: "Ventolin Evohaler 100mcg", generic: "Salbutamol Sulphate 100mcg", cat: "Inhalers & Care", type: "POM", price: 7900, stock: "In Stock", desc: "Fast-acting reliever inhaler for asthma." },
-      { id: 49, name: "Seretide Diskus 50/250mcg", generic: "Salmeterol / Fluticasone", cat: "Inhalers & Care", type: "POM", price: 24500, stock: "Low Stock", desc: "Maintenance controller inhaler for asthma and COPD." },
-      { id: 50, name: "Omeprazole 20mg (14 Caps)", generic: "Omeprazole 20mg", cat: "Digestive & Ulcer", type: "POM", price: 1600, stock: "In Stock", desc: "Proton pump inhibitor (PPI) for ulcer and GERD." }
+      { id: 8, name: "Amatem Softgel 80/480mg (6 Caps)", generic: "Artemether / Lumefantrine", cat: "Antimalarials", type: "OTC", price: 4300, stock: "In Stock", desc: "Easy-to-swallow softgel antimalarial capsules for adult malaria therapy." },
+      { id: 9, name: "P-Alaxin Tablets (9 Tabs)", generic: "Dihydroartemisinin 40mg / Piperaquine 320mg", cat: "Antimalarials", type: "OTC", price: 4600, stock: "In Stock", desc: "Once-daily 3-day antimalarial regimen with extended post-treatment protection." },
+      { id: 10, name: "Lokmal 80/480mg (6 Tabs)", generic: "Artemether / Lumefantrine", cat: "Antimalarials", type: "OTC", price: 3800, stock: "In Stock", desc: "Effective 6-tablet adult antimalarial pack." },
+      { id: 11, name: "Coartem Dispersible 20/120mg (12 Tabs)", generic: "Artemether / Lumefantrine Paediatric", cat: "Antimalarials", type: "OTC", price: 3600, stock: "In Stock", desc: "Cherry-flavoured dispersible antimalarial tablets for children." },
+      { id: 12, name: "Emzolyn Cough Syrup 100ml", generic: "Diphenhydramine / Ammonium Chloride", cat: "Cough, Cold & Allergy", type: "OTC", price: 1650, stock: "In Stock", desc: "Soothing expectorant syrup for productive cough and throat irritation." },
+      { id: 13, name: "Benylin Dry Cough 100ml", generic: "Dextromethorphan HBr", cat: "Cough, Cold & Allergy", type: "OTC", price: 4200, stock: "Low Stock", desc: "Non-drowsy cough suppressant for dry, tickly coughs." },
+      { id: 14, name: "Loratadine 10mg (10 Tabs)", generic: "Loratadine 10mg", cat: "Cough, Cold & Allergy", type: "OTC", price: 900, stock: "In Stock", desc: "24-hour non-drowsy antihistamine for sneezing, allergic rhinitis, and skin hives." },
+      { id: 15, name: "Piriton / Chlorpheniramine 4mg (100 Tabs)", generic: "Chlorpheniramine Maleate 4mg", cat: "Cough, Cold & Allergy", type: "OTC", price: 1100, stock: "In Stock", desc: "Classic fast-acting antihistamine for catarrh, itching, and allergic reactions." },
+      { id: 16, name: "Procold Tablets (4 Tabs Pack)", generic: "Paracetamol / Phenylephrine / Chlorpheniramine", cat: "Cough, Cold & Allergy", type: "OTC", price: 550, stock: "In Stock", desc: "Multi-symptom relief for nasal congestion, sinus headache, and cold symptoms." },
+      { id: 17, name: "Strepsils Honey & Lemon (24 Lozenges)", generic: "Amylmetacresol / Dichlorobenzyl Alcohol", cat: "Cough, Cold & Allergy", type: "OTC", price: 3900, stock: "In Stock", desc: "Antiseptic throat lozenges for fast soothing relief of sore throat." },
+      { id: 18, name: "Gestid Suspension 200ml", generic: "Aluminium Hydroxide / Magnesium / Simethicone", cat: "Digestive & Ulcer", type: "OTC", price: 2400, stock: "In Stock", desc: "Fast antacid and anti-gas relief for heartburn, indigestion, and bloating." },
+      { id: 19, name: "Gaviscon Peppermint Liquid 200ml", generic: "Sodium Alginate / Sodium Bicarbonate", cat: "Digestive & Ulcer", type: "OTC", price: 6800, stock: "In Stock", desc: "Forms a protective raft to stop acid reflux and heartburn quickly." },
+      { id: 20, name: "Emzor ORS Sachet (Pack of 10)", generic: "Oral Rehydration Salts (WHO Formula)", cat: "Digestive & Ulcer", type: "OTC", price: 1500, stock: "In Stock", desc: "Restores electrolytes and fluids lost during diarrhoea and vomiting." },
+      { id: 21, name: "Imodium / Loperamide 2mg (6 Caps)", generic: "Loperamide Hydrochloride 2mg", cat: "Digestive & Ulcer", type: "OTC", price: 1300, stock: "In Stock", desc: "Controls acute non-infectious diarrhoea symptoms rapidly." },
+      { id: 22, name: "Andrews Liver Salt (10 Sachets)", generic: "Sodium Bicarbonate / Magnesium Sulphate", cat: "Digestive & Ulcer", type: "OTC", price: 2200, stock: "In Stock", desc: "Effervescent antacid and gentle laxative for upset stomach." },
+      { id: 23, name: "Emvite Vitamin C 100mg (100 Tabs)", generic: "Ascorbic Acid 100mg", cat: "Vitamins & Supplements", type: "OTC", price: 1200, stock: "In Stock", desc: "Daily immune support and antioxidant chewable tablets." },
+      { id: 24, name: "Wellman Original (30 Tabs)", generic: "Multivitamins + Minerals + Ginseng", cat: "Vitamins & Supplements", type: "OTC", price: 11500, stock: "In Stock", desc: "Comprehensive daily nutritional support formulated for men's vitality." },
+      { id: 25, name: "Wellwoman Original (30 Caps)", generic: "Evening Primrose + Starflower + Vitamins", cat: "Vitamins & Supplements", type: "OTC", price: 11800, stock: "In Stock", desc: "Daily micronutrient and hormonal balance support for women." },
+      { id: 26, name: "Pregnacare Original (30 Tabs)", generic: "Folic Acid 400mcg + Iron + 19 Nutrients", cat: "Vitamins & Supplements", type: "OTC", price: 10900, stock: "In Stock", desc: "Essential prenatal vitamin and mineral care before and during pregnancy." },
+      { id: 27, name: "Astyfer Blood Tonic 200ml", generic: "Ferrous Glycine Sulphate + B-Complex", cat: "Vitamins & Supplements", type: "OTC", price: 3700, stock: "In Stock", desc: "Haematinic tonic for iron deficiency anaemia, weakness, and recovery." },
+      { id: 28, name: "Mycoten / Clotrimazole Cream 20g", generic: "Clotrimazole 1% w/w", cat: "Digestive & Ulcer", type: "OTC", price: 1850, stock: "In Stock", desc: "Broad-spectrum topical antifungal cream for ringworm, athlete's foot, and candidiasis." },
+
+      // PRESCRIPTION-ONLY MEDICINES / POM (29 - 50)
+      { id: 29, name: "Augmentin 625mg (14 Tabs)", generic: "Amoxicillin 500mg / Clavulanic Acid 125mg", cat: "Antibiotics", type: "POM", price: 16500, stock: "In Stock", desc: "Broad-spectrum beta-lactamase inhibitor antibiotic. Valid Rx required." },
+      { id: 30, name: "Fleming 625mg (14 Tabs)", generic: "Amoxicillin / Clavulanate Potassium", cat: "Antibiotics", type: "POM", price: 7400, stock: "In Stock", desc: "Co-amoxiclav tablets for respiratory, urinary, and skin bacterial infections." },
+      { id: 31, name: "Zithromax 500mg (3 Tabs)", generic: "Azithromycin Dihydrate 500mg", cat: "Antibiotics", type: "POM", price: 13800, stock: "In Stock", desc: "3-day macrolide antibiotic course for respiratory and ENT bacterial infections." },
+      { id: 32, name: "Zetro Azithromycin 500mg (3 Tabs)", generic: "Azithromycin 500mg", cat: "Antibiotics", type: "POM", price: 3100, stock: "In Stock", desc: "Once-daily 3-tablet macrolide antibiotic pack. Rx verified before dispatch." },
+      { id: 33, name: "Ciprotab 500mg (10 Tabs)", generic: "Ciprofloxacin 500mg", cat: "Antibiotics", type: "POM", price: 6500, stock: "In Stock", desc: "Fluoroquinolone antibacterial for typhoid, UTI, and gastrointestinal infections." },
+      { id: 34, name: "Zinnat / Cefuroxime 500mg (10 Tabs)", generic: "Cefuroxime Axetil 500mg", cat: "Antibiotics", type: "POM", price: 11200, stock: "In Stock", desc: "Second-generation cephalosporin antibiotic. Prescription verification required." },
+      { id: 35, name: "Amoxil 500mg (10 Caps)", generic: "Amoxicillin Trihydrate 500mg", cat: "Antibiotics", type: "POM", price: 2900, stock: "In Stock", desc: "Penicillin-class antibiotic capsules for susceptible bacterial infections." },
+      { id: 36, name: "Flagyl / Metronidazole 400mg (20 Tabs)", generic: "Metronidazole 400mg", cat: "Antibiotics", type: "POM", price: 1400, stock: "In Stock", desc: "Antiprotozoal and anaerobic antibacterial agent. Avoid alcohol during therapy." },
+      { id: 37, name: "L-Flox Levofloxacin 500mg (10 Tabs)", generic: "Levofloxacin 500mg", cat: "Antibiotics", type: "POM", price: 3000, stock: "Low Stock", desc: "Once-daily respiratory and urinary tract fluoroquinolone antibiotic." },
+      { id: 38, name: "Norvasc 5mg (30 Tabs)", generic: "Amlodipine Besylate 5mg", cat: "Antihypertensives", type: "POM", price: 12400, stock: "In Stock", desc: "Calcium channel blocker for once-daily blood pressure and angina control." },
+      { id: 39, name: "Amlodipine 10mg Generic (30 Tabs)", generic: "Amlodipine 10mg", cat: "Antihypertensives", type: "POM", price: 2600, stock: "In Stock", desc: "Once-daily antihypertensive tablet for sustained 24-hour BP management." },
+      { id: 40, name: "Exforge 5mg/160mg (28 Tabs)", generic: "Amlodipine 5mg / Valsartan 160mg", cat: "Antihypertensives", type: "POM", price: 26500, stock: "In Stock", desc: "Dual-combination antihypertensive therapy. Pharmacist & Rx check required." },
+      { id: 41, name: "Losartan Potassium 50mg (30 Tabs)", generic: "Losartan 50mg", cat: "Antihypertensives", type: "POM", price: 3400, stock: "In Stock", desc: "Angiotensin II receptor blocker (ARB) with renal protective benefits." },
+      { id: 42, name: "Zestril / Lisinopril 10mg (28 Tabs)", generic: "Lisinopril 10mg", cat: "Antihypertensives", type: "POM", price: 5800, stock: "In Stock", desc: "ACE inhibitor for hypertension and heart failure management." },
+      { id: 43, name: "Moduretic Tablets (30 Tabs)", generic: "Amiloride 5mg / Hydrochlorothiazide 50mg", cat: "Antihypertensives", type: "POM", price: 4200, stock: "In Stock", desc: "Potassium-sparing diuretic combination for hypertension and oedema." },
+      { id: 44, name: "Glucophage 500mg (100 Tabs)", generic: "Metformin Hydrochloride 500mg", cat: "Antidiabetics", type: "POM", price: 8900, stock: "In Stock", desc: "First-line oral biguanide for Type 2 diabetes blood glucose control." },
+      { id: 45, name: "Glucophage XR 1000mg (30 Tabs)", generic: "Metformin Extended Release 1000mg", cat: "Antidiabetics", type: "POM", price: 11400, stock: "In Stock", desc: "Prolonged-release metformin for improved GI tolerability." },
+      { id: 46, name: "Galvus Met 50mg/1000mg (60 Tabs)", generic: "Vildagliptin 50mg / Metformin 1000mg", cat: "Antidiabetics", type: "POM", price: 29800, stock: "In Stock", desc: "DPP-4 inhibitor + Metformin combination for Type 2 diabetes." },
+      { id: 47, name: "Daonil / Glibenclamide 5mg (100 Tabs)", generic: "Glibenclamide 5mg", cat: "Antidiabetics", type: "POM", price: 3600, stock: "In Stock", desc: "Sulfonylurea oral hypoglycaemic agent. Take with breakfast." },
+      { id: 48, name: "Ventolin Evohaler 100mcg (200 Doses)", generic: "Salbutamol Sulphate 100mcg", cat: "Respiratory & Inhalers", type: "POM", price: 7900, stock: "In Stock", desc: "Fast-acting reliever inhaler for acute asthma bronchospasm." },
+      { id: 49, name: "Seretide Diskus 50/250mcg (60 Doses)", generic: "Salmeterol 50mcg / Fluticasone 250mcg", cat: "Respiratory & Inhalers", type: "POM", price: 24500, stock: "Low Stock", desc: "Maintenance controller inhaler for asthma and COPD. Valid Rx required." },
+      { id: 50, name: "Omeprazole 20mg Capsules (14 Caps)", generic: "Omeprazole 20mg", cat: "Digestive & Ulcer", type: "POM", price: 1600, stock: "In Stock", desc: "Proton pump inhibitor (PPI) for peptic ulcer disease and severe GERD." }
     ];
 
+    // Attach crisp packaging artwork to every item automatically
     PRODUCTS.forEach(p => {
-      p.img = makeCleanPack(p.name, p.generic, p.cat);
+      const [c1, c2] = CAT_PALETTE[p.cat] || ["#0f766e", "#1e293b"];
+      const shortTitle = p.name.split("(")[0].trim().slice(0, 24);
+      p.img = makePackVisual(shortTitle, p.generic.slice(0, 34), c1, c2, p.type);
     });
 
     let activeType = "ALL";
     let activeCategory = "All";
     let cart = [];
 
-    function formatNaira(n) {
-      return "₦" + Number(n).toLocaleString("en-NG");
+    function formatNaira(num) {
+      return "₦" + Number(num).toLocaleString("en-NG");
     }
 
-    function toast(msg) {
-      const el = document.getElementById("toast");
-      el.textContent = msg;
-      el.classList.add("show");
-      setTimeout(() => el.classList.remove("show"), 2400);
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 2600);
     }
 
-    function renderCategoryGrid() {
-      const cats = Object.keys(CAT_META);
-      document.getElementById("categoryGrid").innerHTML = cats.map(cat => `
-        <div class="cat-tile ${activeCategory === cat ? 'active' : ''}" onclick="setCategory('${cat}')">
-          <span class="cat-icon">${CAT_META[cat].icon}</span>
-          <span>${cat}</span>
-        </div>
+    function renderCategories() {
+      const cats = ["All", ...new Set(PRODUCTS.map(p => p.cat))];
+      const container = document.getElementById("categoryPills");
+      container.innerHTML = cats.map(c => `
+        <button class="cat-pill ${activeCategory === c ? 'active' : ''}" onclick="setCategory('${c.replace(/'/g, "\'")}')">${c}</button>
       `).join("");
-    }
-
-    function setCategory(cat) {
-      activeCategory = (activeCategory === cat && cat !== "All") ? "All" : cat;
-      document.getElementById("sectionTitle").textContent = activeCategory === "All" ? "All Medicines" : activeCategory;
-      renderCategoryGrid();
-      renderProducts();
     }
 
     function setTypeFilter(type) {
       activeType = type;
-      document.querySelectorAll(".seg-btn").forEach(b => b.classList.toggle("active", b.dataset.type === type));
+      document.querySelectorAll(".type-tab").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.type === type);
+      });
+      renderProducts();
+    }
+
+    function setCategory(cat) {
+      activeCategory = cat;
+      renderCategories();
       renderProducts();
     }
 
@@ -878,40 +915,48 @@
       const sort = document.getElementById("sortSelect").value;
 
       let list = PRODUCTS.filter(p => {
-        const okType = activeType === "ALL" || p.type === activeType;
-        const okCat = activeCategory === "All" || p.cat === activeCategory;
-        const okQ = !q || p.name.toLowerCase().includes(q) || p.generic.toLowerCase().includes(q) || p.cat.toLowerCase().includes(q);
-        return okType && okCat && okQ;
+        const matchType = activeType === "ALL" || p.type === activeType;
+        const matchCat = activeCategory === "All" || p.cat === activeCategory;
+        const matchQ = !q || p.name.toLowerCase().includes(q) || p.generic.toLowerCase().includes(q) || p.cat.toLowerCase().includes(q);
+        return matchType && matchCat && matchQ;
       });
 
       if (sort === "price-asc") list.sort((a, b) => a.price - b.price);
       if (sort === "price-desc") list.sort((a, b) => b.price - a.price);
       if (sort === "name") list.sort((a, b) => a.name.localeCompare(b.name));
 
-      document.getElementById("resultsCount").textContent = `${list.length} items`;
+      document.getElementById("resultsCount").textContent = `Showing ${list.length} of ${PRODUCTS.length} medicines`;
 
       const grid = document.getElementById("productGrid");
       if (!list.length) {
-        grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:40px; border:1px solid var(--border); border-radius:12px;">
-          <strong>No products match your search.</strong>
-          <p style="color:var(--text-muted); font-size:0.86rem; margin-top:4px;">Try another keyword or upload your prescription directly.</p>
+        grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:48px; background:#fff; border-radius:14px; border:1px solid var(--border);">
+          <strong>No matching medicines found.</strong>
+          <p style="color:var(--muted); margin-top:6px;">Try searching by generic active ingredient or upload your prescription directly.</p>
         </div>`;
         return;
       }
 
       grid.innerHTML = list.map(p => `
-        <article class="p-card">
-          <div class="p-thumb" onclick="openDetail(${p.id})">
+        <article class="product-card">
+          <div class="card-img-box" onclick="openDetail(${p.id})">
             <img src="${p.img}" alt="${p.name}" loading="lazy" />
-            ${p.type === 'POM' ? `<span class="rx-chip">Requires Prescription</span>` : ''}
+            <div class="badge-row">
+              <span class="pill-badge ${p.type === 'OTC' ? 'badge-otc' : 'badge-pom'}">${p.type === 'OTC' ? 'OTC' : 'Rx Required'}</span>
+              <span class="pill-badge ${p.stock === 'Low Stock' ? 'badge-low' : 'badge-stock'}">${p.stock}</span>
+            </div>
           </div>
-          <h3 class="p-title" onclick="openDetail(${p.id})">${p.name}</h3>
-          <div class="p-sub">${p.generic}</div>
-          <div class="p-price-row">
-            <span class="p-price">${formatNaira(p.price)}</span>
-            <span class="p-stock ${p.stock === 'Low Stock' ? 'low' : ''}">${p.stock}</span>
+          <div class="card-body">
+            <div class="card-cat">${p.cat}</div>
+            <h3 class="card-title" onclick="openDetail(${p.id})">${p.name}</h3>
+            <p class="card-generic">${p.generic}</p>
+            <div class="card-footer">
+              <div class="price">
+                ${formatNaira(p.price)}
+                <small>${p.type === 'POM' ? 'Pharmacist review' : 'Instant dispatch'}</small>
+              </div>
+              <button class="btn btn-primary" onclick="addToCart(${p.id})">+ Add</button>
+            </div>
           </div>
-          <button class="add-btn" onclick="addToCart(${p.id})">Add to cart</button>
         </article>
       `).join("");
     }
@@ -919,160 +964,167 @@
     function openDetail(id) {
       const p = PRODUCTS.find(x => x.id === id);
       if (!p) return;
-      document.getElementById("detailBody").innerHTML = `
-        <div class="modal-top">
-          <span style="font-size:0.78rem; font-weight:600; color:var(--primary);">${p.cat} • ${p.type === 'POM' ? 'Requires Prescription' : 'OTC'}</span>
-          <button class="icon-x" onclick="closeModal('detailModal')">✕</button>
+      document.getElementById("detailContent").innerHTML = `
+        <div class="modal-header">
+          <span class="pill-badge ${p.type === 'OTC' ? 'badge-otc' : 'badge-pom'}">${p.type === 'OTC' ? 'Over-The-Counter (OTC)' : 'Prescription-Only Medicine (POM)'}</span>
+          <button class="close-btn" onclick="closeModal('detailModal')">✕</button>
         </div>
-        <img src="${p.img}" alt="${p.name}" style="width:100%; height:175px; object-fit:cover; border-radius:10px; margin-bottom:12px; border:1px solid var(--border);" />
-        <h3 style="font-size:1.1rem; margin-bottom:4px;">${p.name}</h3>
-        <p style="font-size:0.82rem; color:var(--text-muted); margin-bottom:10px;">${p.generic}</p>
-        <p style="font-size:0.86rem; margin-bottom:14px;">${p.desc}</p>
-        <div style="background:#f9fafb; border:1px dashed var(--border); padding:10px; border-radius:8px; margin-bottom:14px;">
-          <label style="font-size:0.76rem; font-weight:600; display:block; margin-bottom:4px;">Swap Real Product Photo:</label>
-          <input type="file" accept="image/*" onchange="swapPhoto(event, ${p.id})" style="font-size:0.78rem;" />
+        <img src="${p.img}" alt="${p.name}" style="width:100%; height:190px; object-fit:cover; border-radius:12px; margin-bottom:14px;" />
+        <div class="card-cat">${p.cat}</div>
+        <h2 style="font-size:1.25rem; margin-bottom:4px;">${p.name}</h2>
+        <p style="font-size:0.86rem; color:var(--primary-dark); font-weight:600; margin-bottom:10px;">Active Ingredient: ${p.generic}</p>
+        <p style="font-size:0.9rem; color:#334155; margin-bottom:14px;">${p.desc}</p>
+        ${p.type === 'POM' ? `<div style="background:#fef3c7; color:#92400e; padding:10px 12px; border-radius:10px; font-size:0.8rem; margin-bottom:14px;">
+          ⚠️ <strong>PCN Dispensing Rule:</strong> A valid prescription from a Nigerian-licensed prescriber is required before dispatch.
+        </div>` : ''}
+        <div style="background:#f8fafc; border:1px dashed #cbd5e1; padding:10px 12px; border-radius:10px; margin-bottom:16px;">
+          <label style="font-size:0.78rem; font-weight:700; display:block; margin-bottom:4px;">📷 Test Swap Real Product Photo for This Item:</label>
+          <input type="file" accept="image/*" onchange="replaceProductPhoto(event, ${p.id})" style="font-size:0.8rem;" />
         </div>
-        <div style="display:flex; justify-content:space-between; align-items:center;">
-          <strong style="font-size:1.2rem;">${formatNaira(p.price)}</strong>
-          <button class="btn btn-primary" onclick="addToCart(${p.id}); closeModal('detailModal');">Add to cart</button>
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:12px;">
+          <div class="price" style="font-size:1.3rem;">${formatNaira(p.price)}</div>
+          <button class="btn btn-primary" onclick="addToCart(${p.id}); closeModal('detailModal');">Add to Cart</button>
         </div>
       `;
       openModal("detailModal");
     }
 
-    function swapPhoto(e, id) {
+    function replaceProductPhoto(e, id) {
       const file = e.target.files[0];
       if (!file) return;
       const reader = new FileReader();
       reader.onload = () => {
-        const p = PRODUCTS.find(x => x.id === id);
-        if (p) {
-          p.img = reader.result;
+        const item = PRODUCTS.find(x => x.id === id);
+        if (item) {
+          item.img = reader.result;
           renderProducts();
           openDetail(id);
-          toast("Product photo updated");
+          showToast("Real product photo updated!");
         }
       };
       reader.readAsDataURL(file);
     }
 
     function addToCart(id) {
-      const found = cart.find(c => c.id === id);
-      if (found) found.qty += 1;
+      const existing = cart.find(c => c.id === id);
+      if (existing) existing.qty += 1;
       else cart.push({ id, qty: 1 });
-      updateCartBadge();
-      const p = PRODUCTS.find(x => x.id === id);
-      toast(`Added ${p.name}`);
+      updateCartUI();
+      const item = PRODUCTS.find(p => p.id === id);
+      showToast(`Added ${item.name} to cart`);
     }
 
-    function changeQty(id, d) {
-      const i = cart.findIndex(c => c.id === id);
-      if (i === -1) return;
-      cart[i].qty += d;
-      if (cart[i].qty <= 0) cart.splice(i, 1);
-      updateCartBadge();
-      renderCart();
+    function changeQty(id, delta) {
+      const idx = cart.findIndex(c => c.id === id);
+      if (idx === -1) return;
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) cart.splice(idx, 1);
+      updateCartUI();
+      renderCartModal();
     }
 
-    function updateCartBadge() {
-      document.getElementById("cartCount").textContent = cart.reduce((s, x) => s + x.qty, 0);
+    function updateCartUI() {
+      const count = cart.reduce((sum, item) => sum + item.qty, 0);
+      document.getElementById("cartCount").textContent = count;
     }
 
-    function renderCart() {
-      const list = document.getElementById("cartList");
-      const foot = document.getElementById("cartFooter");
+    function renderCartModal() {
+      const box = document.getElementById("cartItemsContainer");
+      const summary = document.getElementById("cartSummary");
       if (!cart.length) {
-        list.innerHTML = `<p style="text-align:center; color:var(--text-muted); padding:20px 0;">Your cart is empty.</p>`;
-        foot.innerHTML = "";
+        box.innerHTML = `<p style="color:var(--muted); text-align:center; padding:24px 0;">Your pharmacy cart is empty.</p>`;
+        summary.innerHTML = "";
         return;
       }
-      let total = 0;
-      let hasRx = false;
-      list.innerHTML = cart.map(c => {
+
+      let subtotal = 0;
+      let hasPOM = false;
+      box.innerHTML = cart.map(c => {
         const p = PRODUCTS.find(x => x.id === c.id);
-        total += p.price * c.qty;
-        if (p.type === "POM") hasRx = true;
-        return `<div style="display:flex; justify-content:space-between; align-items:center; padding:9px 0; border-bottom:1px solid var(--border); gap:8px;">
+        subtotal += p.price * c.qty;
+        if (p.type === "POM") hasPOM = true;
+        return `<div class="cart-item">
           <div>
-            <div style="font-size:0.84rem; font-weight:600;">${p.name}</div>
-            <div style="font-size:0.75rem; color:var(--text-muted);">${formatNaira(p.price)}</div>
+            <strong style="font-size:0.88rem; display:block;">${p.name}</strong>
+            <small style="color:var(--muted);">${formatNaira(p.price)} each • ${p.type}</small>
           </div>
-          <div style="display:flex; align-items:center; gap:6px;">
-            <button class="btn-ghost" style="width:26px; height:26px; border-radius:6px; cursor:pointer;" onclick="changeQty(${p.id}, -1)">−</button>
-            <span style="font-size:0.84rem; font-weight:600;">${c.qty}</span>
-            <button class="btn-ghost" style="width:26px; height:26px; border-radius:6px; cursor:pointer;" onclick="changeQty(${p.id}, 1)">+</button>
+          <div class="qty-ctrl">
+            <button onclick="changeQty(${p.id}, -1)">−</button>
+            <span>${c.qty}</span>
+            <button onclick="changeQty(${p.id}, 1)">+</button>
           </div>
         </div>`;
       }).join("");
 
-      foot.innerHTML = `
-        ${hasRx ? `<p style="font-size:0.76rem; color:var(--rx-text); background:var(--rx-bg); padding:8px 10px; border-radius:8px; margin-bottom:10px;">Includes Rx items — pharmacist verification required before dispatch.</p>` : ''}
-        <div style="display:flex; justify-content:space-between; font-weight:700; margin-bottom:12px;">
-          <span>Subtotal</span>
-          <span>${formatNaira(total)}</span>
+      summary.innerHTML = `
+        ${hasPOM ? `<div style="background:#fef3c7; color:#92400e; padding:10px; border-radius:10px; font-size:0.78rem; margin-bottom:12px;">
+          📋 Your order includes <strong>Prescription-Only (POM)</strong> medicine(s). Our pharmacist will verify your Rx prior to fulfillment.
+        </div>` : ''}
+        <div style="display:flex; justify-content:space-between; font-weight:800; font-size:1.05rem; margin-bottom:14px;">
+          <span>Total</span>
+          <span>${formatNaira(subtotal)}</span>
         </div>
-        <button class="btn btn-primary" style="width:100%; justify-content:center;" onclick="sendOrderWhatsApp()">Order via WhatsApp</button>
+        <button class="btn btn-primary" style="width:100%; justify-content:center;" onclick="checkoutOrder()">Proceed to Pharmacist Checkout</button>
       `;
     }
 
-    function sendOrderWhatsApp() {
-      const lines = cart.map(c => {
-        const p = PRODUCTS.find(x => x.id === c.id);
-        return `• ${p.name} x${c.qty} (${formatNaira(p.price * c.qty)})`;
-      });
-      const total = cart.reduce((s, c) => s + PRODUCTS.find(x => x.id === c.id).price * c.qty, 0);
-      const text = encodeURIComponent(`Hello MedCare Benin, I would like to order:
-
-${lines.join('
-')}
-
-Total: ${formatNaira(total)}`);
-      window.open(`https://wa.me/2349019569561?text=${text}`, "_blank");
+    function checkoutOrder() {
+      cart = [];
+      updateCartUI();
+      closeModal("cartModal");
+      showToast("Order sent to Pharmacist queue for confirmation!");
     }
 
-    function submitRx(e) {
+    function handleRxSubmit(e) {
       e.preventDefault();
       e.target.reset();
       closeModal("rxModal");
-      toast("Prescription received for pharmacist review");
+      showToast("Prescription uploaded! A pharmacist will review shortly.");
     }
 
-    function submitPharm(e) {
+    function handlePharmSubmit(e) {
       e.preventDefault();
-      const name = document.getElementById("pharmName").value.trim();
-      const msg = document.getElementById("pharmMsg").value.trim();
-      const text = encodeURIComponent(`Hello Pharmacist, my name is ${name}.
-
-Question: ${msg}`);
-      window.open(`https://wa.me/2349019569561?text=${text}`, "_blank");
       e.target.reset();
       closeModal("pharmModal");
+      showToast("Consultation sent to Superintendent Pharmacist.");
     }
 
-    function addNewProduct(e) {
+    function handleAddProduct(e) {
       e.preventDefault();
       const name = document.getElementById("newName").value.trim();
       const generic = document.getElementById("newGeneric").value.trim();
       const cat = document.getElementById("newCat").value;
       const type = document.getElementById("newType").value;
       const price = Number(document.getElementById("newPrice").value);
-      const file = document.getElementById("newPhoto").files[0];
+      const file = document.getElementById("newPhotoFile").files[0];
 
-      const save = (img) => {
-        PRODUCTS.unshift({ id: Date.now(), name, generic, cat, type, price, stock: "In Stock", desc: "Added product.", img });
-        document.querySelector('[data-type="ALL"]').textContent = `All (${PRODUCTS.length})`;
+      const pushProduct = (imgSrc) => {
+        PRODUCTS.unshift({
+          id: Date.now(),
+          name,
+          generic,
+          cat,
+          type,
+          price,
+          stock: "In Stock",
+          desc: "Custom uploaded test item.",
+          img: imgSrc
+        });
+        document.querySelector('[data-type="ALL"]').textContent = `All Items (${PRODUCTS.length})`;
+        renderCategories();
         renderProducts();
         e.target.reset();
         closeModal("adminModal");
-        toast(`Added ${name}`);
+        showToast(`Added "${name}" to catalogue!`);
       };
 
       if (file) {
         const reader = new FileReader();
-        reader.onload = () => save(reader.result);
+        reader.onload = () => pushProduct(reader.result);
         reader.readAsDataURL(file);
       } else {
-        save(makeCleanPack(name, generic, cat));
+        const [c1, c2] = CAT_PALETTE[cat] || ["#0f766e", "#1e293b"];
+        pushProduct(makePackVisual(name.slice(0, 24), generic.slice(0, 34), c1, c2, type));
       }
     }
 
@@ -1082,22 +1134,26 @@ Question: ${msg}`);
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = "medcare-benin-products.json";
+      a.download = "medcare-nigeria-catalogue.json";
       a.click();
       URL.revokeObjectURL(url);
-      toast("Exported medcare-benin-products.json");
+      showToast("Downloaded medcare-nigeria-catalogue.json");
     }
 
     function openModal(id) {
-      if (id === "cartModal") renderCart();
+      if (id === "cartModal") renderCartModal();
       document.getElementById(id).classList.add("open");
     }
-    function closeModal(id) { document.getElementById(id).classList.remove("open"); }
-    function bgClose(e, id) { if (e.target.id === id) closeModal(id); }
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("open");
+    }
+    function closeOnBackdrop(e, id) {
+      if (e.target.id === id) closeModal(id);
+    }
 
     document.getElementById("searchInput").addEventListener("input", renderProducts);
 
-    renderCategoryGrid();
+    renderCategories();
     renderProducts();
   </script>
 </body>

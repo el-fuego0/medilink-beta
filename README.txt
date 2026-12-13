@@ -1,10 +1,11 @@
-MedCare Benin — Clean Storefront Package (v2)
-=============================================
+MedCare Nigeria E-Pharmacy Storefront (GitHub Ready Package)
+=============================================================
 
 Files Included:
-1. index.html  -> Refactored light, clean, uncluttered UI/UX inspired by mymedicines.africa (airy white canvas, compact header, category icon tiles, clean product cards with 'Add to cart' outline buttons, WhatsApp order & pharmacist integration, and real photo/price test uploader).
-2. README.txt  -> Deployment notes.
+1. index.html  -> Complete standalone responsive e-pharmacy storefront with 50 Nigerian OTC & POM medicines, product visuals, search/category filters, Prescription Upload modal, Ask a Pharmacist modal, Cart, and live Test Photo/Price uploader.
+2. README.txt  -> Quick setup guide.
 
-How to Upload to GitHub:
-1. Upload `index.html` to the root of your GitHub repository (replacing the previous version).
-2. Enable GitHub Pages under Settings -> Pages -> Deploy from `main` branch (`/root`).
+How to Deploy on GitHub Pages:
+1. Upload `index.html` directly to the root of your GitHub repository.
+2. Go to Repository Settings -> Pages -> Deploy from `main` branch (`/root`).
+3. To swap in your own real product photos permanently, create an `images/products/` folder in your repo and set `img: "images/products/your-photo.jpg"` on any item inside `PRODUCTS` in `index.html`.
