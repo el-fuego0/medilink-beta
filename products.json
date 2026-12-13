@@ -1,0 +1,402 @@
+[
+  {
+    "id": 1,
+    "name": "Emzor Paracetamol 500mg (100 Tabs)",
+    "generic": "Paracetamol 500mg",
+    "category": "Pain & Fever",
+    "description": "Trusted analgesic and antipyretic for headache, body aches, and fever relief.",
+    "tags": []
+  },
+  {
+    "id": 2,
+    "name": "Panadol Extra (10 Tabs)",
+    "generic": "Paracetamol 500mg / Caffeine 65mg",
+    "category": "Pain & Fever",
+    "description": "Fast-acting pain relief boosted with caffeine for tension headaches and toothache.",
+    "tags": []
+  },
+  {
+    "id": 3,
+    "name": "Brustan-N 400mg (10 Tabs)",
+    "generic": "Ibuprofen 400mg",
+    "category": "Pain & Fever",
+    "description": "Anti-inflammatory pain reliever for muscular pain, sprains, and menstrual cramps.",
+    "tags": []
+  },
+  {
+    "id": 4,
+    "name": "Feldene / Piroxicam 20mg (10 Caps)",
+    "generic": "Piroxicam 20mg",
+    "category": "Pain & Fever",
+    "description": "NSAID capsule for joint stiffness and musculoskeletal inflammation.",
+    "tags": []
+  },
+  {
+    "id": 5,
+    "name": "Deep Heat Rub 35g",
+    "generic": "Methyl Salicylate / Menthol",
+    "category": "Pain & Fever",
+    "description": "Topical warming analgesic cream for backache, stiff neck, and sports strains.",
+    "tags": []
+  },
+  {
+    "id": 6,
+    "name": "Coartem 80/480mg (6 Tabs)",
+    "generic": "Artemether 80mg / Lumefantrine 480mg",
+    "category": "Antimalarials",
+    "description": "Complete 3-day adult first-line ACT treatment for uncomplicated P. falciparum malaria.",
+    "tags": []
+  },
+  {
+    "id": 7,
+    "name": "Lonart DS 80/480mg (6 Tabs)",
+    "generic": "Artemether / Lumefantrine",
+    "category": "Antimalarials",
+    "description": "Double-strength 6-tablet antimalarial course for adults.",
+    "tags": []
+  },
+  {
+    "id": 8,
+    "name": "Amatem Softgel 80/480mg (6 Caps)",
+    "generic": "Artemether / Lumefantrine",
+    "category": "Antimalarials",
+    "description": "Easy-to-swallow softgel antimalarial capsules for adult malaria therapy.",
+    "tags": []
+  },
+  {
+    "id": 9,
+    "name": "P-Alaxin Tablets (9 Tabs)",
+    "generic": "Dihydroartemisinin 40mg / Piperaquine 320mg",
+    "category": "Antimalarials",
+    "description": "Once-daily 3-day antimalarial regimen with extended post-treatment protection.",
+    "tags": []
+  },
+  {
+    "id": 10,
+    "name": "Lokmal 80/480mg (6 Tabs)",
+    "generic": "Artemether / Lumefantrine",
+    "category": "Antimalarials",
+    "description": "Effective 6-tablet adult antimalarial pack.",
+    "tags": []
+  },
+  {
+    "id": 11,
+    "name": "Coartem Dispersible 20/120mg (12 Tabs)",
+    "generic": "Artemether / Lumefantrine Paediatric",
+    "category": "Antimalarials",
+    "description": "Cherry-flavoured dispersible antimalarial tablets for children.",
+    "tags": []
+  },
+  {
+    "id": 12,
+    "name": "Emzolyn Cough Syrup 100ml",
+    "generic": "Diphenhydramine / Ammonium Chloride",
+    "category": "Cough, Cold & Allergy",
+    "description": "Soothing expectorant syrup for productive cough and throat irritation.",
+    "tags": []
+  },
+  {
+    "id": 13,
+    "name": "Benylin Dry Cough 100ml",
+    "generic": "Dextromethorphan HBr",
+    "category": "Cough, Cold & Allergy",
+    "description": "Non-drowsy cough suppressant for dry, tickly coughs.",
+    "tags": []
+  },
+  {
+    "id": 14,
+    "name": "Loratadine 10mg (10 Tabs)",
+    "generic": "Loratadine 10mg",
+    "category": "Cough, Cold & Allergy",
+    "description": "24-hour non-drowsy antihistamine for sneezing, allergic rhinitis, and skin hives.",
+    "tags": []
+  },
+  {
+    "id": 15,
+    "name": "Piriton / Chlorpheniramine 4mg (100 Tabs)",
+    "generic": "Chlorpheniramine Maleate 4mg",
+    "category": "Cough, Cold & Allergy",
+    "description": "Classic fast-acting antihistamine for catarrh, itching, and allergic reactions.",
+    "tags": []
+  },
+  {
+    "id": 16,
+    "name": "Procold Tablets (4 Tabs Pack)",
+    "generic": "Paracetamol / Phenylephrine / Chlorpheniramine",
+    "category": "Cough, Cold & Allergy",
+    "description": "Multi-symptom relief for nasal congestion, sinus headache, and cold symptoms.",
+    "tags": []
+  },
+  {
+    "id": 17,
+    "name": "Strepsils Honey & Lemon (24 Lozenges)",
+    "generic": "Amylmetacresol / Dichlorobenzyl Alcohol",
+    "category": "Cough, Cold & Allergy",
+    "description": "Antiseptic throat lozenges for fast soothing relief of sore throat.",
+    "tags": []
+  },
+  {
+    "id": 18,
+    "name": "Gestid Suspension 200ml",
+    "generic": "Aluminium Hydroxide / Magnesium / Simethicone",
+    "category": "Digestive & Ulcer",
+    "description": "Fast antacid and anti-gas relief for heartburn, indigestion, and bloating.",
+    "tags": []
+  },
+  {
+    "id": 19,
+    "name": "Gaviscon Peppermint Liquid 200ml",
+    "generic": "Sodium Alginate / Sodium Bicarbonate",
+    "category": "Digestive & Ulcer",
+    "description": "Forms a protective raft to stop acid reflux and heartburn quickly.",
+    "tags": []
+  },
+  {
+    "id": 20,
+    "name": "Emzor ORS Sachet (Pack of 10)",
+    "generic": "Oral Rehydration Salts (WHO Formula)",
+    "category": "Digestive & Ulcer",
+    "description": "Restores electrolytes and fluids lost during diarrhoea and vomiting.",
+    "tags": []
+  },
+  {
+    "id": 21,
+    "name": "Imodium / Loperamide 2mg (6 Caps)",
+    "generic": "Loperamide Hydrochloride 2mg",
+    "category": "Digestive & Ulcer",
+    "description": "Controls acute non-infectious diarrhoea symptoms rapidly.",
+    "tags": []
+  },
+  {
+    "id": 22,
+    "name": "Andrews Liver Salt (10 Sachets)",
+    "generic": "Sodium Bicarbonate / Magnesium Sulphate",
+    "category": "Digestive & Ulcer",
+    "description": "Effervescent antacid and gentle laxative for upset stomach.",
+    "tags": []
+  },
+  {
+    "id": 23,
+    "name": "Emvite Vitamin C 100mg (100 Tabs)",
+    "generic": "Ascorbic Acid 100mg",
+    "category": "Vitamins & Supplements",
+    "description": "Daily immune support and antioxidant chewable tablets.",
+    "tags": []
+  },
+  {
+    "id": 24,
+    "name": "Wellman Original (30 Tabs)",
+    "generic": "Multivitamins + Minerals + Ginseng",
+    "category": "Vitamins & Supplements",
+    "description": "Comprehensive daily nutritional support formulated for men's vitality.",
+    "tags": []
+  },
+  {
+    "id": 25,
+    "name": "Wellwoman Original (30 Caps)",
+    "generic": "Evening Primrose + Starflower + Vitamins",
+    "category": "Vitamins & Supplements",
+    "description": "Daily micronutrient and hormonal balance support for women.",
+    "tags": []
+  },
+  {
+    "id": 26,
+    "name": "Pregnacare Original (30 Tabs)",
+    "generic": "Folic Acid 400mcg + Iron + 19 Nutrients",
+    "category": "Vitamins & Supplements",
+    "description": "Essential prenatal vitamin and mineral care before and during pregnancy.",
+    "tags": []
+  },
+  {
+    "id": 27,
+    "name": "Astyfer Blood Tonic 200ml",
+    "generic": "Ferrous Glycine Sulphate + B-Complex",
+    "category": "Vitamins & Supplements",
+    "description": "Haematinic tonic for iron deficiency anaemia, weakness, and recovery.",
+    "tags": []
+  },
+  {
+    "id": 28,
+    "name": "Mycoten / Clotrimazole Cream 20g",
+    "generic": "Clotrimazole 1% w/w",
+    "category": "Digestive & Ulcer",
+    "description": "Broad-spectrum topical antifungal cream for ringworm, athlete's foot, and candidiasis.",
+    "tags": []
+  },
+  {
+    "id": 29,
+    "name": "Augmentin 625mg (14 Tabs)",
+    "generic": "Amoxicillin 500mg / Clavulanic Acid 125mg",
+    "category": "Antibiotics",
+    "description": "Broad-spectrum beta-lactamase inhibitor antibiotic. Valid Rx required.",
+    "tags": []
+  },
+  {
+    "id": 30,
+    "name": "Fleming 625mg (14 Tabs)",
+    "generic": "Amoxicillin / Clavulanate Potassium",
+    "category": "Antibiotics",
+    "description": "Co-amoxiclav tablets for respiratory, urinary, and skin bacterial infections.",
+    "tags": []
+  },
+  {
+    "id": 31,
+    "name": "Zithromax 500mg (3 Tabs)",
+    "generic": "Azithromycin Dihydrate 500mg",
+    "category": "Antibiotics",
+    "description": "3-day macrolide antibiotic course for respiratory and ENT bacterial infections.",
+    "tags": []
+  },
+  {
+    "id": 32,
+    "name": "Zetro Azithromycin 500mg (3 Tabs)",
+    "generic": "Azithromycin 500mg",
+    "category": "Antibiotics",
+    "description": "Once-daily 3-tablet macrolide antibiotic pack. Rx verified before dispatch.",
+    "tags": []
+  },
+  {
+    "id": 33,
+    "name": "Ciprotab 500mg (10 Tabs)",
+    "generic": "Ciprofloxacin 500mg",
+    "category": "Antibiotics",
+    "description": "Fluoroquinolone antibacterial for typhoid, UTI, and gastrointestinal infections.",
+    "tags": []
+  },
+  {
+    "id": 34,
+    "name": "Zinnat / Cefuroxime 500mg (10 Tabs)",
+    "generic": "Cefuroxime Axetil 500mg",
+    "category": "Antibiotics",
+    "description": "Second-generation cephalosporin antibiotic. Prescription verification required.",
+    "tags": []
+  },
+  {
+    "id": 35,
+    "name": "Amoxil 500mg (10 Caps)",
+    "generic": "Amoxicillin Trihydrate 500mg",
+    "category": "Antibiotics",
+    "description": "Penicillin-class antibiotic capsules for susceptible bacterial infections.",
+    "tags": []
+  },
+  {
+    "id": 36,
+    "name": "Flagyl / Metronidazole 400mg (20 Tabs)",
+    "generic": "Metronidazole 400mg",
+    "category": "Antibiotics",
+    "description": "Antiprotozoal and anaerobic antibacterial agent. Avoid alcohol during therapy.",
+    "tags": []
+  },
+  {
+    "id": 37,
+    "name": "L-Flox Levofloxacin 500mg (10 Tabs)",
+    "generic": "Levofloxacin 500mg",
+    "category": "Antibiotics",
+    "description": "Once-daily respiratory and urinary tract fluoroquinolone antibiotic.",
+    "tags": []
+  },
+  {
+    "id": 38,
+    "name": "Norvasc 5mg (30 Tabs)",
+    "generic": "Amlodipine Besylate 5mg",
+    "category": "Antihypertensives",
+    "description": "Calcium channel blocker for once-daily blood pressure and angina control.",
+    "tags": []
+  },
+  {
+    "id": 39,
+    "name": "Amlodipine 10mg Generic (30 Tabs)",
+    "generic": "Amlodipine 10mg",
+    "category": "Antihypertensives",
+    "description": "Once-daily antihypertensive tablet for sustained 24-hour BP management.",
+    "tags": []
+  },
+  {
+    "id": 40,
+    "name": "Exforge 5mg/160mg (28 Tabs)",
+    "generic": "Amlodipine 5mg / Valsartan 160mg",
+    "category": "Antihypertensives",
+    "description": "Dual-combination antihypertensive therapy. Pharmacist & Rx check required.",
+    "tags": []
+  },
+  {
+    "id": 41,
+    "name": "Losartan Potassium 50mg (30 Tabs)",
+    "generic": "Losartan 50mg",
+    "category": "Antihypertensives",
+    "description": "Angiotensin II receptor blocker (ARB) with renal protective benefits.",
+    "tags": []
+  },
+  {
+    "id": 42,
+    "name": "Zestril / Lisinopril 10mg (28 Tabs)",
+    "generic": "Lisinopril 10mg",
+    "category": "Antihypertensives",
+    "description": "ACE inhibitor for hypertension and heart failure management.",
+    "tags": []
+  },
+  {
+    "id": 43,
+    "name": "Moduretic Tablets (30 Tabs)",
+    "generic": "Amiloride 5mg / Hydrochlorothiazide 50mg",
+    "category": "Antihypertensives",
+    "description": "Potassium-sparing diuretic combination for hypertension and oedema.",
+    "tags": []
+  },
+  {
+    "id": 44,
+    "name": "Glucophage 500mg (100 Tabs)",
+    "generic": "Metformin Hydrochloride 500mg",
+    "category": "Antidiabetics",
+    "description": "First-line oral biguanide for Type 2 diabetes blood glucose control.",
+    "tags": []
+  },
+  {
+    "id": 45,
+    "name": "Glucophage XR 1000mg (30 Tabs)",
+    "generic": "Metformin Extended Release 1000mg",
+    "category": "Antidiabetics",
+    "description": "Prolonged-release metformin for improved GI tolerability.",
+    "tags": []
+  },
+  {
+    "id": 46,
+    "name": "Galvus Met 50mg/1000mg (60 Tabs)",
+    "generic": "Vildagliptin 50mg / Metformin 1000mg",
+    "category": "Antidiabetics",
+    "description": "DPP-4 inhibitor + Metformin combination for Type 2 diabetes.",
+    "tags": []
+  },
+  {
+    "id": 47,
+    "name": "Daonil / Glibenclamide 5mg (100 Tabs)",
+    "generic": "Glibenclamide 5mg",
+    "category": "Antidiabetics",
+    "description": "Sulfonylurea oral hypoglycaemic agent. Take with breakfast.",
+    "tags": []
+  },
+  {
+    "id": 48,
+    "name": "Ventolin Evohaler 100mcg (200 Doses)",
+    "generic": "Salbutamol Sulphate 100mcg",
+    "category": "Respiratory & Inhalers",
+    "description": "Fast-acting reliever inhaler for acute asthma bronchospasm.",
+    "tags": []
+  },
+  {
+    "id": 49,
+    "name": "Seretide Diskus 50/250mcg (60 Doses)",
+    "generic": "Salmeterol 50mcg / Fluticasone 250mcg",
+    "category": "Respiratory & Inhalers",
+    "description": "Maintenance controller inhaler for asthma and COPD. Valid Rx required.",
+    "tags": []
+  },
+  {
+    "id": 50,
+    "name": "Omeprazole 20mg Capsules (14 Caps)",
+    "generic": "Omeprazole 20mg",
+    "category": "Digestive & Ulcer",
+    "description": "Proton pump inhibitor (PPI) for peptic ulcer disease and severe GERD.",
+    "tags": []
+  }
+]
